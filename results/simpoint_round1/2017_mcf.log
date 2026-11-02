@@ -1,0 +1,45 @@
+=== 2017 mcf starting at 2026-11-02T09:43:33-05:00 ===
+rundir=/p/csd/SPEC2017/benchspec/CPU/605.mcf_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./mcf_s_base.gcc_14_2_singleThread-m64 inp.in
+stop=495422060348 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2017_mcf, check binary SHA-256 ---
+mcf_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2017 mcf on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=630589
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=280s
+--- stop sampler ---
+--- results ---
+missed: 99034
+samples read:         13,474,304
+P (user INST, d8):    495,422,079,606   stop point 495,422,060,348   P - stop +19,258
+kernel+user INST, d7: 530,115,925,891 (all samples, incl. idle loop)
+main pid 630594:        user 495,421,899,820   kernel+user 530,027,138,458   kernel share 6.5290%
+user INST elsewhere:  pid 0 0; other pids 179,786
+slices fully covered: 28 of 28; rows kept 821
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[591416.559084]     Attempting to turn on EMU...
+[591416.559343]     Configuring interrupt handler
+[591416.560633]     Finished initializing.
+[591416.562766] Turning on Sync-PMU
+[591416.563017] Configuring PMU on core 3
+rmmod ok
+=== 2017 mcf done at 2026-11-02T09:48:14-05:00 ===

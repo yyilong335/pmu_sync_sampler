@@ -1,0 +1,45 @@
+=== 2026 gcc_591 starting at 2026-11-02T10:11:03-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/821.gcc_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./cc1_s_base.gcc_14_2_singleThread-m64 777.zstd/zstd-1.5.2/lib/compress/zstd_lazy.c -O3 -finline-limit=1000 -funroll-loops -fselective-scheduling -fipa-pta -falign-functions -falign-jumps -falign-labels -falign-loops -fgcse-las -o 777.zstd_zstd-1.5.2_lib_compress_zstd_lazy.c.0425.s
+stop=52317763736 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_gcc_591, check binary SHA-256 ---
+cc1_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 gcc_591 on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=634341
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=17s
+--- stop sampler ---
+--- results ---
+missed: 99435
+samples read:         721,294
+P (user INST, d8):    52,317,793,002   stop point 52,317,763,736   P - stop +29,266
+kernel+user INST, d7: 54,137,886,281 (all samples, incl. idle loop)
+main pid 634346:        user 52,317,706,615   kernel+user 54,027,242,176   kernel share 3.1642%
+user INST elsewhere:  pid 0 44,147; other pids 42,240
+slices fully covered: 24 of 24; rows kept 332
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[593217.929710]     Attempting to turn on EMU...
+[593217.929970]     Configuring interrupt handler
+[593217.930865]     Finished initializing.
+[593217.933328] Turning on Sync-PMU
+[593217.933583] Configuring PMU on core 3
+rmmod ok
+=== 2026 gcc_591 done at 2026-11-02T10:13:53-05:00 ===

@@ -1,0 +1,7 @@
+samples read:         12,330,059
+P (user INST, d8):    887,968,153,887   stop point 887,968,150,281   P - stop +3,606
+kernel+user INST, d7: 924,654,174,265 (all samples, incl. idle loop)
+main pid 628770:        user 887,966,679,026   kernel+user 924,547,298,445   kernel share 3.9566%
+user INST elsewhere:  pid 0 21,057; other pids 1,453,804
+slices fully covered: 14 of 14; rows kept 217
+stopped at the stop point

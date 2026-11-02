@@ -1,0 +1,45 @@
+=== 2017 cactuBSSN starting at 2026-11-02T09:27:59-05:00 ===
+rundir=/p/csd/SPEC2017/benchspec/CPU/607.cactuBSSN_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./cactuBSSN_s_base.gcc_14_2_singleThread-m64 spec_ref.par
+stop=99083868359 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2017_cactuBSSN, check binary SHA-256 ---
+cactuBSSN_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2017 cactuBSSN on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=627902
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=38s
+--- stop sampler ---
+--- results ---
+missed: 99006
+samples read:         1,766,430
+P (user INST, d8):    99,083,933,764   stop point 99,083,868,359   P - stop +65,405
+kernel+user INST, d7: 106,947,196,191 (all samples, incl. idle loop)
+main pid 627907:        user 99,083,709,804   kernel+user 106,854,068,151   kernel share 7.2719%
+user INST elsewhere:  pid 0 10,049; other pids 213,911
+slices fully covered: 23 of 23; rows kept 1,373
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[590482.770584]     Attempting to turn on EMU...
+[590482.770845]     Configuring interrupt handler
+[590482.771162]     Finished initializing.
+[590482.773155] Turning on Sync-PMU
+[590482.773410] Configuring PMU on core 3
+rmmod ok
+=== 2017 cactuBSSN done at 2026-11-02T09:28:39-05:00 ===

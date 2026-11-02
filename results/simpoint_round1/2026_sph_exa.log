@@ -1,0 +1,45 @@
+=== 2026 sph_exa starting at 2026-11-02T11:00:22-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/803.sph_exa_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./sph_exa_base.gcc_14_2_singleThread-m64 -n 210 -s 24 -w 7
+stop=2505316079888 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_sph_exa, check binary SHA-256 ---
+sph_exa_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 sph_exa on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=638792
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=714s
+--- stop sampler ---
+--- results ---
+missed: 98743
+samples read:         34,541,754
+P (user INST, d8):    2,505,316,155,285   stop point 2,505,316,079,888   P - stop +75,397
+kernel+user INST, d7: 2,605,400,951,991 (all samples, incl. idle loop)
+main pid 638797:        user 2,505,316,076,081   kernel+user 2,605,310,169,687   kernel share 3.8381%
+user INST elsewhere:  pid 0 2,320; other pids 76,884
+slices fully covered: 23 of 23; rows kept 320
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[596024.655325]     Attempting to turn on EMU...
+[596024.655583]     Configuring interrupt handler
+[596024.657194]     Finished initializing.
+[596024.659212] Turning on Sync-PMU
+[596024.659463] Configuring PMU on core 3
+rmmod ok
+=== 2026 sph_exa done at 2026-11-02T11:12:16-05:00 ===

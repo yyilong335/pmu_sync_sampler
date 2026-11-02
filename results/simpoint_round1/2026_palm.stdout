@@ -1,0 +1,13 @@
+   10:53:03   -start----   reading environment parameters from ENVPAR
+   10:53:03   -finished-   reading environment parameters from ENVPAR
+   10:53:03   -start----   reading NAMELIST parameters from PARIN
+   10:53:03   -finished-   reading NAMELIST parameters from PARIN
+   10:53:03   -start----   Setup topography
+   10:53:15   -finished-   Setup topography
+   10:56:22   -start----   checking parameters
+   10:56:22   -finished-   checking parameters
+   10:56:22   -start----   model initialization
+   10:56:54   -start----   initializing surface layer
+   10:56:54   -finished-   initializing surface layer
+   10:57:04   -finished-   model initialization
+   10:57:11   -start----   time-stepping

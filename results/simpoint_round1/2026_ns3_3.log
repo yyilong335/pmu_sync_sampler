@@ -1,0 +1,45 @@
+=== 2026 ns3_3 starting at 2026-11-02T10:51:14-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/853.ns3_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0001
+command=./ns3_s_base.gcc_14_2_singleThread-m64 tcp-validation --stopTime=140s --firstTcpType=cubic --secondTcpType=dctcp --RngSeed=1 --RngRun=1
+stop=99432734478 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_ns3_3, check binary SHA-256 ---
+ns3_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 ns3_3 on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=638002
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=73s
+--- stop sampler ---
+--- results ---
+missed: 99266
+samples read:         3,391,253
+P (user INST, d8):    99,432,753,033   stop point 99,432,734,478   P - stop +18,555
+kernel+user INST, d7: 119,471,893,801 (all samples, incl. idle loop)
+main pid 638007:        user 99,432,393,350   kernel+user 119,369,777,493   kernel share 16.7022%
+user INST elsewhere:  pid 0 244,487; other pids 115,196
+slices fully covered: 24 of 24; rows kept 913
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[595487.864526]     Attempting to turn on EMU...
+[595487.864787]     Configuring interrupt handler
+[595487.866489]     Finished initializing.
+[595487.868839] Turning on Sync-PMU
+[595487.869091] Configuring PMU on core 3
+rmmod ok
+=== 2026 ns3_3 done at 2026-11-02T10:52:38-05:00 ===

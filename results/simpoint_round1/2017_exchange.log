@@ -1,0 +1,45 @@
+=== 2017 exchange starting at 2026-11-02T09:29:43-05:00 ===
+rundir=/p/csd/SPEC2017/benchspec/CPU/648.exchange2_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./exchange2_s_base.gcc_14_2_singleThread-m64 6
+stop=92466563150 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2017_exchange, check binary SHA-256 ---
+exchange2_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2017 exchange on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=628338
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=19s
+--- stop sampler ---
+--- results ---
+missed: 99117
+samples read:         814,783
+P (user INST, d8):    92,466,612,628   stop point 92,466,563,150   P - stop +49,478
+kernel+user INST, d7: 94,414,435,235 (all samples, incl. idle loop)
+main pid 628343:        user 92,466,610,307   kernel+user 94,325,870,266   kernel share 1.9711%
+user INST elsewhere:  pid 0 2,321; other pids 0
+slices fully covered: 16 of 16; rows kept 154
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[590585.825736]     Attempting to turn on EMU...
+[590585.825996]     Configuring interrupt handler
+[590585.826461]     Finished initializing.
+[590585.828407] Turning on Sync-PMU
+[590585.828669] Configuring PMU on core 3
+rmmod ok
+=== 2017 exchange done at 2026-11-02T09:30:02-05:00 ===

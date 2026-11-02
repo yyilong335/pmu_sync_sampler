@@ -1,0 +1,60 @@
+Deep Sjeng version 3.2 SPEC, Copyright (C) 2000-2009 Gian-Carlo Pascutto
+Allocated 150000000 hash entries, totalling 7200000000 bytes.
+Analyzing 16 plies...
+  +----+----+----+----+----+----+----+----+
+8 | *R |    |    |    | *Q | *B |    | *K |
+  +----+----+----+----+----+----+----+----+
+7 |    | *B |    |    |    |    | *P |    |
+  +----+----+----+----+----+----+----+----+
+6 | *P |    |    | *P | *R |    |    | *P |
+  +----+----+----+----+----+----+----+----+
+5 |    |    |    | *N |    |    |    |    |
+  +----+----+----+----+----+----+----+----+
+4 |  P | *N | *P |    |  N |    |  N |    |
+  +----+----+----+----+----+----+----+----+
+3 |    |    |    |    |    |    |  R |  P |
+  +----+----+----+----+----+----+----+----+
+2 |    |  B |    |    |    |  P |  P |    |
+  +----+----+----+----+----+----+----+----+
+1 |    |  B |    |  Q |  R |    |  K |    |
+  +----+----+----+----+----+----+----+----+
+
+     a    b    c    d    e    f    g    h
+
+Middlegame phase.
+Time for move : 99999999
+ 3     -32     0      614  Qd4 ??
+ 3     -21     0     1181  Qd4 Rc8 a5 Qf7 
+ 3     -16     0     2362  Qf3 Qh5 a5 Rae8 
+ 3     -16     0     2737  Qf3 Qh5 a5 Rae8 
+ 4     -16     0     3166  Qf3 Qh5 a5 Rae8 
+ 4     -16     0     4078  Qf3 Qh5 a5 Rae8 
+ 5     -42     0     7676  Qf3 a5 Qf5 Qg6 Qf3 Rae8 
+ 5     -31     0     9124  Qd4 Rc8 Ne3 Nxe3 Rgxe3 Qxa4 
+ 5     -31     0    12546  Qd4 Rc8 Ne3 Nxe3 Rgxe3 Qxa4 
+ 6     -20     0    16981  Qd4 Rc8 Rf3 h5 Ne3 Nxe3 Rfxe3 Qxa4 
+ 6     -20     0    18873  Qd4 Rc8 Rf3 h5 Ne3 Nxe3 Rfxe3 Qxa4 
+ 7     -23     0    25424  Qd4 Rc8 Rf3 a5 Rc1 Ba6 Rf5 
+ 7     -23     0    32035  Qd4 Rc8 Rf3 a5 Rc1 Ba6 Rf5 
+ 8     -30     0    45908  Qd4 Rc8 Rf3 h5 Ne3 Nxe3 Rfxe3 Qxa4 f4 d5 
+ 8     -30     0    56551  Qd4 Rc8 Rf3 h5 Ne3 Nxe3 Rfxe3 Qxa4 f4 d5 
+ 9     -35     0   143218  Qd4 Rc8 Ne3 Nxe3 Rexe3 Qd7 Nc3 Rf6 Ne4 Rf5 
+ 9     -35     0   161821  Qd4 Rc8 Ne3 Nxe3 Rexe3 Qd7 Nc3 Rf6 Ne4 Rf5 
+10     -65     0   306222  Qd4 ??
+10     -32     0   392933  Qd4 Rc8 Ne3 Nxe3 Rexe3 Qe7 Nd2 Rxe3 Rxe3 Qf7 a5 d5 Nf3 
+10     -32     0   419334  Qd4 Rc8 Ne3 Nxe3 Rexe3 Qe7 Nd2 Rxe3 Rxe3 Qf7 a5 d5 Nf3 
+11      -2     0  1083868  Qd4 !!
+11     -23     0  1191880  Qd4 Rc8 Nxh6 c3 Nf5 Rc7 Bxc3 Nxc3 Rxc3 Rxc3 Qxb4 Qc8 f3 Rc4 Qb3 d5 Bd3 Bc5+ Kh1 
+11     -23     0  1254518  Qd4 Rc8 Nxh6 c3 Nf5 Rc7 Bxc3 Nxc3 Rxc3 Rxc3 Qxb4 Qc8 f3 Rc4 Qb3 d5 Bd3 Bc5+ Kh1 
+12     -53     0  1904328  Qd4 ??
+12    -163     0  2247001  Qd4 c3 Bxc3 Nxc3 Qxc3 Bxe4 Bxe4 Rxe4 Rxe4 Qxe4 Nxh6 Qb1+ Kh2 Re8 Nf7+ Kg8 Nh6+ Kh7 Nf7 Re1 
+12    -163     0  2367865  Qd4 c3 Bxc3 Nxc3 Qxc3 Bxe4 Bxe4 Rxe4 Rxe4 Qxe4 Nxh6 Qb1+ Kh2 Re8 Nf7+ Kg8 Nh6+ Kh7 Nf7 Re1 
+12     -91     0  3383392  Ne3 Nxe3 Rgxe3 Nd5 R3e2 Nf4 Re3 Qf7 Qd4 d5 Nc5 Bxc5 Qxc5 Rxe3 Rxe3 d4 Bxd4 Bxg2 
+12     -91     0  5107007  Ne3 Nxe3 Rgxe3 Nd5 R3e2 Nf4 Re3 Qf7 Qd4 d5 Nc5 Bxc5 Qxc5 Rxe3 Rxe3 d4 Bxd4 Bxg2 
+13    -112     0  5719310  Ne3 Nxe3 Rgxe3 Nd5 R3e2 Nf4 Re3 Qf7 Qd4 d5 Nc5 Bxc5 Qxc5 Rae8 Re5 Rxe5 Bxe5 d4 Bxg7+ Kxg7 Qxd4+ Kf8 Rxe8+ Kxe8 
+13    -112     0  7111491  Ne3 Nxe3 Rgxe3 Nd5 R3e2 Nf4 Re3 Qf7 Qd4 d5 Nc5 Bxc5 Qxc5 Rae8 Re5 Rxe5 Bxe5 d4 Bxg7+ Kxg7 Qxd4+ Kf8 Rxe8+ Kxe8 
+14     -91     0  9173195  Ne3 Nxe3 Rexe3 Bxe4 Qg4 Rg6 Qxe4 Qxe4 Bxe4 Rxg3 Bxa8 Rxe3 fxe3 a5 Bc3 Be7 Be4 Bf6 Bxb4 axb4 
+14     -91     0 10121045  Ne3 Nxe3 Rexe3 Bxe4 Qg4 Rg6 Qxe4 Qxe4 Bxe4 Rxg3 Bxa8 Rxe3 fxe3 a5 Bc3 Be7 Be4 Bf6 Bxb4 axb4 
+15     -61     0 15046179  Ne3 !!
+15     -48     0 19306184  Ne3 Nxe3 Rexe3 Bxe4 Qg4 Qg6 Bxe4 Qxg4 Rxg4 Rb8 Bc3 d5 Bxb4 Rxb4 Bxd5 Rb1+ Kh2 Rxe3 fxe3 c3 Rc4 Bd6+ g3 Rb2+ Bg2 Be5 Rc5 Bf6 Kg1 Rb1+ Kh2 g6 Rc8+ Kh7 Rc7+ Bg7 
+15     -48     0 21564685  Ne3 Nxe3 Rexe3 Bxe4 Qg4 Qg6 Bxe4 Qxg4 Rxg4 Rb8 Bc3 d5 Bxb4 Rxb4 Bxd5 Rb1+ Kh2 Rxe3 fxe3 c3 Rc4 Bd6+ g3 Rb2+ Bg2 Be5 Rc5 Bf6 Kg1 Rb1+ Kh2 g6 Rc8+ Kh7 Rc7+ Bg7 

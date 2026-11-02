@@ -1,0 +1,45 @@
+=== 2026 namd starting at 2026-11-02T10:38:49-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/857.namd_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./namd_s_base.gcc_14_2_singleThread-m64 --input stmv.input --output stmv.ref.output --iterations 399
+stop=1694469472393 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_namd, check binary SHA-256 ---
+namd_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 namd on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=637159
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=320s
+--- stop sampler ---
+--- results ---
+missed: 99296
+samples read:         15,424,531
+P (user INST, d8):    1,694,469,563,435   stop point 1,694,469,472,393   P - stop +91,042
+kernel+user INST, d7: 1,731,991,183,077 (all samples, incl. idle loop)
+main pid 637164:        user 1,694,467,235,657   kernel+user 1,731,898,266,798   kernel share 2.1613%
+user INST elsewhere:  pid 0 2,038; other pids 2,325,740
+slices fully covered: 21 of 21; rows kept 206
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[594735.925031]     Attempting to turn on EMU...
+[594735.925292]     Configuring interrupt handler
+[594735.925952]     Finished initializing.
+[594735.928321] Turning on Sync-PMU
+[594735.928571] Configuring PMU on core 3
+rmmod ok
+=== 2026 namd done at 2026-11-02T10:44:14-05:00 ===

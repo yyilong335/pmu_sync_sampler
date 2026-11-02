@@ -1,0 +1,45 @@
+=== 2026 nest_2 starting at 2026-11-02T10:44:14-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/867.nest_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./nest_s_base.gcc_14_2_singleThread-m64 --userargs=threads=1 --verbosity=FATAL hpc_benchmark_spec.sli
+stop=1299647932398 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_nest_2, check binary SHA-256 ---
+nest_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 nest_2 on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=637511
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=351s
+--- stop sampler ---
+--- results ---
+missed: 98779
+samples read:         16,956,202
+P (user INST, d8):    1,299,647,933,420   stop point 1,299,647,932,398   P - stop +1,022
+kernel+user INST, d7: 1,356,708,052,593 (all samples, incl. idle loop)
+main pid 637516:        user 1,299,645,567,451   kernel+user 1,356,608,979,644   kernel share 4.1990%
+user INST elsewhere:  pid 0 71,500; other pids 2,294,469
+slices fully covered: 7 of 7; rows kept 248
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[595063.545485]     Attempting to turn on EMU...
+[595063.545747]     Configuring interrupt handler
+[595063.546064]     Finished initializing.
+[595063.548540] Turning on Sync-PMU
+[595063.548794] Configuring PMU on core 3
+rmmod ok
+=== 2026 nest_2 done at 2026-11-02T10:50:12-05:00 ===

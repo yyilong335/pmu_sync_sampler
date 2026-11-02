@@ -1,0 +1,45 @@
+=== 2026 tealeaf starting at 2026-11-02T11:12:16-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/811.tealeaf_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./tealeaf_base.gcc_14_2_singleThread-m64 
+stop=1568984404245 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_tealeaf, check binary SHA-256 ---
+tealeaf_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 tealeaf on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=640374
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=245s
+--- stop sampler ---
+--- results ---
+missed: 99370
+samples read:         11,752,083
+P (user INST, d8):    1,568,984,514,222   stop point 1,568,984,404,245   P - stop +109,977
+kernel+user INST, d7: 1,597,303,214,570 (all samples, incl. idle loop)
+main pid 640379:        user 1,568,984,514,222   kernel+user 1,597,211,926,274   kernel share 1.7673%
+user INST elsewhere:  pid 0 0; other pids 0
+slices fully covered: 18 of 18; rows kept 179
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[596738.891702]     Attempting to turn on EMU...
+[596738.891962]     Configuring interrupt handler
+[596738.893241]     Finished initializing.
+[596738.895467] Turning on Sync-PMU
+[596738.895719] Configuring PMU on core 3
+rmmod ok
+=== 2026 tealeaf done at 2026-11-02T11:16:21-05:00 ===

@@ -1,0 +1,45 @@
+=== 2026 palm starting at 2026-11-02T10:53:02-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/822.palm_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./palm_base.gcc_14_2_singleThread-m64  < runfile_atmos
+stop=1837985128683 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_palm, check binary SHA-256 ---
+palm_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 palm on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=638236
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=293s
+--- stop sampler ---
+--- results ---
+missed: 99444
+samples read:         14,081,396
+P (user INST, d8):    1,837,985,198,733   stop point 1,837,985,128,683   P - stop +70,050
+kernel+user INST, d7: 1,904,785,276,533 (all samples, incl. idle loop)
+main pid 638242:        user 1,837,981,930,224   kernel+user 1,904,682,788,540   kernel share 3.5019%
+user INST elsewhere:  pid 0 12,699; other pids 3,255,810
+slices fully covered: 19 of 19; rows kept 344
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[595585.075561]     Attempting to turn on EMU...
+[595585.075819]     Configuring interrupt handler
+[595585.076135]     Finished initializing.
+[595585.077691] Turning on Sync-PMU
+[595585.077945] Configuring PMU on core 3
+rmmod ok
+=== 2026 palm done at 2026-11-02T10:57:56-05:00 ===

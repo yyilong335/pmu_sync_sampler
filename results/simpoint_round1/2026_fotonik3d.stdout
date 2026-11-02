@@ -1,0 +1,80 @@
+ MPI_COMM_SIZE: COMM =            0
+ MPI_COMM_RANK: COMM =            0
+ ================================================================
+ Using 64-bit precision
+ -----------------------------------------------------
+ Master reads the input file yee.dat:
+
+ (px,py,pz) == dims(1:3) =            1           1           1
+ nx_global, ny_global, nz_global =          480        1880         480
+ dx, dy, dz =    1.2499999999999999E-008   1.2499999999999999E-008   1.2499999999999999E-008
+ nts =          275
+ out =            0
+ k0 =    0.0000000000000000        1.0000000000000000        0.0000000000000000     
+ Epol =    1.0000000000000000        0.0000000000000000        1.0000000000000000     
+ X0 =    0.0000000000000000        1.0000000000000000        0.0000000000000000     
+ pl =    10.000000000000000     
+ pulse =           -2
+ number_of_runs =            1
+ ds =            1
+ stride =           10
+ comtype =            8
+ CFL =   0.86602540380000004     
+ PEC =            0
+ OBC =           16
+ number_of_PML_cells =           16
+ OBJ =            1
+ POWER =            2
+ Number of Probes =             0
+
+ -----------------------------------------------------
+ *******PLANE SOURCE************************
+ index (y,global):          35
+ index (y,local):          35
+ Plane_Source_block_index =            0
+ Filename:TEwaveguide.m
+ Source_order_of_comp: trains_of_z_values
+ stride:           2
+ nx_global, nz_global, stride =          480         480           2
+ jj_max =        58081
+ *******************************************
+ Arrays for iep[xyz] allocated
+ size (Mbytes) of each of the three arrays is         1652
+ *******MATERIAL****************************
+ Master has completed Mat_init.
+ Fields allocated in UPML_mod, Mbytes used =                  3264
+
+ number_of_PML_cells =           16
+ Using polynomial profile for sigma, with degree           4
+ *******POWER*******************************
+ Input file    :   incident_W3PC_12_5nm.def
+ Stride:                   8000
+ Skip:                    20000
+ Filenamebase:     incident_W3PC
+ No. frequencies:          4001
+ First frequency:     100000000000000.00     
+ Last frequency:      300000000000000.00     
+ DFT window start:   2147483647
+ Y-index (global):          195
+ ===========================================
+ incident_W3PC_12_5nm.def will belong to nodes in y-block:            0
+ ===========================================
+ *******POWER*******************************
+ Input file    :   trans_W3PC_12_5nm.def
+ Stride:                   8000
+ Skip:                    20000
+ Filenamebase:     trans_W3PC
+ No. frequencies:          4001
+ First frequency:     100000000000000.00     
+ Last frequency:      300000000000000.00     
+ DFT window start:   2147483647
+ Y-index (global):         1685
+ ===========================================
+ trans_W3PC_12_5nm.def will belong to nodes in y-block:            0
+ ===========================================
+ Total number of power coords =        86016
+ Arrays allocated in power_mod, Mbytes used =                 21007
+ Leaving initialization routine init.f90
+ Electromagnetic fields allocated, Mbytes =                 23056
+ -----------------------------------------------------
+ (Master) Entering main loop

@@ -1,0 +1,2180 @@
+Nodes: 1, Win:  0.0%, PV: 
+Nodes: 2001, Win: 41.5%, PV: E4 C7 D8 
+Nodes: 4001, Win: 40.8%, PV: E4 G7 B8 C6 
+Nodes: 6001, Win: 40.4%, PV: H6 H7 G3 D7 C7 F9 
+Nodes: 8001, Win: 40.2%, PV: E4 G7 B8 E3 
+Nodes: 10001, Win: 40.7%, PV: E4 G7 G2 F7 D7 F1 C6 
+
+  E4 ->    4694 (U: 42.0%) (R: 41.7%:    6031) PV: E4 G7 G2 F7 D7 F1 C6 
+  H6 ->    4104 (U: 40.4%) (R: 41.3%:    5802) PV: H6 H7 J5 J6 E9 D6 
+  J2 ->     489 (U: 38.4%) (R: 43.4%:    1470) PV: J2 G3 
+  A7 ->     207 (U: 40.5%) (R: 37.8%:    1407) PV: A7 H2 
+  G1 ->     123 (U: 39.8%) (R: 40.6%:    1229) PV: G1 H3 
+  D8 ->     117 (U: 40.1%) (R: 40.8%:    3141) PV: D8 G6 
+====================================
+4694 visits, score 42.0% (from 40.7%) PV: E4 G7 G2 F7 D7 F1 C6 
+
+10002 visits, 9633 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . . .  8
+ 7 . . + . + . + . .  7
+ 6 . . . . . . . . .  6
+ 5 . . + . X X + . .  5
+ 4 . . X .(X)O O . .  4
+ 3 . . + O + . + . .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 83118C612B4B90D7 Ko-Hash: 6935018EB9E4F347
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 4695, Win: 58.0%, PV: 
+Nodes: 6695, Win: 58.3%, PV: G7 G2 E7 F6 
+Nodes: 8695, Win: 58.5%, PV: G7 G2 C2 D9 F8 
+Nodes: 10695, Win: 58.6%, PV: G7 G2 C2 D5 F2 F3 G3 
+Nodes: 12695, Win: 59.1%, PV: G7 G2 C2 J6 F2 A7 
+Nodes: 14695, Win: 59.5%, PV: G7 G2 C2 J6 F2 A7 
+
+  G7 ->   12104 (U: 60.2%) (R: 60.6%:    9045) PV: G7 G2 C2 J6 F2 A7 
+  G5 ->    1168 (U: 59.0%) (R: 61.4%:    3849) PV: G5 D6 G9 
+  C7 ->     456 (U: 56.0%) (R: 61.2%:    3138) PV: C7 
+  A6 ->     206 (U: 54.9%) (R: 61.1%:    1319) PV: A6 
+  A7 ->     146 (U: 59.0%) (R: 56.1%:    1210) PV: A7 
+  A2 ->     125 (U: 56.8%) (R: 61.2%:    1221) PV: A2 
+====================================
+12104 visits, score 60.2% (from 59.5%) PV: G7 G2 C2 J6 F2 A7 
+
+14696 visits, 10457 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . . .  8
+ 7 . . + . + .(O). .  7
+ 6 . . . . . . . . .  6
+ 5 . . + . X X + . .  5
+ 4 . . X . X O O . .  4
+ 3 . . + O + . + . .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 2981D57CA4E3E6EB Ko-Hash: 6868F35E9D812EB6
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 12105, Win: 39.8%, PV: 
+Nodes: 14105, Win: 40.0%, PV: G2 
+Nodes: 16105, Win: 39.9%, PV: G6 H6 G3 E6 F6 A3 A9 
+Nodes: 18105, Win: 40.1%, PV: G6 H6 G3 E6 F7 G8 J6 H5 
+Nodes: 20105, Win: 39.9%, PV: G2 
+Nodes: 22105, Win: 40.1%, PV: G6 H6 G3 H3 F3 H5 H2 B3 A1 
+
+  G6 ->    8639 (U: 40.6%) (R: 40.8%:    9007) PV: G6 H6 G3 H3 F3 H5 H2 B3 A1 
+  G2 ->    5529 (U: 40.6%) (R: 39.7%:    3179) PV: G2 
+  F2 ->    2214 (U: 39.7%) (R: 40.3%:    3825) PV: F2 
+  H5 ->    1255 (U: 41.2%) (R: 44.5%:    2868) PV: H5 D7 H7 
+  C8 ->    1168 (U: 40.5%) (R: 40.0%:    3170) PV: C8 
+  F8 ->     776 (U: 40.9%) (R: 40.2%:    3223) PV: F8 E3 
+====================================
+8639 visits, score 40.6% (from 40.1%) PV: G6 H6 G3 H3 F3 H5 H2 B3 A1 
+
+22106 visits, 11160 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . . .  8
+ 7 . . + . + . O . .  7
+ 6 . . . . . .(X). .  6
+ 5 . . + . X X + . .  5
+ 4 . . X . X O O . .  4
+ 3 . . + O + . + . .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: EDA3C787CDD9001B Ko-Hash: 7874A685F76638B
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 8640, Win: 59.3%, PV: 
+Nodes: 10640, Win: 59.4%, PV: H6 G3 
+Nodes: 12640, Win: 59.3%, PV: H6 G3 H3 
+Nodes: 14640, Win: 58.6%, PV: H6 H7 E3 J6 C8 D4 
+Nodes: 16640, Win: 58.8%, PV: H6 H7 E3 J6 C8 A8 B5 D4 
+Nodes: 18640, Win: 59.2%, PV: H6 H7 E3 J6 C8 A8 B5 D4 C3 H3 
+
+  H6 ->   17655 (U: 59.7%) (R: 59.3%:    9969) PV: H6 H7 E3 J6 C8 A8 B5 D4 C3 H3 
+  F3 ->     447 (U: 53.1%) (R: 59.6%:    3226) PV: F3 
+  H8 ->     147 (U: 54.5%) (R: 61.5%:    3710) PV: H8 
+  B9 ->      39 (U: 53.9%) (R: 58.2%:    1388) PV: B9 
+  G3 ->      39 (U: 53.9%) (R: 61.7%:    1868) PV: G3 
+  A1 ->      18 (U: 50.0%) (R: 57.7%:     258) PV: A1 
+====================================
+17655 visits, score 59.7% (from 59.2%) PV: H6 H7 E3 J6 C8 A8 B5 D4 C3 H3 
+
+18641 visits, 11693 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . . .  8
+ 7 . . + . + . O . .  7
+ 6 . . . . . . X(O).  6
+ 5 . . + . X X + . .  5
+ 4 . . X . X O O . .  4
+ 3 . . + O + . + . .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 8CF5EF7EAC4B357B Ko-Hash: CD1CC95C9529FD26
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 17656, Win: 40.3%, PV: pass 
+Nodes: 19656, Win: 40.3%, PV: H7 E3 J6 C8 
+Nodes: 21656, Win: 40.4%, PV: H7 E3 J6 C8 
+Nodes: 23656, Win: 40.6%, PV: H7 E3 G5 J7 H3 E1 B5 
+Nodes: 25656, Win: 40.7%, PV: H7 E3 G5 J7 H3 H4 F7 B9 D6 
+Nodes: 27656, Win: 40.8%, PV: H7 E3 G5 J7 H3 H4 F7 H5 B5 E1 
+
+  H7 ->   15982 (U: 41.7%) (R: 43.7%:    9098) PV: H7 E3 G5 J7 H3 H4 F7 H5 B5 E1 
+  G3 ->    6802 (U: 40.4%) (R: 43.6%:    2384) PV: G3 
+  F7 ->    1075 (U: 40.4%) (R: 44.6%:    3085) PV: F7 G8 
+  H5 ->    1058 (U: 40.1%) (R: 45.1%:    4679) PV: H5 G5 B8 
+  C2 ->     813 (U: 39.4%) (R: 42.4%:    1992) PV: C2 
+  G5 ->     593 (U: 40.1%) (R: 43.5%:    1209) PV: G5 E3 J3 H5 
+====================================
+15982 visits, score 41.7% (from 40.8%) PV: H7 E3 G5 J7 H3 H4 F7 H5 B5 E1 
+
+27657 visits, 13008 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . . .  8
+ 7 . . + . + . O(X).  7
+ 6 . . . . . . X O .  6
+ 5 . . + . X X + . .  5
+ 4 . . X . X O O . .  4
+ 3 . . + O + . + . .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: C842E169747D26FC Ko-Hash: 22666C86E6D2456C
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 15983, Win: 58.3%, PV: 
+Nodes: 17983, Win: 57.8%, PV: E3 G5 
+Nodes: 19983, Win: 57.6%, PV: E3 H5 H8 F8 H9 J6 
+Nodes: 21983, Win: 57.3%, PV: E3 H5 H8 F8 J7 G5 D4 F3 C7 
+Nodes: 23983, Win: 57.4%, PV: E3 H5 H8 F8 D4 J6 H3 B3 
+Nodes: 25983, Win: 57.4%, PV: E3 H5 H8 J7 G2 C6 F7 
+
+  E3 ->   21489 (U: 57.9%) (R: 56.3%:    9259) PV: E3 H5 H8 J7 G2 C6 F7 
+  G5 ->    2978 (U: 57.3%) (R: 58.4%:    2781) PV: G5 F6 F8 E8 
+  F6 ->     380 (U: 54.5%) (R: 59.3%:    2217) PV: F6 
+  H5 ->     377 (U: 53.9%) (R: 60.8%:     562) PV: H5 F7 
+  J9 ->     200 (U: 47.0%) (R: 62.7%:     920) PV: J9 
+  J6 ->      59 (U: 57.7%) (R: 55.5%:    1260) PV: J6 
+====================================
+21489 visits, score 57.9% (from 57.4%) PV: E3 H5 H8 J7 G2 C6 F7 
+
+25984 visits, 12149 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . . .  8
+ 7 . . + . + . O X .  7
+ 6 . . . . . . X O .  6
+ 5 . . + . X X + . .  5
+ 4 . . X . X O O . .  4
+ 3 . . + O(O). + . .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 41F69AC4CCC6F1F3 Ko-Hash: 1FBCE6F5A439AE
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 21490, Win: 42.1%, PV: 
+Nodes: 23490, Win: 42.3%, PV: H5 H8 J7 G2 C6 
+Nodes: 25490, Win: 42.5%, PV: H5 H8 J7 G2 G8 D6 B5 
+Nodes: 27490, Win: 42.7%, PV: H5 H8 J7 G2 F8 A5 
+Nodes: 29490, Win: 42.7%, PV: H5 H8 J7 C3 D7 B6 B3 C6 D1 
+Nodes: 31490, Win: 42.6%, PV: H5 H8 J7 C3 D7 B6 A8 J4 
+
+  H5 ->   17753 (U: 44.1%) (R: 44.4%:    9649) PV: H5 H8 J7 C3 D7 B6 A8 J4 
+  G5 ->    6373 (U: 42.5%) (R: 44.7%:    2368) PV: G5 
+  J6 ->    4561 (U: 40.4%) (R: 46.9%:    4785) PV: J6 
+  H3 ->     452 (U: 38.7%) (R: 47.5%:    2312) PV: H3 
+  G3 ->     408 (U: 40.1%) (R: 42.2%:    1435) PV: G3 
+  D5 ->     353 (U: 37.6%) (R: 46.1%:    2362) PV: D5 
+====================================
+17753 visits, score 44.1% (from 42.6%) PV: H5 H8 J7 C3 D7 B6 A8 J4 
+
+31491 visits, 13730 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . . .  8
+ 7 . . + . + . O X .  7
+ 6 . . . . . . X O .  6
+ 5 . . + . X X +(X).  5
+ 4 . . X . X O O . .  4
+ 3 . . + O O . + . .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: AEBBDA151C8F5F8D Ko-Hash: 449F57FA8E203C1D
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 17754, Win: 55.9%, PV: 
+Nodes: 19754, Win: 55.9%, PV: H8 J7 
+Nodes: 21754, Win: 55.6%, PV: H8 J7 
+Nodes: 23754, Win: 55.7%, PV: H8 G3 C3 H4 F8 D8 D5 
+Nodes: 25754, Win: 55.7%, PV: H8 G3 C3 H4 D4 F8 E6 D7 
+Nodes: 27754, Win: 55.8%, PV: H8 G3 C3 H4 F8 B4 F3 J1 
+
+  H8 ->   25881 (U: 56.3%) (R: 56.0%:    9706) PV: H8 G3 C3 H4 F8 B4 F3 J1 
+  J7 ->     388 (U: 50.0%) (R: 57.0%:    4723) PV: J7 
+  J6 ->     202 (U: 54.0%) (R: 56.2%:    1433) PV: J6 
+  F2 ->     168 (U: 51.2%) (R: 57.5%:    2960) PV: F2 D7 
+  C6 ->     165 (U: 51.0%) (R: 56.5%:    3594) PV: C6 
+  D6 ->     119 (U: 54.7%) (R: 55.1%:    2959) PV: D6 
+====================================
+25881 visits, score 56.3% (from 55.8%) PV: H8 G3 C3 H4 F8 B4 F3 J1 
+
+27755 visits, 13018 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . .(O).  8
+ 7 . . + . + . O X .  7
+ 6 . . . . . . X O .  6
+ 5 . . + . X X + X .  5
+ 4 . . X . X O O . .  4
+ 3 . . + O O . + . .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 37CCA428A634DB90 Ko-Hash: 7625820A9F5613CD
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 25882, Win: 43.7%, PV: 
+Nodes: 27882, Win: 43.6%, PV: G3 C3 
+Nodes: 29882, Win: 43.3%, PV: G3 C3 
+Nodes: 31882, Win: 42.9%, PV: G3 C3 
+Nodes: 33882, Win: 42.7%, PV: G3 C3 
+Nodes: 35882, Win: 42.6%, PV: J7 C3 D7 G5 F3 
+
+  J7 ->   12867 (U: 42.9%) (R: 40.2%:    4583) PV: J7 C3 D7 G5 F3 
+  G3 ->   12441 (U: 42.8%) (R: 39.9%:    4887) PV: G3 C3 
+  F8 ->    4746 (U: 42.8%) (R: 40.7%:    3652) PV: F8 D4 J6 
+  D7 ->    2355 (U: 43.0%) (R: 40.4%:    3378) PV: D7 E7 
+  D6 ->     512 (U: 42.7%) (R: 41.4%:    3158) PV: D6 J6 
+  E1 ->     492 (U: 41.8%) (R: 41.2%:    1293) PV: E1 C6 G3 
+====================================
+12867 visits, score 42.9% (from 42.6%) PV: J7 C3 D7 G5 F3 
+
+35883 visits, 16721 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + . O X(X) 7
+ 6 . . . . . . X O .  6
+ 5 . . + . X X + X .  5
+ 4 . . X . X O O . .  4
+ 3 . . + O O . + . .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 6BD907E54FFF72A3 Ko-Hash: 81FD8A0ADD501133
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 12868, Win: 57.1%, PV: 
+Nodes: 14868, Win: 56.9%, PV: C3 B3 J8 J6 E9 
+Nodes: 16868, Win: 57.5%, PV: C3 B3 F6 H3 G5 
+Nodes: 18868, Win: 57.5%, PV: C3 H3 B8 J6 G8 
+Nodes: 20868, Win: 57.4%, PV: C3 H3 B8 A2 B4 C6 
+Nodes: 22868, Win: 57.3%, PV: C3 H3 B8 D7 D4 D5 J8 J4 
+
+  C3 ->   16713 (U: 58.5%) (R: 57.5%:    9760) PV: C3 H3 B8 D7 D4 D5 J8 J4 
+  G2 ->    3364 (U: 54.6%) (R: 57.5%:    2780) PV: G2 pass 
+  D4 ->     678 (U: 57.7%) (R: 58.8%:    2598) PV: D4 D5 
+  J6 ->     477 (U: 54.1%) (R: 62.2%:     874) PV: J6 
+  C6 ->     372 (U: 53.5%) (R: 57.5%:    3325) PV: C6 
+  G8 ->     335 (U: 54.4%) (R: 57.9%:    4341) PV: G8 
+====================================
+16713 visits, score 58.5% (from 57.3%) PV: C3 H3 B8 D7 D4 D5 J8 J4 
+
+22869 visits, 11866 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + . O X X  7
+ 6 . . . . . . X O .  6
+ 5 . . + . X X + X .  5
+ 4 . . X . X O O . .  4
+ 3 . .(O)O O . + . .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: C80070C14380C362 Ko-Hash: 89E956E37AE20B3F
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 16714, Win: 41.5%, PV: pass 
+Nodes: 18714, Win: 41.5%, PV: H3 B8 pass 
+Nodes: 20714, Win: 41.3%, PV: H3 B8 pass 
+Nodes: 22714, Win: 40.9%, PV: H3 B8 pass 
+Nodes: 24714, Win: 40.4%, PV: H3 C6 G8 F7 D7 H2 
+Nodes: 26714, Win: 40.5%, PV: H3 C6 G8 F7 D7 H2 
+
+  H3 ->   10714 (U: 40.8%) (R: 38.4%:    6103) PV: H3 C6 G8 F7 D7 H2 
+  D6 ->    3192 (U: 41.1%) (R: 40.3%:    4798) PV: D6 D4 G3 D8 
+  B3 ->    2341 (U: 40.7%) (R: 39.6%:    3150) PV: B3 F6 G3 G5 
+  D7 ->    2320 (U: 40.9%) (R: 38.0%:    3193) PV: D7 
+  G8 ->    1847 (U: 39.4%) (R: 43.1%:    2458) PV: G8 B5 E9 
+  G3 ->    1192 (U: 40.6%) (R: 40.0%:    3060) PV: G3 G5 C8 F6 
+====================================
+10714 visits, score 40.8% (from 40.5%) PV: H3 C6 G8 F7 D7 H2 
+
+26715 visits, 14191 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + . O X X  7
+ 6 . . . . . . X O .  6
+ 5 . . + . X X + X .  5
+ 4 . . X . X O O . .  4
+ 3 . . O O O . +(X).  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: A2B5CEA221911EC9 Ko-Hash: 4891434DB33E7D59
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 10715, Win: 59.1%, PV: 
+Nodes: 12715, Win: 59.1%, PV: C6 B3 G5 F2 
+Nodes: 14715, Win: 60.4%, PV: C6 B3 G5 F2 
+Nodes: 16715, Win: 60.7%, PV: F6 G5 D8 B3 
+Nodes: 18715, Win: 60.1%, PV: F6 G5 G8 D7 D6 
+Nodes: 20715, Win: 60.2%, PV: C6 B3 G5 F2 
+
+  C6 ->    4381 (U: 62.4%) (R: 60.7%:    4483) PV: C6 B3 G5 F2 
+  F6 ->    6367 (U: 61.9%) (R: 62.9%:    7610) PV: F6 G5 C8 F2 G2 G8 
+  B8 ->    4816 (U: 57.1%) (R: 58.5%:    3057) PV: B8 pass 
+  G5 ->    2208 (U: 61.7%) (R: 66.4%:    3329) PV: G5 J6 G3 C8 D4 C5 F6 E6 
+  B4 ->    1193 (U: 59.1%) (R: 62.0%:    3027) PV: B4 
+  G8 ->     645 (U: 56.6%) (R: 61.6%:    3840) PV: G8 
+====================================
+4381 visits, score 62.4% (from 60.2%) PV: C6 B3 G5 F2 
+
+20716 visits, 12308 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + . O X X  7
+ 6 . .(O). . . X O .  6
+ 5 . . + . X X + X .  5
+ 4 . . X . X O O . .  4
+ 3 . . O O O . + X .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 39001CA4BC0119D0 Ko-Hash: 78E93A868563D18D
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 4382, Win: 37.6%, PV: 
+Nodes: 6382, Win: 39.7%, PV: B3 B2 F3 
+Nodes: 8382, Win: 40.5%, PV: B3 G5 F6 D4 H4 H2 
+Nodes: 10382, Win: 40.9%, PV: B3 G5 F6 D4 H4 G2 H1 
+Nodes: 12382, Win: 41.3%, PV: B3 G5 F6 D4 H4 G2 B5 B8 
+Nodes: 14382, Win: 41.2%, PV: B3 G5 F6 D4 H4 F3 D5 C5 C8 D7 pass 
+
+  B3 ->    9967 (U: 43.4%) (R: 43.2%:    9166) PV: B3 G5 F6 D4 H4 F3 D5 C5 C8 D7 pass 
+  G8 ->    1435 (U: 36.3%) (R: 44.2%:    2363) PV: G8 
+  D5 ->     821 (U: 41.1%) (R: 46.8%:    1754) PV: D5 G8 F6 
+  D4 ->     633 (U: 35.7%) (R: 48.1%:     715) PV: D4 
+  G5 ->     531 (U: 36.1%) (R: 45.0%:     812) PV: G5 
+  F3 ->     224 (U: 39.7%) (R: 46.2%:    1830) PV: F3 G5 
+====================================
+9967 visits, score 43.4% (from 41.2%) PV: B3 G5 F6 D4 H4 F3 D5 C5 C8 D7 pass 
+
+14383 visits, 10747 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + . O X X  7
+ 6 . . O . . . X O .  6
+ 5 . . + . X X + X .  5
+ 4 . . X . X O O . .  4
+ 3 .(X)O O O . + X .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 30CE0FCF8139B0D8 Ko-Hash: DAEA82201396D348
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 9968, Win: 56.6%, PV: 
+Nodes: 11968, Win: 56.5%, PV: G5 F6 D4 H4 
+Nodes: 13968, Win: 56.8%, PV: G5 F6 D4 H4 F3 D5 C5 
+Nodes: 15968, Win: 57.2%, PV: G5 F6 D4 H4 F3 D5 C5 
+Nodes: 17968, Win: 58.3%, PV: G5 F6 D4 H4 D5 D8 H9 
+Nodes: 19968, Win: 58.9%, PV: G5 F6 D4 H4 D5 D8 J6 D7 
+
+  G5 ->   15776 (U: 60.3%) (R: 61.8%:    9329) PV: G5 F6 D4 H4 D5 D8 J6 D7 
+  F6 ->     924 (U: 55.5%) (R: 60.9%:     423) PV: F6 G5 
+  B2 ->     796 (U: 55.8%) (R: 62.2%:    3795) PV: B2 D7 H4 
+  D5 ->     603 (U: 53.3%) (R: 61.6%:     757) PV: D5 D4 B4 
+  D9 ->     375 (U: 53.9%) (R: 58.8%:    2320) PV: D9 
+  B7 ->     367 (U: 56.7%) (R: 61.4%:    3940) PV: B7 D4 
+====================================
+15776 visits, score 60.3% (from 59.0%) PV: G5 F6 D4 H4 D5 D8 J6 D7 
+
+19969 visits, 14473 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + . O X X  7
+ 6 . . O . . . X O .  6
+ 5 . . + . X X(O)X .  5
+ 4 . . X . X O O . .  4
+ 3 . X O O O . + X .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 55D9888254729F90 Ko-Hash: 1430AEA06D1057CD
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 15777, Win: 39.7%, PV: 
+Nodes: 17777, Win: 39.3%, PV: F6 D4 H4 D5 D8 J6 pass 
+Nodes: 19777, Win: 39.2%, PV: F6 D4 H4 D5 D8 J6 pass 
+Nodes: 21777, Win: 38.9%, PV: F6 D4 H4 D5 D8 J6 pass 
+Nodes: 23777, Win: 38.5%, PV: F6 D4 H4 D5 D8 J6 pass 
+Nodes: 25777, Win: 38.3%, PV: F6 D4 H4 D5 D8 J6 pass 
+
+  F6 ->   24441 (U: 38.6%) (R: 36.2%:    9671) PV: F6 D4 H4 D5 D8 J6 pass 
+  C5 ->     155 (U: 34.1%) (R: 39.0%:     892) PV: C5 F6 
+  J4 ->     140 (U: 38.5%) (R: 36.4%:    3546) PV: J4 
+  F2 ->      97 (U: 39.1%) (R: 36.4%:    2748) PV: F2 F6 
+  D6 ->      85 (U: 35.2%) (R: 38.8%:    2257) PV: D6 
+  H4 ->      82 (U: 32.9%) (R: 38.6%:    2448) PV: H4 
+====================================
+24441 visits, score 38.6% (from 38.3%) PV: F6 D4 H4 D5 D8 J6 pass 
+
+25778 visits, 15541 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + . O X X  7
+ 6 . . O . .(X)X O .  6
+ 5 . . + . X X O X .  5
+ 4 . . X . X O O . .  4
+ 3 . X O O O . + X .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: B14CD9A1B3B4325B Ko-Hash: 5B68544E211B51CB
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 24442, Win: 61.4%, PV: 
+Nodes: 26442, Win: 61.4%, PV: D4 H4 F3 
+Nodes: 28442, Win: 61.4%, PV: D4 H4 D5 D8 
+Nodes: 30442, Win: 61.9%, PV: D4 H4 D5 D8 
+Nodes: 32442, Win: 62.2%, PV: D4 D5 C5 B4 B2 A2 C2 A7 C7 
+Nodes: 34442, Win: 62.5%, PV: D4 D5 C5 B4 B2 A2 C2 A7 E8 D2 
+
+  D4 ->   31831 (U: 63.2%) (R: 65.2%:    9930) PV: D4 D5 C5 B4 B2 A2 C2 A7 E8 D2 
+  B4 ->     949 (U: 57.1%) (R: 69.3%:    1682) PV: B4 
+  B2 ->     492 (U: 56.6%) (R: 64.0%:    3656) PV: B2 
+  C7 ->     284 (U: 52.5%) (R: 65.4%:    3762) PV: C7 
+  D5 ->     225 (U: 50.7%) (R: 68.5%:     484) PV: D5 
+  A1 ->      95 (U: 48.5%) (R: 69.6%:    1107) PV: A1 
+====================================
+31831 visits, score 63.2% (from 62.5%) PV: D4 D5 C5 B4 B2 A2 C2 A7 E8 D2 
+
+34443 visits, 17172 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + . O X X  7
+ 6 . . O . . X X O .  6
+ 5 . . + . X X O X .  5
+ 4 . . X(O)X O O . .  4
+ 3 . X O O O . + X .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 89333488BBADE3E6 Ko-Hash: C8DA12AA82CF2BBB
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 31832, Win: 36.8%, PV: pass 
+Nodes: 33832, Win: 36.6%, PV: H4 
+Nodes: 35832, Win: 36.4%, PV: D5 C5 B4 B2 A2 pass 
+Nodes: 37832, Win: 36.3%, PV: D5 C5 B4 B2 A2 C2 A7 
+Nodes: 39832, Win: 36.3%, PV: D5 C5 B4 B2 A2 C2 A7 
+Nodes: 41832, Win: 36.3%, PV: D5 C5 H4 B2 D7 C7 F2 D9 F3 C8 A1 
+
+  D5 ->   24325 (U: 36.6%) (R: 35.9%:    7671) PV: D5 C5 H4 B2 D7 C7 F2 D9 F3 C8 A1 
+  H4 ->   12408 (U: 36.5%) (R: 34.2%:    2491) PV: H4 D5 B7 B4 
+  D7 ->     738 (U: 37.2%) (R: 34.6%:    2241) PV: D7 H4 
+  C5 ->     684 (U: 35.8%) (R: 36.2%:    1047) PV: C5 D5 F3 A3 
+  B5 ->     584 (U: 35.6%) (R: 34.4%:    2853) PV: B5 
+  B6 ->     512 (U: 35.5%) (R: 36.9%:    1871) PV: B6 F8 
+====================================
+24325 visits, score 36.6% (from 36.3%) PV: D5 C5 H4 B2 D7 C7 F2 D9 F3 C8 A1 
+
+41833 visits, 19850 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + . O X X  7
+ 6 . . O . . X X O .  6
+ 5 . . +(X)X X O X .  5
+ 4 . . X O X O O . .  4
+ 3 . X O O O . + X .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 9A8663A638510201 Ko-Hash: 70A2EE49AAFE6191
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 24326, Win: 63.4%, PV: 
+Nodes: 26326, Win: 63.5%, PV: C5 H4 B2 D7 C7 
+Nodes: 28326, Win: 63.4%, PV: C5 H4 B2 D7 C7 
+Nodes: 30326, Win: 63.4%, PV: C5 B4 B2 B7 F8 C7 J8 J6 A4 
+Nodes: 32326, Win: 63.1%, PV: C5 B4 B2 B7 F8 C7 J8 J6 A4 B5 
+Nodes: 34326, Win: 63.1%, PV: C5 B4 B2 B7 F8 C7 J8 J6 B5 H9 A3 D6 E8 
+
+  C5 ->   32325 (U: 63.6%) (R: 62.0%:    9971) PV: C5 B4 B2 B7 F8 C7 J8 J6 B5 H9 A3 D6 E8 
+  B4 ->    1373 (U: 57.9%) (R: 73.3%:    1533) PV: B4 C8 
+  A3 ->      76 (U: 56.6%) (R: 64.5%:    3121) PV: A3 
+  H2 ->      72 (U: 52.8%) (R: 57.1%:    2594) PV: H2 
+  G8 ->      50 (U: 58.0%) (R: 62.5%:    5806) PV: G8 
+  C8 ->      24 (U: 50.0%) (R: 63.2%:    3359) PV: C8 
+====================================
+32325 visits, score 63.6% (from 63.1%) PV: C5 B4 B2 B7 F8 C7 J8 J6 B5 H9 A3 D6 E8 
+
+34327 visits, 15705 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + . O X X  7
+ 6 . . O . . X X O .  6
+ 5 . .(O)X X X O X .  5
+ 4 . . X O X O O . .  4
+ 3 . X O O O . + X .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 93CE824B2CD2B9C8 Ko-Hash: D227A46915B07195
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 32326, Win: 36.4%, PV: 
+Nodes: 34326, Win: 36.5%, PV: B4 B2 B7 pass 
+Nodes: 36326, Win: 36.4%, PV: B4 B2 B7 F8 
+Nodes: 38326, Win: 36.5%, PV: B4 B2 B7 F8 
+Nodes: 40326, Win: 36.6%, PV: B4 B2 B7 F8 
+Nodes: 42326, Win: 36.6%, PV: B4 B2 B7 F8 
+
+  B4 ->   24917 (U: 37.4%) (R: 39.3%:    8308) PV: B4 B2 B7 F8 
+  H4 ->    7235 (U: 36.5%) (R: 40.6%:    2815) PV: H4 B2 G1 
+  F3 ->    2204 (U: 35.7%) (R: 41.3%:    2441) PV: F3 
+  H1 ->     959 (U: 35.5%) (R: 36.7%:    2268) PV: H1 J8 
+  C7 ->     921 (U: 35.1%) (R: 41.8%:    2907) PV: C7 B7 B5 
+  C2 ->     818 (U: 35.6%) (R: 40.4%:    2235) PV: C2 H4 G2 
+====================================
+24917 visits, score 37.4% (from 36.6%) PV: B4 B2 B7 F8 
+
+42327 visits, 15437 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + . O X X  7
+ 6 . . O . . X X O .  6
+ 5 . . O X X X O X .  5
+ 4 .(X)X O X O O . .  4
+ 3 . X O O O . + X .  3
+ 2 . . . . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 5DAECB00CC39D8F1 Ko-Hash: B78A46EF5E96BB61
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 24918, Win: 62.6%, PV: 
+Nodes: 26918, Win: 62.5%, PV: B2 C2 A2 H4 
+Nodes: 28918, Win: 62.1%, PV: B2 C2 A2 D2 D1 G3 
+Nodes: 30918, Win: 62.6%, PV: B2 C2 A2 D2 D1 E2 
+Nodes: 32918, Win: 62.8%, PV: B2 B7 H4 D6 B5 
+Nodes: 34918, Win: 62.2%, PV: B2 B5 B7 C2 E8 H4 D2 
+
+  B2 ->   28157 (U: 62.7%) (R: 61.2%:    9571) PV: B2 B5 B7 C2 E8 H4 D2 
+  C2 ->    5282 (U: 61.9%) (R: 63.6%:    1827) PV: C2 E7 
+  A4 ->     400 (U: 53.5%) (R: 71.9%:    1810) PV: A4 B2 
+  H4 ->     232 (U: 62.5%) (R: 61.0%:    3752) PV: H4 
+  E6 ->     200 (U: 54.5%) (R: 65.5%:    1364) PV: E6 
+  F8 ->      56 (U: 55.4%) (R: 61.8%:    3836) PV: F8 
+====================================
+28157 visits, score 62.7% (from 62.2%) PV: B2 B5 B7 C2 E8 H4 D2 
+
+34919 visits, 14829 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + . O X X  7
+ 6 . . O . . X X O .  6
+ 5 . . O X X X O X .  5
+ 4 . X X O X O O . .  4
+ 3 . X O O O . + X .  3
+ 2 .(O). . . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 80AF10146F0EE170 Ko-Hash: C1463636566C292D
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 28158, Win: 37.3%, PV: 
+Nodes: 30158, Win: 37.1%, PV: B5 B7 
+Nodes: 32158, Win: 36.8%, PV: B5 H4 J8 C7 J5 A5 
+Nodes: 34158, Win: 36.5%, PV: B5 H4 J8 C7 J5 A5 
+Nodes: 36158, Win: 36.8%, PV: C2 D2 A2 H4 G8 F7 C1 
+Nodes: 38158, Win: 36.9%, PV: C2 D2 A2 H4 G8 J5 B1 E7 
+
+  C2 ->   10993 (U: 38.7%) (R: 38.8%:    5633) PV: C2 D2 A2 H4 G8 J5 B1 E7 
+  B5 ->    9965 (U: 37.4%) (R: 34.8%:    5566) PV: B5 H4 J8 C7 J5 A5 
+  B7 ->    8494 (U: 37.0%) (R: 37.0%:    3876) PV: B7 H4 C2 G8 J5 
+  A2 ->    2732 (U: 35.8%) (R: 33.7%:    2218) PV: A2 pass 
+  F2 ->    1053 (U: 35.7%) (R: 34.1%:    2829) PV: F2 
+  D6 ->     776 (U: 36.5%) (R: 38.4%:    3169) PV: D6 C8 A1 
+====================================
+10993 visits, score 38.7% (from 36.9%) PV: C2 D2 A2 H4 G8 J5 B1 E7 
+
+38159 visits, 13770 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + . O X X  7
+ 6 . . O . . X X O .  6
+ 5 . . O X X X O X .  5
+ 4 . X X O X O O . .  4
+ 3 . X O O O . + X .  3
+ 2 . O(X). . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: D909280C919D89F4 Ko-Hash: 332DA5E30332EA64
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 10994, Win: 61.3%, PV: 
+Nodes: 12994, Win: 61.9%, PV: D2 A2 H4 G8 C1 D1 F1 
+Nodes: 14994, Win: 63.2%, PV: D2 A2 H4 G8 C1 D1 A3 D6 
+Nodes: 16994, Win: 63.3%, PV: D2 A2 H4 G8 C1 D1 A3 D6 
+Nodes: 18994, Win: 63.4%, PV: D2 A2 H4 F3 C1 J6 D7 E8 G3 F2 F9 
+Nodes: 20994, Win: 63.1%, PV: D2 A2 H4 F3 C1 J6 D7 E8 A5 B1 F2 G3 E7 G9 
+
+  D2 ->   13899 (U: 65.1%) (R: 65.2%:    9785) PV: D2 A2 H4 F3 C1 J6 D7 E8 A5 B1 F2 G3 E7 G9 
+  A2 ->    4071 (U: 59.7%) (R: 64.7%:     298) PV: A2 
+  B1 ->    1232 (U: 63.6%) (R: 64.8%:    1896) PV: B1 B7 
+  C1 ->     316 (U: 58.6%) (R: 68.1%:    1521) PV: C1 A2 
+  A5 ->     306 (U: 58.5%) (R: 68.9%:    1830) PV: A5 B1 
+  B5 ->     257 (U: 54.5%) (R: 68.3%:    3635) PV: B5 
+====================================
+13899 visits, score 65.1% (from 63.1%) PV: D2 A2 H4 F3 C1 J6 D7 E8 A5 B1 F2 G3 E7 G9 
+
+20995 visits, 11441 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + . O X X  7
+ 6 . . O . . X X O .  6
+ 5 . . O X X X O X .  5
+ 4 . X X O X O O . .  4
+ 3 . X O O O . + X .  3
+ 2 . O X(O). . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 565B37A2E40C0C26 Ko-Hash: 17B21180DD6EC47B
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 13900, Win: 34.9%, PV: pass 
+Nodes: 15900, Win: 34.9%, PV: A2 H4 F3 pass 
+Nodes: 17900, Win: 34.7%, PV: A2 H4 F3 C1 J6 
+Nodes: 19900, Win: 34.5%, PV: A2 H4 F3 C1 J6 
+Nodes: 21900, Win: 34.2%, PV: A2 H4 F3 C1 J6 
+Nodes: 23900, Win: 34.1%, PV: A2 H4 F3 J5 B5 A5 G8 F7 G2 
+
+  A2 ->   18911 (U: 35.3%) (R: 33.4%:    8031) PV: A2 H4 F3 J5 B5 A5 G8 F7 G2 
+  B1 ->    2297 (U: 34.0%) (R: 37.2%:    5552) PV: B1 C1 C7 D6 B5 D7 A3 
+  G1 ->     445 (U: 26.5%) (R: 30.2%:    2848) PV: G1 
+pass ->     413 (U: 25.1%) (R: 46.1%:      26) PV: pass 
+  H4 ->     300 (U: 27.0%) (R: 36.4%:    1079) PV: H4 
+  C1 ->     288 (U: 31.5%) (R: 37.0%:    1204) PV: C1 A4 
+====================================
+18911 visits, score 35.3% (from 34.1%) PV: A2 H4 F3 J5 B5 A5 G8 F7 G2 
+
+23901 visits, 11792 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + . O X X  7
+ 6 . . O . . X X O .  6
+ 5 . . O X X X O X .  5
+ 4 . X X O X O O . .  4
+ 3 . X O O O . + X .  3
+ 2(X)O X O . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: D6CE2BB33C2254F7 Ko-Hash: 3CEAA65CAE8D3767
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 18912, Win: 64.7%, PV: 
+Nodes: 20912, Win: 64.6%, PV: H4 F3 pass 
+Nodes: 22912, Win: 64.7%, PV: H4 F3 J5 B5 
+Nodes: 24912, Win: 64.6%, PV: H4 F3 J5 B1 F2 G3 F7 D1 E2 
+Nodes: 26912, Win: 64.4%, PV: H4 F3 J5 B1 F2 G3 F7 D1 E2 J9 
+Nodes: 28912, Win: 64.0%, PV: H4 F3 J5 B1 F2 G3 F7 D1 E2 J9 
+
+  H4 ->   27616 (U: 64.7%) (R: 62.4%:   10047) PV: H4 F3 J5 B1 F2 G3 F7 D1 E2 J9 
+  B1 ->     427 (U: 52.0%) (R: 68.8%:     568) PV: B1 
+  E6 ->     259 (U: 51.0%) (R: 71.7%:    1660) PV: E6 
+  D6 ->      84 (U: 51.2%) (R: 63.6%:    3956) PV: D6 
+  F8 ->      83 (U: 55.5%) (R: 60.6%:    3314) PV: F8 
+  J5 ->      58 (U: 46.6%) (R: 66.6%:    3537) PV: J5 
+====================================
+27616 visits, score 64.7% (from 64.0%) PV: H4 F3 J5 B1 F2 G3 F7 D1 E2 J9 
+
+28913 visits, 12563 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + . O X X  7
+ 6 . . O . . X X O .  6
+ 5 . . O X X X O X .  5
+ 4 . X X O X O O(O).  4
+ 3 . X O O O . + X .  3
+ 2 X O X O . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: C7D81170CE187F3F Ko-Hash: 86313752F77AB762
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 27617, Win: 35.3%, PV: pass 
+Nodes: 29617, Win: 35.5%, PV: F7 B1 C7 B5 
+Nodes: 31617, Win: 35.7%, PV: F7 B1 C7 B5 
+Nodes: 33617, Win: 35.6%, PV: F7 B1 C7 B5 
+Nodes: 35617, Win: 35.2%, PV: F7 B1 C7 B5 
+Nodes: 37617, Win: 35.2%, PV: F7 B1 C7 B5 
+
+  F7 ->   13418 (U: 36.8%) (R: 35.0%:    9464) PV: F7 B1 C7 B5 
+  F3 ->   11399 (U: 35.5%) (R: 38.2%:    2230) PV: F3 J2 
+  G8 ->    3576 (U: 32.7%) (R: 41.9%:    3818) PV: G8 
+  B5 ->    1076 (U: 34.4%) (R: 40.1%:    3023) PV: B5 E8 J1 
+  G2 ->     790 (U: 35.9%) (R: 34.4%:    5593) PV: G2 
+  C1 ->     690 (U: 33.1%) (R: 41.1%:    1439) PV: C1 J5 F7 
+====================================
+13418 visits, score 36.8% (from 35.2%) PV: F7 B1 C7 B5 
+
+37618 visits, 12664 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . +(X)O X X  7
+ 6 . . O . . X X O .  6
+ 5 . . O X X X O X .  5
+ 4 . X X O X O O O .  4
+ 3 . X O O O . + X .  3
+ 2 X O X O . . . . .  2
+ 1 . . . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: E6699D7C3C911B0E Ko-Hash: C4D1093AE3E789E
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 13419, Win: 63.2%, PV: pass 
+Nodes: 15419, Win: 63.8%, PV: B1 C7 B5 
+Nodes: 17419, Win: 64.1%, PV: B1 C7 B7 F3 C8 E2 C1 D1 
+Nodes: 19419, Win: 64.4%, PV: B1 B7 D7 pass 
+Nodes: 21419, Win: 64.8%, PV: B1 B7 C7 B5 B8 D6 B6 
+Nodes: 23419, Win: 65.0%, PV: B1 B7 C7 B5 B8 C1 B6 J6 J4 D1 D8 
+
+  B1 ->   20750 (U: 65.8%) (R: 67.8%:    9150) PV: B1 B7 C7 B5 B8 C1 B6 J6 J4 D1 D8 
+  A7 ->     441 (U: 60.6%) (R: 66.6%:    3129) PV: A7 pass 
+  B7 ->     322 (U: 57.5%) (R: 65.2%:    1054) PV: B7 
+  C8 ->     321 (U: 60.8%) (R: 68.1%:    3532) PV: C8 C1 
+  B6 ->     231 (U: 62.0%) (R: 69.5%:    2797) PV: B6 A8 
+  F3 ->     216 (U: 58.8%) (R: 69.1%:    3822) PV: F3 B6 
+====================================
+20750 visits, score 65.8% (from 65.0%) PV: B1 B7 C7 B5 B8 C1 B6 J6 J4 D1 D8 
+
+23420 visits, 12178 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + X O X X  7
+ 6 . . O . . X X O .  6
+ 5 . . O X X X O X .  5
+ 4 . X X O X O O O .  4
+ 3 . X O O O . + X .  3
+ 2 X O X O . . . . .  2
+ 1 .(O). . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 71AE7B5E0D809B14 Ko-Hash: 30475D7C34E25349
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 20751, Win: 34.2%, PV: pass 
+Nodes: 22751, Win: 33.9%, PV: B7 C7 
+Nodes: 24751, Win: 33.9%, PV: B7 C7 B5 
+Nodes: 26751, Win: 34.0%, PV: B7 C7 B5 
+Nodes: 28751, Win: 33.7%, PV: B7 C7 B5 
+Nodes: 30751, Win: 33.6%, PV: B6 C7 C1 D1 B5 A6 D7 B7 A7 A4 D9 
+
+  B6 ->    5123 (U: 34.1%) (R: 34.4%:    6119) PV: B6 C7 C1 D1 B5 A6 D7 B7 A7 A4 D9 
+  B7 ->   10168 (U: 33.9%) (R: 35.2%:    3657) PV: B7 C7 B5 
+  C7 ->    9662 (U: 33.9%) (R: 35.2%:    3369) PV: C7 B7 F3 C8 E2 C1 D1 
+  B5 ->    3505 (U: 33.4%) (R: 36.6%:    3575) PV: B5 B6 B7 A5 D8 C7 
+  C1 ->     931 (U: 31.7%) (R: 35.2%:    1264) PV: C1 D1 B5 
+  D7 ->     340 (U: 32.9%) (R: 34.6%:    3011) PV: D7 D8 F3 
+====================================
+5123 visits, score 34.1% (from 33.6%) PV: B6 C7 C1 D1 B5 A6 D7 B7 A7 A4 D9 
+
+30752 visits, 14484 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . + . + X O X X  7
+ 6 .(X)O . . X X O .  6
+ 5 . . O X X X O X .  5
+ 4 . X X O X O O O .  4
+ 3 . X O O O . + X .  3
+ 2 X O X O . . . . .  2
+ 1 . O . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 55A861578353AF73 Ko-Hash: BF8CECB811FCCCE3
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 5124, Win: 65.8%, PV: 
+Nodes: 7124, Win: 66.6%, PV: C7 C1 D1 B5 
+Nodes: 9124, Win: 67.7%, PV: C7 C1 D1 B5 A6 
+Nodes: 11124, Win: 68.3%, PV: C7 B7 B5 C1 G8 J5 
+Nodes: 13124, Win: 69.8%, PV: C7 C1 D1 B5 B7 A8 A6 
+Nodes: 15124, Win: 70.7%, PV: C7 C1 D1 B5 B7 D6 F3 
+
+  C7 ->   12833 (U: 72.3%) (R: 73.0%:    9917) PV: C7 C1 D1 B5 B7 D6 F3 
+  D7 ->    1044 (U: 63.3%) (R: 72.7%:    3189) PV: D7 
+  A4 ->     292 (U: 60.0%) (R: 80.0%:    2024) PV: A4 
+  G8 ->     201 (U: 60.7%) (R: 78.4%:    2969) PV: G8 
+  A6 ->     200 (U: 64.5%) (R: 75.8%:    3190) PV: A6 F3 
+  C1 ->     170 (U: 61.2%) (R: 74.9%:    3201) PV: C1 
+====================================
+12833 visits, score 72.3% (from 70.7%) PV: C7 C1 D1 B5 B7 D6 F3 
+
+15125 visits, 11634 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . .(O). + X O X X  7
+ 6 . X O . . X X O .  6
+ 5 . . O X X X O X .  5
+ 4 . X X O X O O O .  4
+ 3 . X O O O . + X .  3
+ 2 X O X O . . . . .  2
+ 1 . O . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 2BCEAA71D78AC945 Ko-Hash: 6A278C53EEE80118
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 12834, Win: 27.7%, PV: 
+Nodes: 14834, Win: 28.3%, PV: C1 
+Nodes: 16834, Win: 29.2%, PV: F3 G3 B5 F2 A7 
+Nodes: 18834, Win: 29.4%, PV: F3 F2 E2 G3 B5 B9 
+Nodes: 20834, Win: 29.6%, PV: F3 F2 B7 B8 C1 D1 B5 A7 
+Nodes: 22834, Win: 29.9%, PV: F3 F2 B7 B8 D1 C1 B5 G8 G2 A9 
+
+  F3 ->    8056 (U: 33.3%) (R: 33.6%:    8712) PV: F3 F2 B7 B8 D1 C1 B5 G8 G2 A9 
+  C1 ->    4200 (U: 28.3%) (R: 38.2%:    1203) PV: C1 
+  B7 ->    4153 (U: 28.1%) (R: 38.2%:    1772) PV: B7 
+  B5 ->    4383 (U: 27.7%) (R: 40.6%:    2696) PV: B5 
+  B8 ->    1091 (U: 32.0%) (R: 34.9%:    3436) PV: B8 B7 C1 G2 E9 
+  D7 ->     688 (U: 30.9%) (R: 35.3%:    3140) PV: D7 B5 C1 D1 
+====================================
+8056 visits, score 33.3% (from 29.9%) PV: F3 F2 B7 B8 D1 C1 B5 G8 G2 A9 
+
+22835 visits, 8926 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . O . + X O X X  7
+ 6 . X O . . X X O .  6
+ 5 . . O X X X O X .  5
+ 4 . X X O X O O O .  4
+ 3 . X O O O(X)+ X .  3
+ 2 X O X O . . . . .  2
+ 1 . O . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 1EA05E40670C848F Ko-Hash: F484D3AFF5A3E71F
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 8057, Win: 66.7%, PV: 
+Nodes: 10057, Win: 66.1%, PV: F2 B7 B8 B5 A7 D1 C1 J9 
+Nodes: 12057, Win: 65.7%, PV: F2 B7 B8 B5 A7 D7 G8 J6 A5 C1 
+Nodes: 14057, Win: 65.6%, PV: F2 B7 B8 B5 A7 D7 G8 J6 A5 C1 
+Nodes: 16057, Win: 66.3%, PV: F2 B7 B8 B5 A7 D7 G8 J6 A5 C1 
+Nodes: 18057, Win: 66.6%, PV: F2 B7 B5 C1 J8 B8 D9 G8 J6 
+
+  F2 ->   14931 (U: 67.3%) (R: 66.5%:    9859) PV: F2 B7 B5 C1 J8 B8 D9 G8 J6 
+  G3 ->    1920 (U: 64.7%) (R: 69.3%:    4719) PV: G3 pass 
+  G8 ->     671 (U: 62.8%) (R: 71.7%:    3167) PV: G8 
+  B8 ->     200 (U: 62.0%) (R: 70.6%:    2384) PV: B8 E2 C1 
+  A8 ->      99 (U: 65.7%) (R: 66.6%:    3844) PV: A8 
+  E1 ->      59 (U: 62.8%) (R: 65.9%:    4407) PV: E1 
+====================================
+14931 visits, score 67.3% (from 66.6%) PV: F2 B7 B5 C1 J8 B8 D9 G8 J6 
+
+18058 visits, 10470 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . . O . + X O X X  7
+ 6 . X O . . X X O .  6
+ 5 . . O X X X O X .  5
+ 4 . X X O X O O O .  4
+ 3 . X O O O X + X .  3
+ 2 X O X O .(O). . .  2
+ 1 . O . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: C174F2B050BEA878 Ko-Hash: 809DD49269DC6025
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 14932, Win: 32.7%, PV: 
+Nodes: 16932, Win: 33.5%, PV: B7 
+Nodes: 18932, Win: 33.6%, PV: B7 
+Nodes: 20932, Win: 34.3%, PV: B7 
+Nodes: 22932, Win: 35.4%, PV: B7 
+Nodes: 24932, Win: 35.6%, PV: B7 
+
+  B7 ->   12376 (U: 33.6%) (R: 44.2%:    2868) PV: B7 
+  B5 ->    5723 (U: 42.6%) (R: 42.6%:    6216) PV: B5 D6 D7 D8 E7 G8 C8 
+  G3 ->    3790 (U: 37.5%) (R: 39.8%:    5319) PV: G3 B5 C8 J5 E2 C1 H9 
+  E2 ->    1254 (U: 30.1%) (R: 50.0%:    1563) PV: E2 G3 B5 
+  D1 ->     600 (U: 29.0%) (R: 44.1%:    2538) PV: D1 C1 G3 
+  D7 ->     312 (U: 28.8%) (R: 45.0%:    2595) PV: D7 
+====================================
+12376 visits, score 33.6% (from 35.6%) PV: B7 
+
+24933 visits, 10612 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 .(X)O . + X O X X  7
+ 6 . X O . . X X O .  6
+ 5 . . O X X X O X .  5
+ 4 . X X O X O O O .  4
+ 3 . X O O O X + X .  3
+ 2 X O X O . O . . .  2
+ 1 . O . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 15632C1C1B51240C Ko-Hash: FF47A1F389FE479C
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 12377, Win: 66.4%, PV: 
+Nodes: 14377, Win: 67.2%, PV: B5 C1 G3 C8 D7 
+Nodes: 16377, Win: 67.5%, PV: B5 C1 G8 J5 J4 G3 J2 
+Nodes: 18377, Win: 68.1%, PV: B5 C1 G8 J3 D1 D8 J5 
+Nodes: 20377, Win: 69.3%, PV: B5 C1 G8 J3 D1 D8 J5 J6 J8 
+Nodes: 22377, Win: 70.1%, PV: B5 C1 G8 J5 J4 J6 D1 B9 C8 A5 E7 
+
+  B5 ->   14326 (U: 73.5%) (R: 74.6%:    9991) PV: B5 C1 G8 J5 J4 J6 D1 B9 C8 A5 E7 
+  B8 ->    6627 (U: 64.4%) (R: 76.5%:    4123) PV: B8 
+  D7 ->     850 (U: 65.0%) (R: 75.1%:    2898) PV: D7 
+  E8 ->     114 (U: 62.3%) (R: 72.2%:    3475) PV: E8 
+  F9 ->      65 (U: 69.3%) (R: 73.1%:    3863) PV: F9 
+  J9 ->      54 (U: 61.2%) (R: 75.0%:    1387) PV: J9 
+====================================
+14326 visits, score 73.5% (from 70.1%) PV: B5 C1 G8 J5 J4 J6 D1 B9 C8 A5 E7 
+
+22378 visits, 10691 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . X O . + X O X X  7
+ 6 . X O . . X X O .  6
+ 5 .(O)O X X X O X .  5
+ 4 . X X O X O O O .  4
+ 3 . X O O O X + X .  3
+ 2 X O X O . O . . .  2
+ 1 . O . . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 1DA700DD57E9F01C Ko-Hash: 5C4E26FF6E8B3841
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 14327, Win: 26.5%, PV: pass 
+Nodes: 16327, Win: 26.8%, PV: C1 G8 J5 
+Nodes: 18327, Win: 26.9%, PV: C1 G8 J5 
+Nodes: 20327, Win: 26.9%, PV: C1 G8 J5 J4 D1 
+Nodes: 22327, Win: 26.5%, PV: C1 G8 J5 J4 J6 
+Nodes: 24327, Win: 26.1%, PV: C1 G8 J5 J4 G3 D1 B9 
+
+  C1 ->   14311 (U: 26.5%) (R: 28.8%:    3589) PV: C1 G8 J5 J4 G3 D1 B9 
+  G3 ->    6132 (U: 26.9%) (R: 27.6%:    7065) PV: G3 C8 B8 C1 D1 D8 A1 
+  D1 ->    1538 (U: 23.7%) (R: 34.3%:    2419) PV: D1 G3 E2 F3 
+  J6 ->     615 (U: 26.3%) (R: 26.5%:    4876) PV: J6 
+  E2 ->     600 (U: 22.0%) (R: 34.1%:    1974) PV: E2 E1 E6 C1 
+  D7 ->     223 (U: 25.5%) (R: 28.3%:    3008) PV: D7 A4 E2 
+====================================
+14311 visits, score 26.5% (from 26.1%) PV: C1 G8 J5 J4 G3 D1 B9 
+
+24328 visits, 12115 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . . O .  8
+ 7 . X O . + X O X X  7
+ 6 . X O . . X X O .  6
+ 5 . O O X X X O X .  5
+ 4 . X X O X O O O .  4
+ 3 . X O O O X + X .  3
+ 2 X O X O . O . . .  2
+ 1 . O(X). . . . . .  1
+   a b c d e f g h j 
+
+Hash: C78364CDDEF43E36 Ko-Hash: 2DA7E9224C5B5DA6
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 14312, Win: 73.5%, PV: 
+Nodes: 16312, Win: 73.5%, PV: G8 J5 D8 
+Nodes: 18312, Win: 73.6%, PV: G8 A1 G3 J5 J4 J6 A4 
+Nodes: 20312, Win: 73.7%, PV: G8 A1 G3 J8 A8 C9 J5 H1 
+Nodes: 22312, Win: 73.6%, PV: G8 A1 G3 B8 B2 J5 A4 B1 D8 H9 
+Nodes: 24312, Win: 73.6%, PV: G8 A1 G3 B8 B2 J5 A4 B1 D8 E1 D9 J4 
+
+  G8 ->   19276 (U: 74.9%) (R: 73.6%:   10364) PV: G8 A1 G3 B8 B2 J5 A4 B1 D8 E1 D9 J4 
+  G3 ->    2212 (U: 69.6%) (R: 76.3%:    1109) PV: G3 
+  J8 ->    1540 (U: 70.4%) (R: 73.8%:    3983) PV: J8 pass 
+  A7 ->     358 (U: 70.2%) (R: 72.5%:    2382) PV: A7 
+  J5 ->     171 (U: 63.8%) (R: 78.2%:    3111) PV: J5 
+  A8 ->     153 (U: 65.4%) (R: 74.1%:    2418) PV: A8 
+====================================
+19276 visits, score 74.9% (from 73.6%) PV: G8 A1 G3 B8 B2 J5 A4 B1 D8 E1 D9 J4 
+
+24313 visits, 10429 nodes
+
+
+Passes: 0            Black (X) Prisoners: 0
+Black (X) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . .(O)O .  8
+ 7 . X O . + X O X X  7
+ 6 . X O . . X X O .  6
+ 5 . O O X X X O X .  5
+ 4 . X X O X O O O .  4
+ 3 . X O O O X + X .  3
+ 2 X O X O . O . . .  2
+ 1 . O X . . . . . .  1
+   a b c d e f g h j 
+
+Hash: C4C03B7EDF065DD5 Ko-Hash: 85291D5CE6649588
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 19277, Win: 25.1%, PV: pass 
+Nodes: 21277, Win: 25.4%, PV: A1 G3 B8 
+Nodes: 23277, Win: 25.6%, PV: A1 G3 J6 B8 B9 E7 A8 A4 
+Nodes: 25277, Win: 25.7%, PV: A1 G3 J6 B8 B9 E7 F1 J3 E6 E9 
+Nodes: 27277, Win: 26.3%, PV: A1 G3 B8 B2 A4 D6 J5 E7 H9 
+Nodes: 29277, Win: 27.2%, PV: A1 G3 B8 B2 F8 A8 J6 C8 D6 A6 
+
+  A1 ->   16759 (U: 29.6%) (R: 32.4%:    8958) PV: A1 G3 B8 B2 F8 A8 J6 C8 D6 A6 
+  J5 ->    4538 (U: 24.6%) (R: 32.6%:    3486) PV: J5 
+  J3 ->    1480 (U: 25.4%) (R: 27.3%:    3460) PV: J3 
+  J6 ->     774 (U: 25.5%) (R: 33.7%:    3193) PV: J6 D1 C8 D8 
+  D8 ->     736 (U: 23.7%) (R: 32.8%:    3493) PV: D8 
+  A5 ->     558 (U: 25.0%) (R: 33.8%:    3592) PV: A5 
+====================================
+16759 visits, score 29.6% (from 27.2%) PV: A1 G3 B8 B2 F8 A8 J6 C8 D6 A6 
+
+29278 visits, 10047 nodes
+
+
+Passes: 0            Black (X) Prisoners: 2
+White (O) to move    White (O) Prisoners: 0
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . O O .  8
+ 7 . X O . + X O X X  7
+ 6 . X O . . X X O .  6
+ 5 . O O X X X O X .  5
+ 4 . X X O X O O O .  4
+ 3 . X O O O X + X .  3
+ 2 X . X O . O . . .  2
+ 1(X). X . . . . . .  1
+   a b c d e f g h j 
+
+Hash: F27D7244D221F0BD Ko-Hash: B711A5D0AF22188B
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 16760, Win: 70.4%, PV: 
+Nodes: 18760, Win: 70.7%, PV: G3 B8 B2 F8 
+Nodes: 20760, Win: 71.5%, PV: G3 B8 B2 F8 
+Nodes: 22760, Win: 72.2%, PV: G3 B8 F8 J6 D8 D6 E7 G2 J4 E8 
+Nodes: 24760, Win: 72.7%, PV: G3 B8 F8 J6 D8 D6 E7 G2 J4 E8 J9 
+Nodes: 26760, Win: 72.1%, PV: G3 B8 F8 J6 D8 D6 E7 G2 J4 E8 J9 
+
+  G3 ->   25681 (U: 72.5%) (R: 74.9%:    9899) PV: G3 B8 F8 J6 D8 D6 E7 G2 J4 E8 J9 
+  B2 ->     200 (U: 57.0%) (R: 75.5%:    4315) PV: B2 
+  H2 ->     192 (U: 63.6%) (R: 78.4%:    3845) PV: H2 E8 
+  E1 ->     142 (U: 62.7%) (R: 77.1%:    4834) PV: E1 J6 
+  E9 ->      74 (U: 66.3%) (R: 73.9%:    4745) PV: E9 
+  A8 ->      67 (U: 65.7%) (R: 71.9%:    2708) PV: A8 
+====================================
+25681 visits, score 72.5% (from 72.1%) PV: G3 B8 F8 J6 D8 D6 E7 G2 J4 E8 J9 
+
+26761 visits, 10053 nodes
+
+
+Passes: 0            Black (X) Prisoners: 2
+Black (X) to move    White (O) Prisoners: 1
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . O O .  8
+ 7 . X O . + X O X X  7
+ 6 . X O . . X X O .  6
+ 5 . O O X X X O X .  5
+ 4 . X X O X O O O .  4
+ 3 . X O O O .(O)X .  3
+ 2 X . X O . O . . .  2
+ 1 X . X . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 839017DA072713C4 Ko-Hash: C77D3D282EC463FE
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 25682, Win: 27.5%, PV: pass 
+Nodes: 27682, Win: 27.7%, PV: B8 
+Nodes: 29682, Win: 27.6%, PV: J6 B8 H2 G2 E1 E2 D1 J4 H6 F8 H9 G1 
+Nodes: 31682, Win: 27.6%, PV: J6 B8 H2 G2 E1 E2 D1 J4 H6 H1 pass E7 
+Nodes: 33682, Win: 28.0%, PV: J6 B8 H2 G2 E1 E2 D1 J4 H1 E7 B2 J1 F8 
+Nodes: 35682, Win: 28.4%, PV: J6 B8 H2 G2 E1 E2 D1 J4 H1 E7 B2 J1 G1 
+
+  J6 ->   14875 (U: 31.2%) (R: 31.0%:    9850) PV: J6 B8 H2 G2 E1 E2 D1 J4 H1 E7 B2 J1 G1 
+  B8 ->   15418 (U: 27.3%) (R: 32.9%:     774) PV: B8 
+  J5 ->    1297 (U: 24.9%) (R: 29.0%:    4731) PV: J5 
+  J8 ->    1100 (U: 25.9%) (R: 30.1%:    5246) PV: J8 
+  F8 ->     924 (U: 24.5%) (R: 31.8%:    5745) PV: F8 
+  E2 ->     567 (U: 18.8%) (R: 44.8%:    1116) PV: E2 J5 pass 
+====================================
+14875 visits, score 31.2% (from 28.4%) PV: J6 B8 H2 G2 E1 E2 D1 J4 H1 E7 B2 J1 G1 
+
+35683 visits, 9805 nodes
+
+
+Passes: 0            Black (X) Prisoners: 3
+White (O) to move    White (O) Prisoners: 1
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . . . . . . O O .  8
+ 7 . X O . + X O X X  7
+ 6 . X O . . X X .(X) 6
+ 5 . O O X X X O X .  5
+ 4 . X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O . O . . .  2
+ 1 X . X . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 7187446F4CCFB3E8 Ko-Hash: 5C835F5BE95D9D4F
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 14876, Win: 68.8%, PV: 
+Nodes: 16876, Win: 68.6%, PV: B8 H2 G2 E1 E2 D1 J4 H1 E7 
+Nodes: 18876, Win: 68.8%, PV: B8 H2 G2 E1 E2 D1 J4 H1 E7 B2 
+Nodes: 20876, Win: 69.4%, PV: B8 H2 G2 E1 D1 C8 A6 E2 F1 A4 
+Nodes: 22876, Win: 69.9%, PV: B8 H2 G2 E1 D1 C8 A6 C9 E7 pass 
+Nodes: 24876, Win: 70.1%, PV: B8 H2 G2 E1 D1 C8 A6 C9 A4 E2 F3 D7 B1 J9 
+
+  B8 ->   22927 (U: 70.7%) (R: 72.0%:    9869) PV: B8 H2 G2 E1 D1 C8 A6 C9 A4 E2 F3 D7 B1 J9 
+  A4 ->     703 (U: 65.9%) (R: 76.8%:    3305) PV: A4 C8 G2 
+  G2 ->     201 (U: 65.2%) (R: 62.7%:     523) PV: G2 
+  F8 ->     201 (U: 66.7%) (R: 72.7%:    3551) PV: F8 
+  B9 ->     200 (U: 66.0%) (R: 73.2%:    3621) PV: B9 D7 
+  J1 ->     175 (U: 58.3%) (R: 71.9%:    2456) PV: J1 
+====================================
+22927 visits, score 70.7% (from 70.1%) PV: B8 H2 G2 E1 D1 C8 A6 C9 A4 E2 F3 D7 B1 J9 
+
+24877 visits, 12301 nodes
+
+
+Passes: 0            Black (X) Prisoners: 3
+Black (X) to move    White (O) Prisoners: 1
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 .(O). . . . O O .  8
+ 7 . X O . + X O X X  7
+ 6 . X O . . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 . X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O . O . . .  2
+ 1 X . X . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 281BBDA5739C22BD Ko-Hash: AED20D5C7DC3A7D7
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 22928, Win: 29.3%, PV: pass 
+Nodes: 24928, Win: 29.5%, PV: H2 
+Nodes: 26928, Win: 29.7%, PV: H2 G2 E1 
+Nodes: 28928, Win: 30.3%, PV: H2 G2 E1 
+Nodes: 30928, Win: 30.9%, PV: H2 G2 E1 
+Nodes: 32928, Win: 31.2%, PV: C8 A6 E1 J4 H2 H1 G1 A3 A8 A7 F1 B2 A4 G2 D1 E8 J2 
+
+  C8 ->    9389 (U: 36.1%) (R: 35.6%:   10214) PV: C8 A6 E1 J4 H2 H1 G1 A3 A8 A7 F1 B2 A4 G2 D1 E8 J2 
+  H2 ->   17018 (U: 30.4%) (R: 39.4%:    2565) PV: H2 G2 E1 
+  B9 ->    1752 (U: 27.9%) (R: 37.9%:    3483) PV: B9 
+  F1 ->    1655 (U: 28.9%) (R: 36.2%:    3150) PV: F1 
+  G2 ->     801 (U: 23.0%) (R: 44.1%:    3389) PV: G2 
+  E2 ->     623 (U: 21.3%) (R: 41.4%:    3036) PV: E2 
+====================================
+9389 visits, score 36.1% (from 31.2%) PV: C8 A6 E1 J4 H2 H1 G1 A3 A8 A7 F1 B2 A4 G2 D1 E8 J2 
+
+32929 visits, 8447 nodes
+
+
+Passes: 0            Black (X) Prisoners: 3
+White (O) to move    White (O) Prisoners: 1
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . O(X). . . O O .  8
+ 7 . X O . + X O X X  7
+ 6 . X O . . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 . X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O . O . . .  2
+ 1 X . X . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 62780C691C4B80F3 Ko-Hash: 4F7C175DB9D9AE54
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 9390, Win: 63.9%, PV: pass 
+Nodes: 11390, Win: 64.5%, PV: A6 E1 
+Nodes: 13390, Win: 66.5%, PV: A6 E1 
+Nodes: 15390, Win: 67.5%, PV: A4 H2 B2 D8 A3 B1 
+Nodes: 17390, Win: 68.4%, PV: A4 E7 C9 H2 G2 E1 B2 B1 H1 J2 E2 D1 
+Nodes: 19390, Win: 68.8%, PV: A4 E7 C9 H2 G2 E1 B2 B1 H1 J2 E2 D1 
+
+  A4 ->    9230 (U: 74.3%) (R: 73.6%:   10064) PV: A4 E7 C9 H2 G2 E1 B2 B1 H1 J2 E2 D1 
+  A6 ->    8854 (U: 64.4%) (R: 75.3%:    6228) PV: A6 E1 
+  H2 ->     237 (U: 55.3%) (R: 77.1%:    2031) PV: H2 
+  E1 ->     201 (U: 61.2%) (R: 75.3%:    4622) PV: E1 
+  E8 ->     187 (U: 63.7%) (R: 69.6%:    3557) PV: E8 H2 
+  G2 ->     180 (U: 64.5%) (R: 75.0%:    2525) PV: G2 A6 
+====================================
+9230 visits, score 74.3% (from 68.8%) PV: A4 E7 C9 H2 G2 E1 B2 B1 H1 J2 E2 D1 
+
+19391 visits, 9328 nodes
+
+
+Passes: 0            Black (X) Prisoners: 3
+Black (X) to move    White (O) Prisoners: 1
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . O X . . . O O .  8
+ 7 . X O . + X O X X  7
+ 6 . X O . . X X . X  6
+ 5 . O O X X X O X .  5
+ 4(O)X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O . O . . .  2
+ 1 X . X . . . . . .  1
+   a b c d e f g h j 
+
+Hash: 3F26138F6AAD3BE3 Ko-Hash: B9EFA37664F2BE89
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 9231, Win: 25.7%, PV: pass 
+Nodes: 11231, Win: 27.1%, PV: E7 
+Nodes: 13231, Win: 27.7%, PV: A8 B9 A6 A5 A9 B2 E7 
+Nodes: 15231, Win: 27.4%, PV: C9 A8 D1 B2 J9 
+Nodes: 17231, Win: 26.3%, PV: C9 A8 D1 B2 J9 
+Nodes: 19231, Win: 26.7%, PV: D1 B2 B1 H2 D6 A8 E2 F3 A5 
+
+  D1 ->    3391 (U: 29.7%) (R: 27.9%:    5389) PV: D1 B2 B1 H2 D6 A8 E2 F3 A5 
+  C9 ->    2862 (U: 27.4%) (R: 28.1%:    5293) PV: C9 A8 D1 B2 J9 
+  A8 ->    4440 (U: 27.3%) (R: 28.7%:    6016) PV: A8 B9 H2 B2 D8 G2 E1 
+  E7 ->    4065 (U: 26.7%) (R: 29.0%:    4324) PV: E7 
+  H2 ->    2726 (U: 25.0%) (R: 32.3%:    3023) PV: H2 
+  E2 ->    1322 (U: 21.7%) (R: 40.3%:    1843) PV: E2 B2 J4 
+====================================
+3391 visits, score 29.7% (from 26.7%) PV: D1 B2 B1 H2 D6 A8 E2 F3 A5 
+
+19232 visits, 9914 nodes
+
+
+Passes: 0            Black (X) Prisoners: 3
+White (O) to move    White (O) Prisoners: 1
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . O X . . . O O .  8
+ 7 . X O . + X O X X  7
+ 6 . X O . . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 O X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O . O . . .  2
+ 1 X . X(X). . . . .  1
+   a b c d e f g h j 
+
+Hash: 2EA6E8E79C6D2740 Ko-Hash: 3A2F3D339FF09E7
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 3392, Win: 70.3%, PV: 
+Nodes: 5392, Win: 71.3%, PV: B2 B1 H2 D6 A6 E2 E1 D8 J1 
+Nodes: 7392, Win: 70.4%, PV: B2 B1 H2 D6 A8 E2 F3 A5 
+Nodes: 9392, Win: 71.1%, PV: B2 B1 H2 D6 A8 E2 F3 A5 A6 
+Nodes: 11392, Win: 73.7%, PV: B2 B1 H2 D6 A8 E1 E2 C9 
+Nodes: 13392, Win: 74.8%, PV: B2 B1 H2 D6 A8 E2 F3 A6 A5 E6 
+
+  B2 ->   12094 (U: 75.8%) (R: 82.8%:   13073) PV: B2 B1 H2 D6 A8 E2 F3 A6 A5 E6 
+  B1 ->     400 (U: 63.0%) (R: 88.3%:    1100) PV: B1 H2 A5 
+  A7 ->     231 (U: 70.6%) (R: 78.2%:    5140) PV: A7 D6 J3 
+  E2 ->     200 (U: 64.0%) (R: 81.7%:    1833) PV: E2 J4 
+  B9 ->     173 (U: 69.4%) (R: 76.1%:    2631) PV: B9 A6 
+  J4 ->      46 (U: 71.8%) (R: 72.1%:    3868) PV: J4 
+====================================
+12094 visits, score 75.8% (from 74.8%) PV: B2 B1 H2 D6 A8 E2 F3 A6 A5 E6 
+
+13393 visits, 11098 nodes
+
+
+Passes: 0            Black (X) Prisoners: 3
+Black (X) to move    White (O) Prisoners: 1
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . O X . . . O O .  8
+ 7 . X O . + X O X X  7
+ 6 . X O . . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 O X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X(O)X O . O . . .  2
+ 1 X . X X . . . . .  1
+   a b c d e f g h j 
+
+Hash: F3A733F33F5A1EC1 Ko-Hash: 756E830A31059BAB
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 12095, Win: 24.2%, PV: pass 
+Nodes: 14095, Win: 24.1%, PV: B1 H2 D6 
+Nodes: 16095, Win: 24.2%, PV: B1 H2 D6 A8 D8 A6 B9 
+Nodes: 18095, Win: 24.1%, PV: B1 H2 D6 A8 D8 A6 B9 A5 E2 
+Nodes: 20095, Win: 24.1%, PV: B1 H2 D6 A8 D8 A6 B9 E2 
+Nodes: 22095, Win: 23.7%, PV: B1 H2 D6 A8 D8 A6 B9 E2 E9 F8 
+
+  B1 ->   19429 (U: 24.7%) (R: 22.1%:   10263) PV: B1 H2 D6 A8 D8 A6 B9 E2 E9 F8 
+  A6 ->     831 (U: 20.6%) (R: 30.3%:    2168) PV: A6 A5 E2 E1 
+  E2 ->     600 (U: 15.1%) (R: 35.2%:    1681) PV: E2 A3 pass 
+  H2 ->     234 (U: 21.3%) (R: 21.8%:     467) PV: H2 
+  A5 ->     229 (U:  8.2%) (R: 38.1%:    1773) PV: A5 A3 pass 
+  A8 ->     201 (U: 18.4%) (R: 28.7%:    2079) PV: A8 
+====================================
+19429 visits, score 24.7% (from 23.7%) PV: B1 H2 D6 A8 D8 A6 B9 E2 E9 F8 
+
+22096 visits, 15263 nodes
+
+
+Passes: 0            Black (X) Prisoners: 4
+White (O) to move    White (O) Prisoners: 1
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . O X . . . O O .  8
+ 7 . X O . + X O X X  7
+ 6 . X O . . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 O X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O . O . . .  2
+ 1 X(X)X X . . . . .  1
+   a b c d e f g h j 
+
+Hash: 58188003B7289EFE Ko-Hash: 41ADA5DE8ECE5F3F
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 19430, Win: 75.3%, PV: 
+Nodes: 21430, Win: 75.2%, PV: H2 D6 
+Nodes: 23430, Win: 75.1%, PV: H2 B9 A8 C9 
+Nodes: 25430, Win: 74.9%, PV: H2 D6 A8 D8 A6 B9 
+Nodes: 27430, Win: 75.2%, PV: H2 D6 A8 D8 A6 B9 
+Nodes: 29430, Win: 75.4%, PV: H2 D6 A8 D8 A6 B9 E2 pass 
+
+  H2 ->   28489 (U: 75.9%) (R: 75.6%:   10039) PV: H2 D6 A8 D8 A6 B9 E2 pass 
+  D8 ->     202 (U: 67.9%) (R: 77.9%:    3216) PV: D8 
+  E2 ->     202 (U: 60.4%) (R: 84.8%:    1693) PV: E2 
+  A9 ->     182 (U: 61.6%) (R: 77.6%:    2376) PV: A9 
+  G2 ->     101 (U: 64.4%) (R: 72.9%:    3735) PV: G2 
+  A6 ->      29 (U: 65.6%) (R: 78.4%:    4739) PV: A6 
+====================================
+28489 visits, score 75.9% (from 75.4%) PV: H2 D6 A8 D8 A6 B9 E2 pass 
+
+29431 visits, 17511 nodes
+
+
+Passes: 0            Black (X) Prisoners: 4
+Black (X) to move    White (O) Prisoners: 1
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . O X . . . O O .  8
+ 7 . X O . + X O X X  7
+ 6 . X O . . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 O X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O . O .(O).  2
+ 1 X X X X . . . . .  1
+   a b c d e f g h j 
+
+Hash: E68313DB3DE40A5 Ko-Hash: BC10BF2D21F52AA9
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 28490, Win: 24.1%, PV: pass 
+Nodes: 30490, Win: 24.2%, PV: D6 A8 D8 
+Nodes: 32490, Win: 24.8%, PV: D6 A8 D8 
+Nodes: 34490, Win: 25.0%, PV: D6 A8 D8 
+Nodes: 36490, Win: 24.8%, PV: D6 A8 D8 
+Nodes: 38490, Win: 24.6%, PV: D6 A8 D8 
+
+  D6 ->   16947 (U: 26.0%) (R: 27.5%:    7411) PV: D6 A8 D8 
+  B9 ->    4989 (U: 25.2%) (R: 28.3%:    3928) PV: B9 
+  A8 ->    3466 (U: 24.0%) (R: 27.9%:    2784) PV: A8 
+  E2 ->    3221 (U: 22.6%) (R: 37.5%:    2388) PV: E2 F3 J3 A5 
+  D8 ->    1657 (U: 24.9%) (R: 28.6%:    4371) PV: D8 A7 A8 A6 E2 F3 
+  A5 ->    1194 (U: 19.6%) (R: 37.9%:    2121) PV: A5 D8 C9 
+====================================
+16947 visits, score 26.0% (from 24.6%) PV: D6 A8 D8 
+
+38491 visits, 14745 nodes
+
+
+Passes: 0            Black (X) Prisoners: 4
+White (O) to move    White (O) Prisoners: 1
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . O X . . . O O .  8
+ 7 . X O . + X O X X  7
+ 6 . X O(X). X X . X  6
+ 5 . O O X X X O X .  5
+ 4 O X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O . O . O .  2
+ 1 X X X X . . . . .  1
+   a b c d e f g h j 
+
+Hash: F96EAFF90D790AAF Ko-Hash: E0DB8A24349FCB6E
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 16948, Win: 74.0%, PV: 
+Nodes: 18948, Win: 74.4%, PV: A6 E2 E1 B9 A8 D8 
+Nodes: 20948, Win: 74.7%, PV: A6 B9 A7 J3 E2 pass 
+Nodes: 22948, Win: 75.7%, PV: A6 B9 A7 J3 E2 B6 G1 A9 J2 
+Nodes: 24948, Win: 76.5%, PV: A6 B9 A7 J3 E2 G2 A3 H9 
+Nodes: 26948, Win: 76.9%, PV: A6 B9 A7 J3 E2 G2 C9 G1 H1 D8 
+
+  A6 ->   15222 (U: 80.5%) (R: 80.9%:   10164) PV: A6 B9 A7 J3 E2 G2 C9 G1 H1 D8 
+  A8 ->   10905 (U: 72.9%) (R: 81.5%:    2895) PV: A8 pass 
+  E2 ->     202 (U: 62.4%) (R: 78.9%:     801) PV: E2 
+  D7 ->     173 (U: 68.3%) (R: 81.0%:    4921) PV: D7 
+  A7 ->     150 (U: 74.0%) (R: 79.8%:    2427) PV: A7 
+  E6 ->      62 (U: 69.4%) (R: 84.0%:    1703) PV: E6 
+====================================
+15222 visits, score 80.5% (from 76.9%) PV: A6 B9 A7 J3 E2 G2 C9 G1 H1 D8 
+
+26949 visits, 12299 nodes
+
+
+Passes: 0            Black (X) Prisoners: 4
+Black (X) to move    White (O) Prisoners: 1
+
+   a b c d e f g h j 
+ 9 . . . . . . . . .  9
+ 8 . O X . . . O O .  8
+ 7 . X O . + X O X X  7
+ 6(O)X O X . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 O X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O . O . O .  2
+ 1 X X X X . . . . .  1
+   a b c d e f g h j 
+
+Hash: 94250E5B3C102171 Ko-Hash: 265D804BAE3B4B7D
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 15223, Win: 19.5%, PV: pass 
+Nodes: 17223, Win: 19.2%, PV: B9 A7 J3 E2 G2 
+Nodes: 19223, Win: 19.7%, PV: B9 A7 J3 E2 G2 
+Nodes: 21223, Win: 20.0%, PV: B9 A7 J3 E2 B7 B6 A8 A9 C9 A8 D9 D8 
+Nodes: 23223, Win: 19.7%, PV: B9 A7 J3 E2 B7 B6 A8 A9 C9 D8 G2 D7 
+Nodes: 25223, Win: 19.5%, PV: B9 A7 J3 E2 B7 B6 A8 A9 C9 D8 G2 D7 
+
+  B9 ->   14020 (U: 20.5%) (R: 20.0%:    8856) PV: B9 A7 J3 E2 B7 B6 A8 A9 C9 D8 G2 D7 
+  E2 ->    5943 (U: 18.7%) (R: 26.8%:    1873) PV: E2 F3 A8 B9 J3 E1 
+  A8 ->    1200 (U: 18.0%) (R: 25.9%:    2971) PV: A8 A7 B9 
+  A7 ->    1110 (U: 12.9%) (R: 36.0%:     925) PV: A7 A8 E2 F3 B6 
+  E1 ->     665 (U: 19.6%) (R: 20.7%:    4962) PV: E1 E2 C9 
+  G2 ->     660 (U: 18.4%) (R: 22.8%:    1493) PV: G2 D8 E2 
+====================================
+14020 visits, score 20.5% (from 19.5%) PV: B9 A7 J3 E2 B7 B6 A8 A9 C9 D8 G2 D7 
+
+25224 visits, 13046 nodes
+
+
+Passes: 0            Black (X) Prisoners: 4
+White (O) to move    White (O) Prisoners: 1
+
+   a b c d e f g h j 
+ 9 .(X). . . . . . .  9
+ 8 . O X . . . O O .  8
+ 7 . X O . + X O X X  7
+ 6 O X O X . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 O X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O . O . O .  2
+ 1 X X X X . . . . .  1
+   a b c d e f g h j 
+
+Hash: 6C5F9A73F62150A0 Ko-Hash: 75EABFAECFC79161
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 14021, Win: 79.4%, PV: pass 
+Nodes: 16021, Win: 79.4%, PV: A7 J3 E2 B7 B6 A8 A9 C9 D8 G2 
+Nodes: 18021, Win: 79.3%, PV: A7 J3 E2 B7 B6 A8 A9 C9 D8 G2 
+Nodes: 20021, Win: 78.7%, PV: A7 B7 A8 D8 E2 E7 F1 C9 A5 A9 A3 B2 
+Nodes: 22021, Win: 78.5%, PV: A7 B7 A8 D8 E2 E7 F1 H6 H1 D7 A5 A3 
+Nodes: 24021, Win: 77.8%, PV: A7 B7 A8 D8 E2 E7 F1 H6 H1 D7 A5 C9 
+
+  A7 ->   23463 (U: 78.4%) (R: 71.7%:   10578) PV: A7 B7 A8 D8 E2 E7 F1 H6 H1 D7 A5 C9 
+  C9 ->     164 (U: 56.8%) (R: 82.3%:    2235) PV: C9 
+  D7 ->     103 (U: 57.3%) (R: 75.0%:    3761) PV: D7 
+  E1 ->      44 (U: 54.6%) (R: 76.5%:    4445) PV: E1 
+  E8 ->      41 (U: 58.6%) (R: 74.9%:    2978) PV: E8 
+  E2 ->      28 (U: 57.2%) (R: 83.8%:     595) PV: E2 
+====================================
+23463 visits, score 78.4% (from 77.8%) PV: A7 B7 A8 D8 E2 E7 F1 H6 H1 D7 A5 C9 
+
+24022 visits, 10621 nodes
+
+
+Passes: 0            Black (X) Prisoners: 4
+Black (X) to move    White (O) Prisoners: 3
+
+   a b c d e f g h j 
+ 9 . X . . . . . . .  9
+ 8 . O X . . . O O .  8
+ 7(O). O . + X O X X  7
+ 6 O . O X . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 O X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O . O . O .  2
+ 1 X X X X . . . . .  1
+   a b c d e f g h j 
+
+Hash: 5372CEC902675F96 Ko-Hash: 6BEF499F3E2A1315
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 23464, Win: 21.6%, PV: pass 
+Nodes: 25464, Win: 21.8%, PV: B7 A8 D8 E2 E7 
+Nodes: 27464, Win: 22.1%, PV: B7 A8 D8 E2 E7 F1 H6 C9 D9 J3 pass A5 pass A3 
+Nodes: 29464, Win: 22.4%, PV: B7 A8 D8 E2 E7 F1 H6 C9 D9 J3 pass A5 A3 J1 C9 E1 pass B2 
+Nodes: 31464, Win: 22.2%, PV: B7 A8 D8 E2 E7 F1 H6 C9 D9 J3 pass A5 A3 J1 C9 E1 pass B2 
+Nodes: 33464, Win: 22.4%, PV: B7 A8 D8 E2 E7 F1 H6 C9 D9 J3 pass A5 A3 J1 C9 E1 pass B2 pass 
+
+  B7 ->   19031 (U: 24.4%) (R: 33.9%:   10747) PV: B7 A8 D8 E2 E7 F1 H6 C9 D9 J3 pass A5 A3 J1 C9 E1 pass B2 pass 
+  J3 ->    7974 (U: 21.4%) (R: 25.4%:    1581) PV: J3 
+  A8 ->    1889 (U: 18.8%) (R: 44.8%:    1687) PV: A8 A9 C9 A8 
+  E2 ->    1451 (U: 16.1%) (R: 42.6%:     612) PV: E2 
+  D8 ->    1013 (U: 24.6%) (R: 25.1%:    1647) PV: D8 E1 B6 A5 A8 A3 
+  B6 ->     484 (U: 12.1%) (R: 31.9%:    1476) PV: B6 D8 J3 
+====================================
+19031 visits, score 24.4% (from 22.4%) PV: B7 A8 D8 E2 E7 F1 H6 C9 D9 J3 pass A5 A3 J1 C9 E1 pass B2 pass 
+
+33465 visits, 10112 nodes
+
+
+Passes: 0            Black (X) Prisoners: 4
+White (O) to move    White (O) Prisoners: 3
+
+   a b c d e f g h j 
+ 9 . X . . . . . . .  9
+ 8 . O X . . . O O .  8
+ 7 O(X)O . + X O X X  7
+ 6 O . O X . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 O X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O . O . O .  2
+ 1 X X X X . . . . .  1
+   a b c d e f g h j 
+
+Hash: 876510654988D3E2 Ko-Hash: 14353CFEDE0834AC
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 19032, Win: 75.6%, PV: 
+Nodes: 21032, Win: 75.6%, PV: A8 D8 E2 E7 F1 H6 
+Nodes: 23032, Win: 76.3%, PV: A8 D8 E2 E7 F1 H6 
+Nodes: 25032, Win: 76.8%, PV: A8 D8 E2 E7 F1 H6 
+Nodes: 27032, Win: 76.9%, PV: A8 D8 E2 E7 F1 H6 
+Nodes: 29032, Win: 76.8%, PV: A8 D8 E2 G1 D7 E8 E1 J2 J1 E6 J8 G2 J4 pass J5 H6 
+
+  A8 ->   27882 (U: 77.2%) (R: 76.6%:   10306) PV: A8 D8 E2 G1 D7 E8 E1 J2 J1 E6 J8 G2 J4 pass J5 H6 
+  C9 ->     840 (U: 71.0%) (R: 82.7%:    2045) PV: C9 J3 
+  B6 ->     103 (U: 76.7%) (R: 74.9%:    6677) PV: B6 D8 
+  A9 ->      37 (U: 70.3%) (R: 74.2%:    4609) PV: A9 
+  J3 ->      31 (U: 71.0%) (R: 78.3%:    5951) PV: J3 
+  F1 ->      11 (U: 45.5%) (R: 78.4%:    4415) PV: F1 
+====================================
+27882 visits, score 77.2% (from 76.8%) PV: A8 D8 E2 G1 D7 E8 E1 J2 J1 E6 J8 G2 J4 pass J5 H6 
+
+29033 visits, 9336 nodes
+
+
+Passes: 0            Black (X) Prisoners: 4
+Black (X) to move    White (O) Prisoners: 3
+
+   a b c d e f g h j 
+ 9 . X . . . . . . .  9
+ 8(O)O X . . . O O .  8
+ 7 O X O . + X O X X  7
+ 6 O . O X . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 O X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O . O . O .  2
+ 1 X X X X . . . . .  1
+   a b c d e f g h j 
+
+Hash: 370BAD892BF3F551 Ko-Hash: F962ADF17BEB9D2
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 27883, Win: 22.8%, PV: pass 
+Nodes: 29883, Win: 22.7%, PV: D8 E2 G1 D7 E8 
+Nodes: 31883, Win: 22.7%, PV: D8 E2 G1 D7 E8 E1 pass 
+Nodes: 33883, Win: 22.7%, PV: D8 E2 G1 D7 E8 E1 pass 
+Nodes: 35883, Win: 22.6%, PV: D8 E2 E7 F1 E1 
+Nodes: 37883, Win: 22.8%, PV: D8 E2 E7 F1 E1 
+
+  D8 ->   33880 (U: 23.3%) (R: 22.8%:    9889) PV: D8 E2 E7 F1 E1 
+  E2 ->    1469 (U: 16.8%) (R: 36.7%:     482) PV: E2 F3 J3 J4 
+  E9 ->    1288 (U: 21.8%) (R: 21.3%:    4954) PV: E9 
+  G2 ->     232 (U: 17.2%) (R: 21.9%:    1501) PV: G2 E1 
+pass ->     226 (U: 13.7%) (R: 30.6%:      49) PV: pass D9 
+  E1 ->     222 (U: 22.0%) (R: 23.6%:    4511) PV: E1 E2 G2 
+====================================
+33880 visits, score 23.3% (from 22.8%) PV: D8 E2 E7 F1 E1 
+
+37884 visits, 10710 nodes
+
+
+Passes: 0            Black (X) Prisoners: 4
+White (O) to move    White (O) Prisoners: 3
+
+   a b c d e f g h j 
+ 9 . X . . . . . . .  9
+ 8 O O X(X). . O O .  8
+ 7 O X O . + X O X X  7
+ 6 O . O X . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 O X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O . O . O .  2
+ 1 X X X X . . . . .  1
+   a b c d e f g h j 
+
+Hash: 4A42E8EA4111947B Ko-Hash: D912C471D6917335
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 33881, Win: 76.7%, PV: 
+Nodes: 35881, Win: 76.9%, PV: E2 E7 C9 G2 G1 D9 
+Nodes: 37881, Win: 76.9%, PV: E2 E7 C9 G2 G1 D9 
+Nodes: 39881, Win: 77.1%, PV: E2 E7 C9 G2 G1 D9 
+Nodes: 41881, Win: 77.1%, PV: E2 G1 C9 G2 F1 H1 J2 E7 J4 J5 A3 A5 
+Nodes: 43881, Win: 77.2%, PV: E2 E7 C9 G2 G1 D9 
+
+  E2 ->   41917 (U: 77.5%) (R: 78.0%:    9787) PV: E2 E7 C9 G2 G1 D9 
+  D7 ->     347 (U: 73.8%) (R: 80.0%:    3601) PV: D7 E2 E1 
+  E1 ->     241 (U: 71.4%) (R: 80.6%:    4029) PV: E1 
+  E8 ->     202 (U: 73.8%) (R: 77.9%:    3023) PV: E8 pass 
+  E6 ->     195 (U: 62.1%) (R: 82.0%:    1169) PV: E6 
+  G2 ->     127 (U: 67.8%) (R: 81.0%:    3338) PV: G2 
+====================================
+41917 visits, score 77.5% (from 77.2%) PV: E2 E7 C9 G2 G1 D9 
+
+43882 visits, 11804 nodes
+
+
+Passes: 0            Black (X) Prisoners: 4
+Black (X) to move    White (O) Prisoners: 3
+
+   a b c d e f g h j 
+ 9 . X . . . . . . .  9
+ 8 O O X X . . O O .  8
+ 7 O X O . + X O X X  7
+ 6 O . O X . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 O X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O(O)O . O .  2
+ 1 X X X X . . . . .  1
+   a b c d e f g h j 
+
+Hash: B8C8E7D366657074 Ko-Hash: 805560855A283CF7
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 41918, Win: 22.5%, PV: pass 
+Nodes: 43918, Win: 22.5%, PV: E7 C9 G2 G1 pass 
+Nodes: 45918, Win: 22.5%, PV: G1 C9 G2 F1 J3 J1 E6 
+Nodes: 47918, Win: 22.5%, PV: G1 C9 G2 F1 J3 J1 E8 H1 E7 F8 D9 A5 G2 A3 
+Nodes: 49918, Win: 22.5%, PV: G1 C9 G2 F1 J3 J1 E8 H1 E7 F8 D9 A5 G2 A3 
+Nodes: 51918, Win: 22.5%, PV: G1 C9 G2 F1 J3 J1 E8 H1 E7 F8 D9 A5 G2 A3 
+
+  G1 ->   28538 (U: 22.8%) (R: 22.5%:   10889) PV: G1 C9 G2 F1 J3 J1 E8 H1 E7 F8 D9 A5 G2 A3 
+  E7 ->   16174 (U: 22.8%) (R: 21.4%:    3393) PV: E7 C9 G2 G1 pass 
+  C9 ->    1467 (U: 22.0%) (R: 23.3%:    5441) PV: C9 A5 D7 
+  D7 ->    1005 (U: 22.0%) (R: 23.4%:    4909) PV: D7 A5 C9 
+  E9 ->     963 (U: 20.6%) (R: 20.3%:    5231) PV: E9 
+pass ->     824 (U: 18.4%) (R: 29.2%:      41) PV: pass C9 pass 
+====================================
+28538 visits, score 22.8% (from 22.5%) PV: G1 C9 G2 F1 J3 J1 E8 H1 E7 F8 D9 A5 G2 A3 
+
+51919 visits, 12677 nodes
+
+
+Passes: 0            Black (X) Prisoners: 4
+White (O) to move    White (O) Prisoners: 3
+
+   a b c d e f g h j 
+ 9 . X . . . . . . .  9
+ 8 O O X X . . O O .  8
+ 7 O X O . + X O X X  7
+ 6 O . O X . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 O X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O O O . O .  2
+ 1 X X X X . .(X). .  1
+   a b c d e f g h j 
+
+Hash: 774E604B858FBA5F Ko-Hash: E41E4CD0120F5D11
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 28539, Win: 77.2%, PV: 
+Nodes: 30539, Win: 77.0%, PV: C9 G2 F1 H1 J2 E7 
+Nodes: 32539, Win: 77.0%, PV: C9 G2 F1 H1 J2 E7 
+Nodes: 34539, Win: 77.0%, PV: C9 G2 F1 J3 
+Nodes: 36539, Win: 77.3%, PV: C9 G2 F1 H1 J2 E7 J9 pass 
+Nodes: 38539, Win: 77.2%, PV: C9 G2 F1 H1 J2 E7 J9 pass 
+
+  C9 ->   27218 (U: 77.6%) (R: 77.4%:    9735) PV: C9 G2 F1 H1 J2 E7 J9 pass 
+  D7 ->    5788 (U: 76.8%) (R: 77.2%:    1685) PV: D7 E8 
+  G2 ->    2855 (U: 76.4%) (R: 79.1%:    4077) PV: G2 D7 
+  E7 ->    1072 (U: 78.9%) (R: 77.1%:    3860) PV: E7 J4 F1 G2 H1 
+  H9 ->     405 (U: 69.4%) (R: 75.3%:    3955) PV: H9 
+  A3 ->     378 (U: 75.2%) (R: 78.6%:    4253) PV: A3 A5 D7 
+====================================
+27218 visits, score 77.6% (from 77.2%) PV: C9 G2 F1 H1 J2 E7 J9 pass 
+
+38540 visits, 10816 nodes
+
+
+Passes: 0            Black (X) Prisoners: 4
+Black (X) to move    White (O) Prisoners: 3
+
+   a b c d e f g h j 
+ 9 . X(O). . . . . .  9
+ 8 O O X X . . O O .  8
+ 7 O X O . + X O X X  7
+ 6 O . O X . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 O X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O O O . O .  2
+ 1 X X X X . . X . .  1
+   a b c d e f g h j 
+
+Hash: 378B33E222264649 Ko-Hash: F16B4B41E6B0ACA
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 27219, Win: 22.4%, PV: pass 
+Nodes: 29219, Win: 22.6%, PV: G2 F1 H1 
+Nodes: 31219, Win: 22.3%, PV: G2 F1 H1 J2 E7 
+Nodes: 33219, Win: 22.4%, PV: G2 F1 J3 J1 J4 H1 D7 G1 D9 B6 
+Nodes: 35219, Win: 23.1%, PV: G2 F1 J3 J1 J4 H1 D7 G1 D9 E6 F9 J8 C9 F8 H9 
+Nodes: 37219, Win: 23.4%, PV: G2 F1 J3 J1 J4 H1 D7 E6 E1 F8 pass J8 E8 
+
+  G2 ->   31620 (U: 24.1%) (R: 25.9%:   11776) PV: G2 F1 J3 J1 J4 H1 D7 E6 E1 F8 pass J8 E8 
+  F1 ->    1843 (U: 19.9%) (R: 33.0%:     490) PV: F1 H1 G2 E1 F1 
+  H1 ->    1201 (U: 19.7%) (R: 31.8%:     735) PV: H1 A5 G2 F1 
+  J3 ->     718 (U: 21.5%) (R: 22.7%:    1610) PV: J3 A5 F1 G2 
+  J2 ->     384 (U: 22.1%) (R: 22.9%:    2637) PV: J2 
+  A3 ->     328 (U: 20.4%) (R: 23.3%:    4380) PV: A3 E8 
+====================================
+31620 visits, score 24.1% (from 23.4%) PV: G2 F1 J3 J1 J4 H1 D7 E6 E1 F8 pass J8 E8 
+
+37220 visits, 9408 nodes
+
+
+Passes: 0            Black (X) Prisoners: 4
+White (O) to move    White (O) Prisoners: 3
+
+   a b c d e f g h j 
+ 9 . X O . . . . . .  9
+ 8 O O X X . . O O .  8
+ 7 O X O . + X O X X  7
+ 6 O . O X . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 O X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O O O(X)O .  2
+ 1 X X X X . . X . .  1
+   a b c d e f g h j 
+
+Hash: A06BB496BBF09119 Ko-Hash: 333B980D2C707657
+
+Black time: 00:05:00
+White time: 00:05:00
+
+Nodes: 31621, Win: 75.9%, PV: 
+Nodes: 33621, Win: 75.9%, PV: F1 J3 J1 J4 H1 D7 E6 E1 J8 
+Nodes: 35621, Win: 76.1%, PV: F1 J3 J1 J4 H1 D7 G2 J5 A3 E1 
+Nodes: 37621, Win: 76.1%, PV: F1 J3 J1 J4 H1 D7 G2 J5 E6 J2 J8 H9 
+Nodes: 39621, Win: 76.0%, PV: F1 J3 J1 J4 H1 D7 G2 J5 E6 D9 F8 J9 
+Nodes: 41621, Win: 75.8%, PV: F1 J3 J1 J4 H1 D7 G2 J5 E6 D9 F8 J9 
+
+  F1 ->   40726 (U: 76.0%) (R: 75.1%:    9999) PV: F1 J3 J1 J4 H1 D7 G2 J5 E6 D9 F8 J9 
+  A3 ->     184 (U: 70.2%) (R: 73.7%:    4078) PV: A3 
+  H1 ->     154 (U: 70.2%) (R: 73.0%:    3664) PV: H1 
+  E6 ->     111 (U: 64.9%) (R: 75.9%:    2119) PV: E6 F1 
+  D7 ->      85 (U: 67.1%) (R: 74.4%:     668) PV: D7 
+  A5 ->      79 (U: 67.1%) (R: 74.1%:    6523) PV: A5 
+====================================
+40726 visits, score 76.0% (from 75.8%) PV: F1 J3 J1 J4 H1 D7 G2 J5 E6 D9 F8 J9 
+
+41622 visits, 9394 nodes
+
+
+Passes: 0            Black (X) Prisoners: 4
+Black (X) to move    White (O) Prisoners: 3
+
+   a b c d e f g h j 
+ 9 . X O . . . . . .  9
+ 8 O O X X . . O O .  8
+ 7 O X O . + X O X X  7
+ 6 O . O X . X X . X  6
+ 5 . O O X X X O X .  5
+ 4 O X X O X O O O .  4
+ 3 . X O O O . O X .  3
+ 2 X . X O O O X O .  2
+ 1 X X X X .(O)X . .  1
+   a b c d e f g h j 
+
+Hash: 303E0E2025644E6C Ko

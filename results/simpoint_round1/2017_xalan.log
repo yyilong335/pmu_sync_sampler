@@ -1,0 +1,45 @@
+=== 2017 xalan starting at 2026-11-02T10:00:10-05:00 ===
+rundir=/p/csd/SPEC2017/benchspec/CPU/623.xalancbmk_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./xalancbmk_s_base.gcc_14_2_singleThread-m64 -v t5.xml xalanc.xsl
+stop=299995256876 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2017_xalan, check binary SHA-256 ---
+xalancbmk_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2017 xalan on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=632012
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=85s
+--- stop sampler ---
+--- results ---
+missed: 99124
+samples read:         4,025,256
+P (user INST, d8):    299,995,288,652   stop point 299,995,256,876   P - stop +31,776
+kernel+user INST, d7: 309,797,330,311 (all samples, incl. idle loop)
+main pid 632017:        user 299,994,791,078   kernel+user 309,703,460,939   kernel share 3.1348%
+user INST elsewhere:  pid 0 22,027; other pids 475,547
+slices fully covered: 18 of 18; rows kept 258
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[592416.663263]     Attempting to turn on EMU...
+[592416.663523]     Configuring interrupt handler
+[592416.665086]     Finished initializing.
+[592416.667382] Turning on Sync-PMU
+[592416.667635] Configuring PMU on core 3
+rmmod ok
+=== 2017 xalan done at 2026-11-02T10:01:39-05:00 ===

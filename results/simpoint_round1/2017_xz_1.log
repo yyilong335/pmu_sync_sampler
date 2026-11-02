@@ -1,0 +1,46 @@
+=== 2017 xz_1 starting at 2026-11-02T10:01:39-05:00 ===
+rundir=/p/csd/SPEC2017/benchspec/CPU/657.xz_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./xz_s_base.gcc_14_2_singleThread-m64 cpu2006docs.tar.xz 6643 055ce243071129412e9dd0b3b69a21654033a9b723d874b2015c774fac1553d9713be561ca86f74e4f16f22e664fc17a79f30caa5ad2c04fbc447549c2810fae 1036078272 1111795472 4
+stop=289704391287 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2017_xz_1, check binary SHA-256 ---
+xz_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2017 xz_1 on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=632151
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=61s
+--- stop sampler ---
+--- results ---
+missed: 99146
+samples read:         2,870,600
+P (user INST, d8):    289,704,406,590   stop point 289,704,391,287   P - stop +15,303
+kernel+user INST, d7: 313,729,512,614 (all samples, incl. idle loop)
+main pid 632156:        user 289,703,863,806   kernel+user 313,638,799,906   kernel share 7.6314%
+user INST elsewhere:  pid 0 3,499; other pids 539,285
+slices fully covered: 25 of 25; rows kept 419
+stopped at the stop point
+bench stderr (tail):
+context size per thread: 13312 KB
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[592504.491882]     Attempting to turn on EMU...
+[592504.492144]     Configuring interrupt handler
+[592504.492585]     Finished initializing.
+[592504.494589] Turning on Sync-PMU
+[592504.494844] Configuring PMU on core 3
+rmmod ok
+=== 2017 xz_1 done at 2026-11-02T10:02:43-05:00 ===

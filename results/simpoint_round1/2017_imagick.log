@@ -1,0 +1,45 @@
+=== 2017 imagick starting at 2026-11-02T09:37:47-05:00 ===
+rundir=/p/csd/SPEC2017/benchspec/CPU/638.imagick_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./imagick_s_base.gcc_14_2_singleThread-m64 -limit disk 0 refspeed_input.tga -resize 817% -rotate -2.76 -shave 540x375 -alpha remove -auto-level -contrast-stretch 1x1% -colorspace Lab -channel R -equalize +channel -colorspace sRGB -define histogram:unique-colors=false -adaptive-blur 0x5 -despeckle -auto-gamma -adaptive-sharpen 55 -enhance -brightness-contrast 10x10 -resize 30% refspeed_output.tga
+stop=1400356401977 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2017_imagick, check binary SHA-256 ---
+imagick_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2017 imagick on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=630094
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=269s
+--- stop sampler ---
+--- results ---
+missed: 99387
+samples read:         13,049,461
+P (user INST, d8):    1,400,356,482,826   stop point 1,400,356,401,977   P - stop +80,849
+kernel+user INST, d7: 1,442,282,386,572 (all samples, incl. idle loop)
+main pid 630099:        user 1,400,355,457,280   kernel+user 1,442,190,155,658   kernel share 2.9008%
+user INST elsewhere:  pid 0 214; other pids 1,025,332
+slices fully covered: 11 of 11; rows kept 102
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[591071.901374]     Attempting to turn on EMU...
+[591071.901633]     Configuring interrupt handler
+[591071.901981]     Finished initializing.
+[591071.904298] Turning on Sync-PMU
+[591071.904552] Configuring PMU on core 3
+rmmod ok
+=== 2017 imagick done at 2026-11-02T09:42:18-05:00 ===

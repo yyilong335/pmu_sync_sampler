@@ -1,0 +1,220 @@
+ Process Information:
+
+
+ Model Input Parameters:  ROMS/TOMS version 3.2  
+                          
+ -----------------------------------------------------------------------------
+
+ Benchmark Test, Idealized Southern Ocean, Large Grid
+ Version adapted for spec, built without netcdf
+
+ Operating system : 
+ CPU/hardware     : 
+ Compiler system  : 
+ Compiler command : 
+ Compiler flags   : 
+
+ SVN Root URL  : https://www.myroms.org/svn/src/trunk
+ SVN Revision  : 405M
+
+ Local Root    : 
+ Header Dir    : 
+ Header file   : benchmark.h
+ Analytical Dir: 
+
+ Resolution, Grid 01: 2048x0512x040,  Parallel Threads:  0,  Tiling: 000x000
+
+
+ Physical Parameters, Grid: 01
+ =============================
+
+        100  ntimes          Number of timesteps for 3-D equations.
+     50.000  dt              Timestep size (s) for 3-D equations.
+         20  ndtfast         Number of timesteps for 2-D equations between
+                               each 3D timestep.
+          1  ERstr           Starting ensemble/perturbation run number.
+          1  ERend           Ending ensemble/perturbation run number.
+          0  nrrec           Number of restart records to read from disk.
+          T  LcycleRST       Switch to recycle time-records in restart file.
+       1000  nRST            Number of timesteps between the writing of data
+                               into restart fields.
+          1  ninfo           Number of timesteps between print of information
+                               to standard output.
+          T  ldefout         Switch to create a new output NetCDF file(s).
+       1000  nHIS            Number of timesteps between the writing fields
+                               into history file.
+ 5.0000E+02  tnu2(01)        Horizontal, harmonic mixing coefficient (m2/s)
+                               for tracer 01: temp
+ 5.0000E+02  tnu2(02)        Horizontal, harmonic mixing coefficient (m2/s)
+                               for tracer 02: salt
+ 5.0000E+03  visc2           Horizontal, harmonic mixing coefficient (m2/s)
+                               for momentum.
+ 1.0000E-05  Akt_bak(01)     Background vertical mixing coefficient (m2/s)
+                               for tracer 01: temp
+ 1.0000E-05  Akt_bak(02)     Background vertical mixing coefficient (m2/s)
+                               for tracer 02: salt
+ 1.0000E-04  Akv_bak         Background vertical mixing coefficient (m2/s)
+                               for momentum.
+ 3.0000E-04  rdrg            Linear bottom drag coefficient (m/s).
+ 3.0000E-03  rdrg2           Quadratic bottom drag coefficient.
+ 2.0000E-02  Zob             Bottom roughness (m).
+ 1.0000E+01  blk_ZQ          Height (m) of surface air humidity measurement.
+ 1.0000E+01  blk_ZT          Height (m) of surface air temperature measurement.
+ 1.0000E+01  blk_ZW          Height (m) of surface winds measurement.
+          1  lmd_Jwt         Jerlov water type.
+          1  Vtransform      S-coordinate transformation equation.
+          1  Vstretching     S-coordinate stretching function.
+ 5.0000E+00  theta_s         S-coordinate surface control parameter.
+ 4.0000E-01  theta_b         S-coordinate bottom  control parameter.
+    200.000  Tcline          S-coordinate surface/bottom layer width (m) used
+                               in vertical coordinate stretching.
+   1025.000  rho0            Mean density (kg/m3) for Boussinesq approximation.
+      0.000  dstart          Time-stamp assigned to model initialization (days).
+       0.00  time_ref        Reference time for units attribute (yyyymmdd.dd)
+ 0.0000E+00  Tnudg(01)       Nudging/relaxation time scale (days)
+                               for tracer 01: temp
+ 0.0000E+00  Tnudg(02)       Nudging/relaxation time scale (days)
+                               for tracer 02: salt
+ 0.0000E+00  Znudg           Nudging/relaxation time scale (days)
+                               for free-surface.
+ 0.0000E+00  M2nudg          Nudging/relaxation time scale (days)
+                               for 2D momentum.
+ 0.0000E+00  M3nudg          Nudging/relaxation time scale (days)
+                               for 3D momentum.
+ 0.0000E+00  obcfac          Factor between passive and active
+                               open boundary conditions.
+     10.000  T0              Background potential temperature (C) constant.
+     35.000  S0              Background salinity (PSU) constant.
+      1.000  gamma2          Slipperiness variable: free-slip (1.0) or 
+                                                    no-slip (-1.0).
+
+ Output/Input Files:
+
+             Output Restart File:  ocean_rst.nc
+
+ Activated C-preprocessing Options:
+
+ BENCHMARK           Benchmark Test, Idealized Southern Ocean, Large Grid
+ ALBEDO              Shortwave radiation from albedo equation.
+ ANA_BSFLUX          Analytical kinematic bottom salinity flux.
+ ANA_BTFLUX          Analytical kinematic bottom temperature flux.
+ ANA_CLOUD           Analytical cloud fraction.
+ ANA_GRID            Analytical grid set-up.
+ ANA_HUMIDITY        Analytical surface air humidity.
+ ANA_INITIAL         Analytical initial conditions.
+ ANA_PAIR            Analytical surface air pressure.
+ ANA_RAIN            Analytical rain fall rate.
+ ANA_SRFLUX          Analytical kinematic shortwave radiation flux.
+ ANA_SSFLUX          Analytical kinematic surface salinity flux.
+ ANA_WINDS           Analytical surface wind components.
+ ASSUMED_SHAPE       Using assumed-shape arrays.
+ BULK_FLUXES         Surface bulk fluxes parametererization.
+ CURVGRID            Orthogonal curvilinear grid.
+ DJ_GRADPS           Parabolic Splines density Jacobian (Shchepetkin, 2002).
+ DOUBLE_PRECISION    Double precision arithmetic.
+ EW_PERIODIC         East-West periodic boundaries.
+ LMD_CONVEC          LMD convective mixing due to shear instability.
+ LMD_MIXING          Large/McWilliams/Doney interior mixing.
+ LMD_NONLOCAL        LMD convective nonlocal transport.
+ LMD_RIMIX           LMD diffusivity due to shear instability.
+ LMD_SKPP            KPP surface boundary layer mixing.
+ LONGWAVE            Compute net longwave radiation internally.
+ MIX_GEO_TS          Mixing of tracers along geopotential surfaces.
+ MIX_S_UV            Mixing of momentum along constant S-surfaces.
+ NONLINEAR           Nonlinear Model.
+ NONLIN_EOS          Nonlinear Equation of State for seawater.
+ NORTHERN_WALL       Wall boundary at Northern edge.
+ POWER_LAW           Power-law shape time-averaging barotropic filter.
+ PROFILE             Time profiling activated .
+ !RST_SINGLE         Double precision fields in restart NetCDF file.
+ SALINITY            Using salinity.
+ SOLAR_SOURCE        Solar Radiation Source Term.
+ SOLVE3D             Solving 3D Primitive Equations.
+ SOUTHERN_WALL       Wall boundary at Southern edge.
+ SPLINES             Conservative parabolic spline reconstruction.
+ SPHERICAL           Spherical grid configuration.
+ TS_U3HADVECTION     Third-order upstream horizontal advection of tracers.
+ TS_C4VADVECTION     Fourth-order centered vertical advection of tracers.
+ TS_DIF2             Harmonic mixing of tracers.
+ UV_ADV              Advection of momentum.
+ UV_COR              Coriolis term.
+ UV_U3HADVECTION     Third-order upstream horizontal advection of 3D momentum.
+ UV_C4VADVECTION     Fourth-order centered vertical advection of momentum.
+ UV_QDRAG            Quadratic bottom stress.
+ UV_VIS2             Harmonic mixing of momentum.
+ VAR_RHO_2D          Variable density barotropic mode.
+
+ INITIAL: Configuring and initializing forward nonlinear model ...
+
+
+ Vertical S-coordinate System: 
+
+ level   S-coord     Cs-curve          at_hmin  over_slope     at_hmax
+
+    40   0.0000000  -0.0000000          -0.000      -0.000      -0.000
+    39  -0.0250000  -0.0017775          -5.533      -8.644     -11.754
+    38  -0.0500000  -0.0037835         -11.135     -17.756     -24.377
+    37  -0.0750000  -0.0060921         -16.828     -27.489     -38.150
+    36  -0.1000000  -0.0087922         -22.638     -38.024     -53.410
+    35  -0.1250000  -0.0119914         -28.597     -49.582     -70.567
+    34  -0.1500000  -0.0158197         -34.746     -62.430     -90.115
+    33  -0.1750000  -0.0204330         -41.130     -76.888    -112.646
+    32  -0.2000000  -0.0260168         -47.805     -93.334    -138.864
+    31  -0.2250000  -0.0327879         -54.836    -112.215    -169.594
+    30  -0.2500000  -0.0409944         -62.298    -134.039    -205.779
+    29  -0.2750000  -0.0509117         -70.274    -159.369    -248.465
+    28  -0.3000000  -0.0628318         -78.850    -188.805    -298.761
+    27  -0.3250000  -0.0770446         -88.113    -222.941    -357.769
+    26  -0.3500000  -0.0938098         -98.143    -262.310    -426.477
+    25  -0.3750000  -0.1133185        -108.996    -307.303    -505.610
+    24  -0.4000000  -0.1356491        -120.695    -358.081    -595.466
+    23  -0.4250000  -0.1607245        -133.217    -414.485    -695.753
+    22  -0.4500000  -0.1882840        -146.485    -475.982    -805.479
+    21  -0.4750000  -0.2178817        -160.365    -541.658    -922.951
+    20  -0.5000000  -0.2489214        -174.676    -610.289   -1045.901
+    19  -0.5250000  -0.2807264        -189.218    -680.489   -1171.760
+    18  -0.5500000  -0.3126323        -203.790    -750.896   -1298.003
+    17  -0.5750000  -0.3440788        -218.224    -820.362   -1422.499
+    16  -0.6000000  -0.3746809        -232.404    -888.096   -1543.788
+    15  -0.6250000  -0.4042644        -246.279    -953.742   -1661.205
+    14  -0.6500000  -0.4328656        -259.860   -1017.374   -1774.889
+    13  -0.6750000  -0.4607052        -273.212   -1079.446   -1885.680
+    12  -0.7000000  -0.4881475        -286.444   -1140.702   -1994.960
+    11  -0.7250000  -0.5156591        -299.698   -1202.101   -2104.505
+    10  -0.7500000  -0.5437741        -313.132   -1264.737   -2216.342
+     9  -0.7750000  -0.5730691        -326.921   -1329.792   -2332.663
+     8  -0.8000000  -0.6041494        -341.245   -1398.506   -2455.768
+     7  -0.8250000  -0.6376434        -356.293   -1472.169   -2588.045
+     6  -0.8500000  -0.6742046        -372.261   -1552.119   -2731.978
+     5  -0.8750000  -0.7145184        -389.356   -1639.763   -2890.170
+     4  -0.9000000  -0.7593114        -407.793   -1736.588   -3065.383
+     3  -0.9250000  -0.8093643        -427.809   -1844.197   -3260.585
+     2  -0.9500000  -0.8655258        -449.658   -1964.328   -3478.998
+     1  -0.9750000  -0.9287272        -473.618   -2098.891   -3724.163
+     0  -1.0000000  -1.0000000        -500.000   -2250.000   -4000.000
+
+ Time Splitting Weights: ndtfast =  20    nfast =  29
+
+    Primary            Secondary            Accumulated to Current Step
+
+  1 -0.0009651193358779  0.0500000000000000 -0.0009651193358779  0.0500000000000000
+  2 -0.0013488780126037  0.0500482559667939 -0.0023139973484816  0.1000482559667939
+  3 -0.0011514592651644  0.0501156998674241 -0.0034654566136460  0.1501639558342180
+  4 -0.0003735756740661  0.0501732728306823 -0.0038390322877121  0.2003372286649003
+  5  0.0009829200513762  0.0501919516143856 -0.0028561122363360  0.2505291802792859
+  6  0.0029141799764308  0.0501428056118168  0.0000580677400949  0.3006719858911027
+  7  0.0054132615310267  0.0499970966129953  0.0054713292711215  0.3506690825040980
+  8  0.0084687837865132  0.0497264335364439  0.0139401130576347  0.4003955160405419
+  9  0.0120633394191050  0.0493029943471183  0.0260034524767397  0.4496985103876602
+ 10  0.0161716623600090  0.0486998273761630  0.0421751148367487  0.4983983377638232
+ 11  0.0207585511322367  0.0478912442581626  0.0629336659689854  0.5462895820219857
+ 12  0.0257765478740990  0.0468533167015507  0.0887102138430844  0.5931428987235364
+ 13  0.0311633730493853  0.0455644893078458  0.1198735868924697  0.6387073880313822
+ 14  0.0368391158442262  0.0440063206553765  0.1567127027366959  0.6827137086867586
+ 15  0.0427031802506397  0.0421643648631652  0.1994158829873356  0.7248780735499238
+ 16  0.0486309868367616  0.0400292058506332  0.2480468698240972  0.7649072794005570
+ 17  0.0544704302037592  0.0375976565087951  0.3025173000278564  0.8025049359093521
+ 18  0.0600380921294286  0.0348741349986072  0.3625553921572849  0.8373790709079593
+ 19  0.0651152103984763  0.0318722303921357  0.4276706025557612  0.8692513013000950
+ 20  0.0694434033194839  0.0286164698722119  0.4971140058752452  0.8978677711723069
+ 21  0.0727201499285570  0.0251442997062377  0.5698341558038021  0.9230120708785446

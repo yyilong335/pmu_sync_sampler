@@ -1,0 +1,45 @@
+=== 2026 llvm_162 starting at 2026-11-02T10:35:39-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/823.llvm_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./llvm_s_base.gcc_14_2_singleThread-m64 747/vector_tools_interpolate.ll -S -O3 -inline-threshold=40000 --reg2mem --sha512 -o 747_vector_tools_interpolate.ll.0096.sha512
+stop=24549001670 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_llvm_162, check binary SHA-256 ---
+llvm_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 llvm_162 on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=636759
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=9s
+--- stop sampler ---
+--- results ---
+missed: 99293
+samples read:         343,426
+P (user INST, d8):    24,549,036,704   stop point 24,549,001,670   P - stop +35,034
+kernel+user INST, d7: 25,722,365,214 (all samples, incl. idle loop)
+main pid 636764:        user 24,548,945,871   kernel+user 25,607,508,092   kernel share 4.1338%
+user INST elsewhere:  pid 0 57,478; other pids 33,355
+slices fully covered: 17 of 17; rows kept 291
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[594609.382361]     Attempting to turn on EMU...
+[594609.382623]     Configuring interrupt handler
+[594609.384205]     Finished initializing.
+[594609.386639] Turning on Sync-PMU
+[594609.386892] Configuring PMU on core 3
+rmmod ok
+=== 2026 llvm_162 done at 2026-11-02T10:36:56-05:00 ===

@@ -1,0 +1,532 @@
+--------------------------------------------------------------------------------
+
+       10                                  
+  1   0101       ************************  
+  01  1010 10      The Cactus Code V4.9.0    
+ 1010 1101 011      www.cactuscode.org     
+  1001 100101    ************************  
+    00010101                               
+     100011     (c) Copyright The Authors  
+      0100      GNU Licensed. No Warranty  
+      0101                                 
+--------------------------------------------------------------------------------
+
+Cactus version:    4.9.0
+Parameter file:    ShiftedGaugeWave.par
+--------------------------------------------------------------------------------
+
+Activating thorn Cactus...Success -> active implementation Cactus
+Activation requested for 
+--->ADMBase Boundary IOASCII CartGrid3d CoordBase CoordGauge GenericFD IOASCII IOUtil ML_CCZ4 ML_CCZ4_Helper MoL PUGH PUGHSlab ShiftedGaugeWave SymBase Time<---
+Warning: thorn IOASCII already scheduled for activation
+Activating thorn ADMBase...Success -> active implementation ADMBase
+Activating thorn Boundary...Success -> active implementation boundary
+Activating thorn CartGrid3d...Success -> active implementation grid
+Activating thorn CoordBase...Success -> active implementation CoordBase
+Activating thorn CoordGauge...Success -> active implementation CoordGauge
+Activating thorn GenericFD...Success -> active implementation GenericFD
+Activating thorn IOASCII...Success -> active implementation IOASCII
+Activating thorn IOUtil...Success -> active implementation IO
+Activating thorn ML_CCZ4...Success -> active implementation ML_CCZ4
+Activating thorn ML_CCZ4_Helper...Success -> active implementation ML_CCZ4_Helper
+Activating thorn MoL...Success -> active implementation MethodOfLines
+Activating thorn PUGH...Success -> active implementation Driver
+Activating thorn PUGHSlab...Success -> active implementation Hyperslab
+Activating thorn ShiftedGaugeWave...Success -> active implementation ShiftedGaugeWave
+Activating thorn SymBase...Success -> active implementation SymBase
+Activating thorn Time...Success -> active implementation time
+--------------------------------------------------------------------------------
+  if (recover initial data)
+    Recover parameters
+  endif
+
+  Startup routines
+    [CCTK_STARTUP]
+      CartGrid3D::SymmetryStartup: Register GH Extension for GridSymmetry
+      CoordBase::CoordBase_Startup: Register a GH extension to store the coordinate system handles
+      ML_CCZ4_Helper::ML_CCZ4_SetGroupTags: [meta] Set checkpointing and prolongation group tags
+      PUGH::Driver_Startup: Startup routine
+      ML_CCZ4::ML_CCZ4_Startup: [meta] create banner
+      ML_CCZ4_Helper::ML_CCZ4_RegisterSlicing: [meta] Register slicing
+      IOUtil::IOUtil_Startup: Startup routine
+      MoL::MoL_Startup: Startup banner
+      IOASCII::IOASCII_Startup: Startup routine
+      PUGH::PUGH_RegisterPUGHP2LRoutines: Register Physical to Logical process mapping routines
+      PUGH::PUGH_RegisterPUGHTopologyRoutines: Register topology generation routines routines
+      ShiftedGaugeWave::ShiftedGaugeWave_Startup: [meta] create banner
+      SymBase::SymBase_Startup: Register GH Extension for SymBase
+
+  Startup routines which need an existing grid hierarchy
+    [CCTK_WRAGH]
+      ADMBase::Einstein_InitSymBound: [global] Set up GF symmetries
+      Boundary::Boundary_RegisterBCs: [global] Register boundary conditions that this thorn provides
+      CartGrid3D::RegisterCartGrid3DCoords: [meta] Register coordinates for the Cartesian grid
+      CoordGauge::Einstein_ActivateSlicing: Initialize slicing, setup priorities for mixed slicings
+      CoordGauge::Einstein_SetNextSlicing: Identify the slicing for the next iteration
+      ML_CCZ4_Helper::ML_CCZ4_ParamCompat: [meta] Handle parameter backward compatibility
+      MoL::MoL_SetupIndexArrays: Set up the MoL bookkeeping index arrays
+      MoL::MoL_SetScheduleStatus: [global] Set the flag so it is ok to register with MoL
+      GROUP MoL_Register: The group where physics thorns register variables with MoL
+        ML_CCZ4::ML_CCZ4_RegisterVars: [meta] Register Variables for MoL
+        ML_CCZ4_Helper::ML_CCZ4_RegisterConstrained: [meta] Register ADMBase variables as constrained
+        ShiftedGaugeWave::ShiftedGaugeWave_RegisterVars: [meta] Register Variables for MoL
+      MoL::MoL_ReportNumberVariables: [meta] Report how many of each type of variable there are
+      GROUP SymBase_Wrapper: Wrapper group for SymBase
+        GROUP SymmetryRegister: Register your symmetries here
+          CartGrid3D::CartGrid3D_RegisterSymmetryBoundaries: [meta] Register symmetry boundaries
+          ML_CCZ4::ML_CCZ4_RegisterSymmetries: [meta] register symmetries
+          ShiftedGaugeWave::ShiftedGaugeWave_RegisterSymmetries: [meta] register symmetries
+        SymBase::SymBase_Statistics: Print symmetry boundary face descriptions
+  Parameter checking routines
+    [CCTK_PARAMCHECK]
+      ADMBase::ADMBase_ParamCheck: [global] Check consistency of parameters
+      Boundary::Boundary_Check: Check dimension of grid variables
+      CartGrid3D::ParamCheck_CartGrid3D: Check coordinates for CartGrid3D
+      ML_CCZ4_Helper::ML_CCZ4_ParamCheck: [meta] Check parameters
+      MoL::MoL_ParamCheck: Basic parameter checking
+      ShiftedGaugeWave::ShiftedGaugeWave_ParamCheck: [global] Check parameter consistency
+
+  Initialisation
+    if (NOT (recover initial data AND recovery_mode is 'strict'))
+      [CCTK_PREREGRIDINITIAL]
+      Set up grid hierarchy
+      [CCTK_POSTREGRIDINITIAL]
+        CartGrid3D::SpatialCoordinates: Set Coordinates after regridding
+        GROUP MoL_PseudoEvolutionBoundaries: Apply boundary conditions to pseudo-evolved quantities
+          GROUP ML_CCZ4_ConstraintsEverywhere_bc_group: ML_CCZ4_ConstraintsEverywhere
+            ML_CCZ4::ML_CCZ4_ConstraintsEverywhere_SelectBCs: [level] ML_CCZ4_ConstraintsEverywhere_SelectBCs
+            GROUP ML_CCZ4_ConstraintsEverywhere_ApplyBCs: Apply BCs for groups set in ML_CCZ4_ConstraintsEverywhere
+              GROUP BoundaryConditions: Execute all boundary conditions
+                Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+                CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+              Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+          GROUP ML_CCZ4_ConstraintsInterior_bc_group: ML_CCZ4_ConstraintsInterior
+            ML_CCZ4::ML_CCZ4_ConstraintsInterior_SelectBCs: [level] ML_CCZ4_ConstraintsInterior_SelectBCs
+            GROUP ML_CCZ4_ConstraintsInterior_ApplyBCs: Apply BCs for groups set in ML_CCZ4_ConstraintsInterior
+              GROUP BoundaryConditions: Execute all boundary conditions
+                Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+                CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+              Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+      [CCTK_BASEGRID]
+        ADMBase::ADMBase_SetShiftStateOn: Set the shift_state variable to 1
+        ADMBase::ADMBase_SetDtLapseStateOn: Set the dtlapse_state variable to 1
+        ADMBase::ADMBase_SetDtShiftStateOn: Set the dtshift_state variable to 1
+        CartGrid3D::SpatialSpacings: Set up ranges for spatial 3D Cartesian coordinates (on all grids)
+        CartGrid3D::SpatialCoordinates: Set up spatial 3D Cartesian coordinates on the GH
+        IOASCII::IOASCII_Choose1D: Choose 1D output lines
+        IOASCII::IOASCII_Choose2D: Choose 2D output planes
+        ML_CCZ4::ML_CCZ4_CheckBoundaries: [meta] check boundaries treatment
+        PUGH::PUGH_Report: Report on PUGH set up
+        ShiftedGaugeWave::ShiftedGaugeWave_CheckBoundaries: [meta] check boundaries treatment
+        SymBase::SymBase_Check: Check whether the driver set up the grid consistently
+        Time::Time_Initialise: [global] Initialise Time variables
+        Time::TemporalSpacings: [singlemap] Set fixed timestep
+      [CCTK_INITIAL]
+        GROUP ADMBase_InitialData: Schedule group for calculating ADM initial data
+          ShiftedGaugeWave::ShiftedGaugeWave_initial: ShiftedGaugeWave_initial
+        GROUP ADMBase_InitialGauge: Schedule group for the ADM initial gauge condition
+        GROUP ADMBase_PostInitial: Schedule group for modifying the ADM initial data, such as e.g. adding noise
+        ML_CCZ4::ML_CCZ4_InitialADMBase1Everywhere: ML_CCZ4_InitialADMBase1Everywhere
+        ML_CCZ4::ML_CCZ4_InitialADMBase2Interior: ML_CCZ4_InitialADMBase2Interior
+        ML_CCZ4::ML_CCZ4_InitialADMBase2BoundaryScalar: ML_CCZ4_InitialADMBase2BoundaryScalar
+        MoL::MoL_StartLoop: [level] Initialise the step size control
+      [CCTK_POSTINITIAL]
+        GROUP MoL_PostStepModify: The group for physics thorns to schedule enforcing constraints
+          ML_CCZ4::ML_CCZ4_EnforceEverywhere: ML_CCZ4_EnforceEverywhere
+        GROUP MoL_PostStep: Ensure that everything is correct after the initial data have been set up
+          ADMBase::ADMBase_Boundaries: [level] Select ADMBase boundary conditions - may be required for mesh refinement
+          GROUP ADMBase_ApplyBCs: Apply the boundary conditions of ADMBase
+            GROUP BoundaryConditions: Execute all boundary conditions
+              Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+              CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+            Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+          ML_CCZ4::ML_CCZ4_SelectBoundConds: [level] select boundary conditions
+          GROUP ML_CCZ4_ApplyBCs: Apply boundary conditions controlled by thorn Boundary
+            GROUP BoundaryConditions: Execute all boundary conditions
+              Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+              CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+            Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+          ML_CCZ4::ML_CCZ4_ADMBaseInterior: ML_CCZ4_ADMBaseInterior
+          ML_CCZ4::ML_CCZ4_ADMBaseBoundaryScalar: ML_CCZ4_ADMBaseBoundaryScalar
+          ML_CCZ4::ML_CCZ4_ADMBaseEverywhere: ML_CCZ4_ADMBaseEverywhere
+          ML_CCZ4_Helper::ML_CCZ4_ADMBase_SelectBCs: [level] Select boundary conditions for ADMBase variables
+          GROUP ML_CCZ4_ADMBase_ApplyBCs: Apply boundary conditions to ADMBase variables
+            GROUP BoundaryConditions: Execute all boundary conditions
+              Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+              CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+            Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+          GROUP ADMBase_SetADMVars: Set the ADM variables before this group, and use them afterwards
+          ShiftedGaugeWave::ShiftedGaugeWave_SelectBoundConds: [level] select boundary conditions
+          GROUP ShiftedGaugeWave_ApplyBCs: Apply boundary conditions controlled by thorn Boundary
+            GROUP BoundaryConditions: Execute all boundary conditions
+              Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+              CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+            Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+        GROUP MoL_PseudoEvolution: Calculate pseudo-evolved quantities
+          GROUP ADMBase_SetADMVars: Set the ADM variables before this group, and use them afterwards
+          GROUP ML_CCZ4_ConstraintsEverywhere_group: ML_CCZ4_ConstraintsEverywhere
+            ML_CCZ4::ML_CCZ4_ConstraintsEverywhere: ML_CCZ4_ConstraintsEverywhere
+            GROUP ML_CCZ4_ConstraintsEverywhere_bc_group: ML_CCZ4_ConstraintsEverywhere
+              ML_CCZ4::ML_CCZ4_ConstraintsEverywhere_SelectBCs: [level] ML_CCZ4_ConstraintsEverywhere_SelectBCs
+              GROUP ML_CCZ4_ConstraintsEverywhere_ApplyBCs: Apply BCs for groups set in ML_CCZ4_ConstraintsEverywhere
+                GROUP BoundaryConditions: Execute all boundary conditions
+                  Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+                  CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+                Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+          GROUP ML_CCZ4_ConstraintsInterior_group: ML_CCZ4_ConstraintsInterior
+            ML_CCZ4::ML_CCZ4_ConstraintsInterior: ML_CCZ4_ConstraintsInterior
+            GROUP ML_CCZ4_ConstraintsInterior_bc_group: ML_CCZ4_ConstraintsInterior
+              ML_CCZ4::ML_CCZ4_ConstraintsInterior_SelectBCs: [level] ML_CCZ4_ConstraintsInterior_SelectBCs
+              GROUP ML_CCZ4_ConstraintsInterior_ApplyBCs: Apply BCs for groups set in ML_CCZ4_ConstraintsInterior
+                GROUP BoundaryConditions: Execute all boundary conditions
+                  Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+                  CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+                Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+      Initialise finer grids recursively
+      Restrict from finer grids
+      [CCTK_POSTRESTRICTINITIAL]
+        GROUP MoL_PostStep: Ensure that everything is correct after restriction
+          ADMBase::ADMBase_Boundaries: [level] Select ADMBase boundary conditions - may be required for mesh refinement
+          GROUP ADMBase_ApplyBCs: Apply the boundary conditions of ADMBase
+            GROUP BoundaryConditions: Execute all boundary conditions
+              Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+              CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+            Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+          ML_CCZ4::ML_CCZ4_SelectBoundConds: [level] select boundary conditions
+          GROUP ML_CCZ4_ApplyBCs: Apply boundary conditions controlled by thorn Boundary
+            GROUP BoundaryConditions: Execute all boundary conditions
+              Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+              CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+            Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+          ML_CCZ4::ML_CCZ4_ADMBaseInterior: ML_CCZ4_ADMBaseInterior
+          ML_CCZ4::ML_CCZ4_ADMBaseBoundaryScalar: ML_CCZ4_ADMBaseBoundaryScalar
+          ML_CCZ4::ML_CCZ4_ADMBaseEverywhere: ML_CCZ4_ADMBaseEverywhere
+          ML_CCZ4_Helper::ML_CCZ4_ADMBase_SelectBCs: [level] Select boundary conditions for ADMBase variables
+          GROUP ML_CCZ4_ADMBase_ApplyBCs: Apply boundary conditions to ADMBase variables
+            GROUP BoundaryConditions: Execute all boundary conditions
+              Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+              CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+            Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+          GROUP ADMBase_SetADMVars: Set the ADM variables before this group, and use them afterwards
+          ShiftedGaugeWave::ShiftedGaugeWave_SelectBoundConds: [level] select boundary conditions
+          GROUP ShiftedGaugeWave_ApplyBCs: Apply boundary conditions controlled by thorn Boundary
+            GROUP BoundaryConditions: Execute all boundary conditions
+              Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+              CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+            Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+        GROUP MoL_PseudoEvolutionBoundaries: Apply boundary conditions to pseudo-evolved quantities
+          GROUP ML_CCZ4_ConstraintsEverywhere_bc_group: ML_CCZ4_ConstraintsEverywhere
+            ML_CCZ4::ML_CCZ4_ConstraintsEverywhere_SelectBCs: [level] ML_CCZ4_ConstraintsEverywhere_SelectBCs
+            GROUP ML_CCZ4_ConstraintsEverywhere_ApplyBCs: Apply BCs for groups set in ML_CCZ4_ConstraintsEverywhere
+              GROUP BoundaryConditions: Execute all boundary conditions
+                Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+                CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+              Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+          GROUP ML_CCZ4_ConstraintsInterior_bc_group: ML_CCZ4_ConstraintsInterior
+            ML_CCZ4::ML_CCZ4_ConstraintsInterior_SelectBCs: [level] ML_CCZ4_ConstraintsInterior_SelectBCs
+            GROUP ML_CCZ4_ConstraintsInterior_ApplyBCs: Apply BCs for groups set in ML_CCZ4_ConstraintsInterior
+              GROUP BoundaryConditions: Execute all boundary conditions
+                Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+                CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+              Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+      [CCTK_POSTPOSTINITIAL]
+      [CCTK_POSTSTEP]
+    endif
+    if (recover initial data)
+      [CCTK_BASEGRID]
+        ADMBase::ADMBase_SetShiftStateOn: Set the shift_state variable to 1
+        ADMBase::ADMBase_SetDtLapseStateOn: Set the dtlapse_state variable to 1
+        ADMBase::ADMBase_SetDtShiftStateOn: Set the dtshift_state variable to 1
+        CartGrid3D::SpatialSpacings: Set up ranges for spatial 3D Cartesian coordinates (on all grids)
+        CartGrid3D::SpatialCoordinates: Set up spatial 3D Cartesian coordinates on the GH
+        IOASCII::IOASCII_Choose1D: Choose 1D output lines
+        IOASCII::IOASCII_Choose2D: Choose 2D output planes
+        ML_CCZ4::ML_CCZ4_CheckBoundaries: [meta] check boundaries treatment
+        PUGH::PUGH_Report: Report on PUGH set up
+        ShiftedGaugeWave::ShiftedGaugeWave_CheckBoundaries: [meta] check boundaries treatment
+        SymBase::SymBase_Check: Check whether the driver set up the grid consistently
+        Time::Time_Initialise: [global] Initialise Time variables
+        Time::TemporalSpacings: [singlemap] Set fixed timestep
+      [CCTK_RECOVER_VARIABLES]
+      [CCTK_POST_RECOVER_VARIABLES]
+        GROUP MoL_PostStep: Ensure that everything is correct after recovery
+          ADMBase::ADMBase_Boundaries: [level] Select ADMBase boundary conditions - may be required for mesh refinement
+          GROUP ADMBase_ApplyBCs: Apply the boundary conditions of ADMBase
+            GROUP BoundaryConditions: Execute all boundary conditions
+              Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+              CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+            Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+          ML_CCZ4::ML_CCZ4_SelectBoundConds: [level] select boundary conditions
+          GROUP ML_CCZ4_ApplyBCs: Apply boundary conditions controlled by thorn Boundary
+            GROUP BoundaryConditions: Execute all boundary conditions
+              Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+              CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+            Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+          ML_CCZ4::ML_CCZ4_ADMBaseInterior: ML_CCZ4_ADMBaseInterior
+          ML_CCZ4::ML_CCZ4_ADMBaseBoundaryScalar: ML_CCZ4_ADMBaseBoundaryScalar
+          ML_CCZ4::ML_CCZ4_ADMBaseEverywhere: ML_CCZ4_ADMBaseEverywhere
+          ML_CCZ4_Helper::ML_CCZ4_ADMBase_SelectBCs: [level] Select boundary conditions for ADMBase variables
+          GROUP ML_CCZ4_ADMBase_ApplyBCs: Apply boundary conditions to ADMBase variables
+            GROUP BoundaryConditions: Execute all boundary conditions
+              Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+              CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+            Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+          GROUP ADMBase_SetADMVars: Set the ADM variables before this group, and use them afterwards
+          ShiftedGaugeWave::ShiftedGaugeWave_SelectBoundConds: [level] select boundary conditions
+          GROUP ShiftedGaugeWave_ApplyBCs: Apply boundary conditions controlled by thorn Boundary
+            GROUP BoundaryConditions: Execute all boundary conditions
+              Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+              CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+            Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+    endif
+    if (checkpoint initial data)
+      [CCTK_CPINITIAL]
+    endif
+    if (analysis)
+      [CCTK_ANALYSIS]
+        GROUP ML_CCZ4_EvolutionAnalysis: Calculate RHS at analysis
+          ML_CCZ4::ML_CCZ4_EvolutionAnalysisInit: ML_CCZ4_EvolutionAnalysisInit
+          ML_CCZ4::ML_CCZ4_EvolutionAnalysisInterior: ML_CCZ4_EvolutionAnalysisInterior
+  endif
+  Output grid variables
+
+  do loop over timesteps
+    [CCTK_PREREGRID]
+    Change grid hierarchy
+    [CCTK_POSTREGRID]
+      CartGrid3D::SpatialCoordinates: Set Coordinates after regridding
+      GROUP MoL_PostStep: Ensure that everything is correct after regridding
+        ADMBase::ADMBase_Boundaries: [level] Select ADMBase boundary conditions - may be required for mesh refinement
+        GROUP ADMBase_ApplyBCs: Apply the boundary conditions of ADMBase
+          GROUP BoundaryConditions: Execute all boundary conditions
+            Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+            CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+          Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+        ML_CCZ4::ML_CCZ4_SelectBoundConds: [level] select boundary conditions
+        GROUP ML_CCZ4_ApplyBCs: Apply boundary conditions controlled by thorn Boundary
+          GROUP BoundaryConditions: Execute all boundary conditions
+            Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+            CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+          Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+        ML_CCZ4::ML_CCZ4_ADMBaseInterior: ML_CCZ4_ADMBaseInterior
+        ML_CCZ4::ML_CCZ4_ADMBaseBoundaryScalar: ML_CCZ4_ADMBaseBoundaryScalar
+        ML_CCZ4::ML_CCZ4_ADMBaseEverywhere: ML_CCZ4_ADMBaseEverywhere
+        ML_CCZ4_Helper::ML_CCZ4_ADMBase_SelectBCs: [level] Select boundary conditions for ADMBase variables
+        GROUP ML_CCZ4_ADMBase_ApplyBCs: Apply boundary conditions to ADMBase variables
+          GROUP BoundaryConditions: Execute all boundary conditions
+            Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+            CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+          Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+        GROUP ADMBase_SetADMVars: Set the ADM variables before this group, and use them afterwards
+        ShiftedGaugeWave::ShiftedGaugeWave_SelectBoundConds: [level] select boundary conditions
+        GROUP ShiftedGaugeWave_ApplyBCs: Apply boundary conditions controlled by thorn Boundary
+          GROUP BoundaryConditions: Execute all boundary conditions
+            Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+            CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+          Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+      GROUP MoL_PseudoEvolutionBoundaries: Apply boundary conditions to pseudo-evolved quantities
+        GROUP ML_CCZ4_ConstraintsEverywhere_bc_group: ML_CCZ4_ConstraintsEverywhere
+          ML_CCZ4::ML_CCZ4_ConstraintsEverywhere_SelectBCs: [level] ML_CCZ4_ConstraintsEverywhere_SelectBCs
+          GROUP ML_CCZ4_ConstraintsEverywhere_ApplyBCs: Apply BCs for groups set in ML_CCZ4_ConstraintsEverywhere
+            GROUP BoundaryConditions: Execute all boundary conditions
+              Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+              CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+            Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+        GROUP ML_CCZ4_ConstraintsInterior_bc_group: ML_CCZ4_ConstraintsInterior
+          ML_CCZ4::ML_CCZ4_ConstraintsInterior_SelectBCs: [level] ML_CCZ4_ConstraintsInterior_SelectBCs
+          GROUP ML_CCZ4_ConstraintsInterior_ApplyBCs: Apply BCs for groups set in ML_CCZ4_ConstraintsInterior
+            GROUP BoundaryConditions: Execute all boundary conditions
+              Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+              CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+            Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+    Rotate timelevels
+    iteration = iteration+1
+    t = t+dt
+    [CCTK_PRESTEP]
+      CoordGauge::Einstein_SetNextSlicing: Identify the slicing for the next iteration
+    [CCTK_EVOL]
+      MoL::MoL_StartLoop: [level] Initialise the step size control
+      while (MoL::MoL_Stepsize_Bad)
+        GROUP MoL_Evolution: A single Cactus evolution step using MoL
+          GROUP MoL_StartStep: MoL internal setup for the evolution step
+            MoL::MoL_SetCounter: [level] Set the counter for the ODE method to loop over
+            MoL::MoL_SetTime: [level] Ensure the correct time and timestep are used
+            MoL::MoL_AllocateScratchSpace: [level] Allocate storage for scratch levels
+          GROUP MoL_PreStep: Physics thorns can schedule preloop setup routines in here
+          MoL::MoL_AllocateScratch: Allocate sufficient space for array scratch variables
+          MoL::MoL_InitialCopy: Ensure the data is in the correct timelevel
+          while (MoL::MoL_Intermediate_Step)
+            GROUP MoL_Step: The loop over the intermediate steps for the ODE integrator
+              MoL::MoL_InitRHS: Initialise the RHS functions
+              GROUP MoL_CalcRHS: Physics thorns schedule the calculation of the discrete spatial operator in here
+                ML_CCZ4::ML_CCZ4_EvolutionBoundaryScalar: ML_CCZ4_EvolutionBoundaryScalar
+                GROUP ML_CCZ4_EvolutionInteriorSplitBy: 
+                  ML_CCZ4::ML_CCZ4_EvolutionInteriorSplitBy1: ML_CCZ4_EvolutionInteriorSplitBy1
+                  ML_CCZ4::ML_CCZ4_EvolutionInteriorSplitBy2: ML_CCZ4_EvolutionInteriorSplitBy2
+                  ML_CCZ4::ML_CCZ4_EvolutionInteriorSplitBy3: ML_CCZ4_EvolutionInteriorSplitBy3
+              GROUP MoL_PostRHS: Modify RHS functions
+              GROUP MoL_RHSBoundaries: Any 'final' modifications to the RHS functions (boundaries etc.)
+              MoL::MoL_Add: Updates calculated with the efficient Runge-Kutta 4 method
+              MoL::MoL_DecrementCounter: [level] Alter the counter number
+              MoL::MoL_ResetTime: [level] If necessary, change the time
+              GROUP MoL_PostStepModify: The group for physics thorns to schedule enforcing constraints
+                ML_CCZ4::ML_CCZ4_EnforceEverywhere: ML_CCZ4_EnforceEverywhere
+              GROUP MoL_PostStep: The group for physics thorns to schedule boundary calls etc.
+                ADMBase::ADMBase_Boundaries: [level] Select ADMBase boundary conditions - may be required for mesh refinement
+                GROUP ADMBase_ApplyBCs: Apply the boundary conditions of ADMBase
+                  GROUP BoundaryConditions: Execute all boundary conditions
+                    Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+                    CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+                  Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+                ML_CCZ4::ML_CCZ4_SelectBoundConds: [level] select boundary conditions
+                GROUP ML_CCZ4_ApplyBCs: Apply boundary conditions controlled by thorn Boundary
+                  GROUP BoundaryConditions: Execute all boundary conditions
+                    Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+                    CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+                  Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+                ML_CCZ4::ML_CCZ4_ADMBaseInterior: ML_CCZ4_ADMBaseInterior
+                ML_CCZ4::ML_CCZ4_ADMBaseBoundaryScalar: ML_CCZ4_ADMBaseBoundaryScalar
+                ML_CCZ4::ML_CCZ4_ADMBaseEverywhere: ML_CCZ4_ADMBaseEverywhere
+                ML_CCZ4_Helper::ML_CCZ4_ADMBase_SelectBCs: [level] Select boundary conditions for ADMBase variables
+                GROUP ML_CCZ4_ADMBase_ApplyBCs: Apply boundary conditions to ADMBase variables
+                  GROUP BoundaryConditions: Execute all boundary conditions
+                    Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+                    CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+                  Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+                GROUP ADMBase_SetADMVars: Set the ADM variables before this group, and use them afterwards
+                ShiftedGaugeWave::ShiftedGaugeWave_SelectBoundConds: [level] select boundary conditions
+                GROUP ShiftedGaugeWave_ApplyBCs: Apply boundary conditions controlled by thorn Boundary
+                  GROUP BoundaryConditions: Execute all boundary conditions
+                    Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+                    CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+                  Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+              MoL::MoL_ResetDeltaTime: [level] If necessary, change the timestep
+          end while
+          MoL::MoL_FinishLoop: [level] Control the step size
+          MoL::MoL_RestoreSandR: Restoring the Save and Restore variables to the original state
+          MoL::MoL_FreeScratchSpace: [level] Free storage for scratch levels
+      end while
+      GROUP MoL_PseudoEvolution: Calculate pseudo-evolved quantities
+        GROUP ADMBase_SetADMVars: Set the ADM variables before this group, and use them afterwards
+        GROUP ML_CCZ4_ConstraintsEverywhere_group: ML_CCZ4_ConstraintsEverywhere
+          ML_CCZ4::ML_CCZ4_ConstraintsEverywhere: ML_CCZ4_ConstraintsEverywhere
+          GROUP ML_CCZ4_ConstraintsEverywhere_bc_group: ML_CCZ4_ConstraintsEverywhere
+            ML_CCZ4::ML_CCZ4_ConstraintsEverywhere_SelectBCs: [level] ML_CCZ4_ConstraintsEverywhere_SelectBCs
+            GROUP ML_CCZ4_ConstraintsEverywhere_ApplyBCs: Apply BCs for groups set in ML_CCZ4_ConstraintsEverywhere
+              GROUP BoundaryConditions: Execute all boundary conditions
+                Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+                CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+              Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+        GROUP ML_CCZ4_ConstraintsInterior_group: ML_CCZ4_ConstraintsInterior
+          ML_CCZ4::ML_CCZ4_ConstraintsInterior: ML_CCZ4_ConstraintsInterior
+          GROUP ML_CCZ4_ConstraintsInterior_bc_group: ML_CCZ4_ConstraintsInterior
+            ML_CCZ4::ML_CCZ4_ConstraintsInterior_SelectBCs: [level] ML_CCZ4_ConstraintsInterior_SelectBCs
+            GROUP ML_CCZ4_ConstraintsInterior_ApplyBCs: Apply BCs for groups set in ML_CCZ4_ConstraintsInterior
+              GROUP BoundaryConditions: Execute all boundary conditions
+                Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+                CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+              Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+    Evolve finer grids recursively
+    Restrict from finer grids
+    [CCTK_POSTRESTRICT]
+      GROUP MoL_PostStep: Ensure that everything is correct after restriction
+        ADMBase::ADMBase_Boundaries: [level] Select ADMBase boundary conditions - may be required for mesh refinement
+        GROUP ADMBase_ApplyBCs: Apply the boundary conditions of ADMBase
+          GROUP BoundaryConditions: Execute all boundary conditions
+            Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+            CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+          Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+        ML_CCZ4::ML_CCZ4_SelectBoundConds: [level] select boundary conditions
+        GROUP ML_CCZ4_ApplyBCs: Apply boundary conditions controlled by thorn Boundary
+          GROUP BoundaryConditions: Execute all boundary conditions
+            Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+            CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+          Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+        ML_CCZ4::ML_CCZ4_ADMBaseInterior: ML_CCZ4_ADMBaseInterior
+        ML_CCZ4::ML_CCZ4_ADMBaseBoundaryScalar: ML_CCZ4_ADMBaseBoundaryScalar
+        ML_CCZ4::ML_CCZ4_ADMBaseEverywhere: ML_CCZ4_ADMBaseEverywhere
+        ML_CCZ4_Helper::ML_CCZ4_ADMBase_SelectBCs: [level] Select boundary conditions for ADMBase variables
+        GROUP ML_CCZ4_ADMBase_ApplyBCs: Apply boundary conditions to ADMBase variables
+          GROUP BoundaryConditions: Execute all boundary conditions
+            Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+            CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+          Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+        GROUP ADMBase_SetADMVars: Set the ADM variables before this group, and use them afterwards
+        ShiftedGaugeWave::ShiftedGaugeWave_SelectBoundConds: [level] select boundary conditions
+        GROUP ShiftedGaugeWave_ApplyBCs: Apply boundary conditions controlled by thorn Boundary
+          GROUP BoundaryConditions: Execute all boundary conditions
+            Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+            CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+          Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+      GROUP MoL_PseudoEvolutionBoundaries: Apply boundary conditions to pseudo-evolved quantities
+        GROUP ML_CCZ4_ConstraintsEverywhere_bc_group: ML_CCZ4_ConstraintsEverywhere
+          ML_CCZ4::ML_CCZ4_ConstraintsEverywhere_SelectBCs: [level] ML_CCZ4_ConstraintsEverywhere_SelectBCs
+          GROUP ML_CCZ4_ConstraintsEverywhere_ApplyBCs: Apply BCs for groups set in ML_CCZ4_ConstraintsEverywhere
+            GROUP BoundaryConditions: Execute all boundary conditions
+              Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+              CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+            Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+        GROUP ML_CCZ4_ConstraintsInterior_bc_group: ML_CCZ4_ConstraintsInterior
+          ML_CCZ4::ML_CCZ4_ConstraintsInterior_SelectBCs: [level] ML_CCZ4_ConstraintsInterior_SelectBCs
+          GROUP ML_CCZ4_ConstraintsInterior_ApplyBCs: Apply BCs for groups set in ML_CCZ4_ConstraintsInterior
+            GROUP BoundaryConditions: Execute all boundary conditions
+              Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+              CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+            Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+    [CCTK_POSTSTEP]
+    if (checkpoint)
+      [CCTK_CHECKPOINT]
+    endif
+    if (analysis)
+      [CCTK_ANALYSIS]
+      GROUP ML_CCZ4_EvolutionAnalysis: Calculate RHS at analysis
+        ML_CCZ4::ML_CCZ4_EvolutionAnalysisInit: ML_CCZ4_EvolutionAnalysisInit
+        ML_CCZ4::ML_CCZ4_EvolutionAnalysisInterior: ML_CCZ4_EvolutionAnalysisInterior
+    endif
+    Output grid variables
+    enddo
+
+  Termination routines
+    [CCTK_TERMINATE]
+      MoL::MoL_FreeIndexArrays: Free the MoL bookkeeping index arrays
+      PUGH::Driver_Terminate: Termination routine
+
+  Shutdown routines
+    [CCTK_SHUTDOWN]
+
+  Routines run after changing the grid hierarchy:
+    [CCTK_POSTREGRID]
+      CartGrid3D::SpatialCoordinates: Set Coordinates after regridding
+      GROUP MoL_PostStep: Ensure that everything is correct after regridding
+        ADMBase::ADMBase_Boundaries: [level] Select ADMBase boundary conditions - may be required for mesh refinement
+        GROUP ADMBase_ApplyBCs: Apply the boundary conditions of ADMBase
+          GROUP BoundaryConditions: Execute all boundary conditions
+            Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+            CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+          Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+        ML_CCZ4::ML_CCZ4_SelectBoundConds: [level] select boundary conditions
+        GROUP ML_CCZ4_ApplyBCs: Apply boundary conditions controlled by thorn Boundary
+          GROUP BoundaryConditions: Execute all boundary conditions
+            Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+            CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+          Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+        ML_CCZ4::ML_CCZ4_ADMBaseInterior: ML_CCZ4_ADMBaseInterior
+        ML_CCZ4::ML_CCZ4_ADMBaseBoundaryScalar: ML_CCZ4_ADMBaseBoundaryScalar
+        ML_CCZ4::ML_CCZ4_ADMBaseEverywhere: ML_CCZ4_ADMBaseEverywhere
+        ML_CCZ4_Helper::ML_CCZ4_ADMBase_SelectBCs: [level] Select boundary conditions for ADMBase variables
+        GROUP ML_CCZ4_ADMBase_ApplyBCs: Apply boundary conditions to ADMBase variables
+          GROUP BoundaryConditions: Execute all boundary conditions
+            Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+            CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+          Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+        GROUP ADMBase_SetADMVars: Set the ADM variables before this group, and use them afterwards
+        ShiftedGaugeWave::ShiftedGaugeWave_SelectBoundConds: [level] select boundary conditions
+        GROUP ShiftedGaugeWave_ApplyBCs: Apply boundary conditions controlled by thorn Boundary
+          GROUP BoundaryConditions: Execute all boundary conditions
+            Boundary::Boundary_ApplyPhysicalBCs: Apply all requested local physical boundary conditions
+            CartGrid3D::CartGrid3D_ApplyBC: Apply symmetry boundary conditions
+          Boundary::Boundary_ClearSelection: [level] Unselect all grid variables for boundary conditions
+      GROUP MoL_PseudoEvolutionBoundaries: Apply boundary conditions to pseudo-evolved quantities
+        GROUP ML_CCZ4_ConstraintsEverywhere_bc_group: ML_CCZ4_ConstraintsEverywhere
+          ML_CCZ4::ML_CCZ4_ConstraintsEverywhere_SelectBCs: [level] ML_CCZ4_ConstraintsEverywhere_SelectBCs
+          GROUP ML_CCZ4_ConstraintsEverywhere_ApplyBCs: Apply B

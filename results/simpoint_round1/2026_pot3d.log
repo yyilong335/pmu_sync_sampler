@@ -1,0 +1,45 @@
+=== 2026 pot3d starting at 2026-11-02T10:57:56-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/800.pot3d_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./pot3d_base.gcc_14_2_singleThread-m64 1
+stop=100025835031 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_pot3d, check binary SHA-256 ---
+pot3d_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 pot3d on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=638512
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=40s
+--- stop sampler ---
+--- results ---
+missed: 99214
+samples read:         1,811,661
+P (user INST, d8):    100,025,881,254   stop point 100,025,835,031   P - stop +46,223
+kernel+user INST, d7: 106,485,246,054 (all samples, incl. idle loop)
+main pid 638517:        user 100,025,819,135   kernel+user 106,396,068,509   kernel share 5.9873%
+user INST elsewhere:  pid 0 10,991; other pids 51,128
+slices fully covered: 13 of 13; rows kept 305
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[595878.901612]     Attempting to turn on EMU...
+[595878.901872]     Configuring interrupt handler
+[595878.903422]     Finished initializing.
+[595878.905458] Turning on Sync-PMU
+[595878.905709] Configuring PMU on core 3
+rmmod ok
+=== 2026 pot3d done at 2026-11-02T10:58:36-05:00 ===

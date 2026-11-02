@@ -1,0 +1,45 @@
+=== 2026 minizinc_4 starting at 2026-11-02T10:36:56-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/846.minizinc_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0001
+command=./minizinc_s_base.gcc_14_2_singleThread-m64 --stdlib-dir share/minizinc -r 214365 --output-mode json --solver gecode_presolver --solver-statistics roster-sickness.mzn small-4.dzn -p 1
+stop=35626200433 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_minizinc_4, check binary SHA-256 ---
+minizinc_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 minizinc_4 on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=636903
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=10s
+--- stop sampler ---
+--- results ---
+missed: 99334
+samples read:         380,133
+P (user INST, d8):    35,626,214,091   stop point 35,626,200,433   P - stop +13,658
+kernel+user INST, d7: 36,660,139,265 (all samples, incl. idle loop)
+main pid 636909:        user 35,625,886,915   kernel+user 36,560,036,747   kernel share 2.5551%
+user INST elsewhere:  pid 0 94,660; other pids 232,516
+slices fully covered: 8 of 8; rows kept 88
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[594632.922553]     Attempting to turn on EMU...
+[594632.922814]     Configuring interrupt handler
+[594632.924045]     Finished initializing.
+[594632.926502] Turning on Sync-PMU
+[594632.926755] Configuring PMU on core 3
+rmmod ok
+=== 2026 minizinc_4 done at 2026-11-02T10:37:20-05:00 ===

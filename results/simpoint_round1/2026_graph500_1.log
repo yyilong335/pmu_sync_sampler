@@ -1,0 +1,45 @@
+=== 2026 graph500_1 starting at 2026-11-02T10:14:41-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/854.graph500_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0001
+command=./graph500_s_base.gcc_14_2_singleThread-m64 -s 26 -e 16 -o bfs_refspeed.bin -f 1
+stop=800763553287 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_graph500_1, check binary SHA-256 ---
+graph500_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 graph500_1 on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=634815
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=1061s
+--- stop sampler ---
+--- results ---
+missed: 99996
+samples read:         51,357,520
+P (user INST, d8):    800,763,560,171   stop point 800,763,553,287   P - stop +6,884
+kernel+user INST, d7: 967,835,630,086 (all samples, incl. idle loop)
+main pid 634820:        user 800,763,426,772   kernel+user 962,516,080,835   kernel share 16.8052%
+user INST elsewhere:  pid 0 2,460; other pids 130,939
+slices fully covered: 13 of 13; rows kept 2,456
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[593479.087474]     Attempting to turn on EMU...
+[593479.087735]     Configuring interrupt handler
+[593479.088745]     Finished initializing.
+[593479.093658] Turning on Sync-PMU
+[593479.093911] Configuring PMU on core 3
+rmmod ok
+=== 2026 graph500_1 done at 2026-11-02T10:35:39-05:00 ===

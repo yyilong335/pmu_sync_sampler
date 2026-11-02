@@ -1,0 +1,45 @@
+=== 2017 cam4 starting at 2026-11-02T09:28:39-05:00 ===
+rundir=/p/csd/SPEC2017/benchspec/CPU/627.cam4_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./cam4_s_base.gcc_14_2_singleThread-m64 
+stop=88495998726 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2017_cam4, check binary SHA-256 ---
+cam4_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2017 cam4 on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=628071
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=22s
+--- stop sampler ---
+--- results ---
+missed: 99237
+samples read:         1,000,610
+P (user INST, d8):    88,496,034,644   stop point 88,495,998,726   P - stop +35,918
+kernel+user INST, d7: 91,799,217,655 (all samples, incl. idle loop)
+main pid 628076:        user 88,495,249,741   kernel+user 91,647,070,087   kernel share 3.4391%
+user INST elsewhere:  pid 0 763,686; other pids 21,217
+slices fully covered: 18 of 18; rows kept 210
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[590529.237560]     Attempting to turn on EMU...
+[590529.237820]     Configuring interrupt handler
+[590529.238968]     Finished initializing.
+[590529.240983] Turning on Sync-PMU
+[590529.241236] Configuring PMU on core 3
+rmmod ok
+=== 2017 cam4 done at 2026-11-02T09:29:09-05:00 ===

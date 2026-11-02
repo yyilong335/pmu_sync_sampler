@@ -1,0 +1,43 @@
+=== 2017 omnetpp starting at 2026-11-02T08:42:34-05:00 ===
+rundir=/p/csd/SPEC2017/benchspec/CPU/620.omnetpp_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./omnetpp_s_base.gcc_14_2_singleThread-m64 -c General -r 0
+stop=1050132598781 mode=--to-end
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2017_omnetpp, check binary SHA-256 ---
+omnetpp_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2017 omnetpp on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=621971
+bench exited first, rc=0
+wall=459s
+--- stop sampler ---
+--- results ---
+missed: 866
+samples read:         22,223,187
+P (user INST, d8):    1,049,907,651,748   stop point 1,050,132,598,781   P - stop -224,947,033
+kernel+user INST, d7: 1,102,123,235,072 (all samples, incl. idle loop)
+main pid 621976:        user 1,049,906,963,801   kernel+user 1,102,006,657,936   kernel share 4.7277%
+user INST elsewhere:  pid 0 97,925; other pids 590,022
+slices fully covered: 16 of 17; rows kept 330
+  slice 1,050,118 [1,050,131,598,778, 1,050,132,598,781): 0 of 1,000,003 instructions in 0 rows
+read to end of input
+bench stderr (tail):
+--- dmesg tail ---
+[587759.281996]     Attempting to turn on EMU...
+[587759.282014]     Configuring interrupt handler
+[587759.282538]     Finished initializing.
+[587759.284839] Turning on Sync-PMU
+[587759.284856] Configuring PMU on core 3
+rmmod ok
+=== 2017 omnetpp done at 2026-11-02T08:50:16-05:00 ===

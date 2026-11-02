@@ -1,0 +1,26 @@
+# domain::build: 0.01s
+# mpi::synchronizeHalos: 0.01s
+# BuildTree: 0.01s
+# FindNeighbors: 0.01s
+# Density: 0.01s
+# EquationOfState: 0.01s
+# mpi::synchronizeHalos: 0.01s
+# IAD: 0.01s
+# mpi::synchronizeHalos: 0.01s
+# MomentumEnergyIAD: 0.01s
+# Timestep: 0.01s
+# UpdateQuantities: 0.01s
+# EnergyConservation: 0.01s
+### Check ### Particles: 9261000, Halos: 0
+### Check ### Computational domain: -49.7619 49.7619 -49.7619 49.7619 -50 50
+### Check ### Avg neighbor count per particle: 488
+### Check ### Total time: 1.1e-06, current time-step: 1.1e-06
+### Check ### Total energy: 2.08339e+10, (internal: 1e+06, cinetic: 2.08329e+10)
+"iteration","ttot","dt[0]","etot","ecin","eint","nntot"
+0,1.1e-06,1.1e-06,2.08339e+10,2.08329e+10,1e+06,227532224
+# writeFile: 0.01s
+=== Total time for iteration(0) 0.01s
+
+# domain::build: 0.01s
+# mpi::synchronizeHalos: 0.01s
+# BuildTree: 0.01s

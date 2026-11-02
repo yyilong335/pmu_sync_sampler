@@ -1,0 +1,45 @@
+=== 2026 cloverleaf starting at 2026-11-02T10:07:20-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/820.cloverleaf_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./cloverleaf_s_base.gcc_14_2_singleThread-m64 
+stop=199017963732 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_cloverleaf, check binary SHA-256 ---
+cloverleaf_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 cloverleaf on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=633692
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=60s
+--- stop sampler ---
+--- results ---
+missed: 98738
+samples read:         2,811,767
+P (user INST, d8):    199,018,008,452   stop point 199,017,963,732   P - stop +44,720
+kernel+user INST, d7: 222,335,009,455 (all samples, incl. idle loop)
+main pid 633697:        user 199,017,974,021   kernel+user 222,245,831,738   kernel share 10.4514%
+user INST elsewhere:  pid 0 3,320; other pids 31,111
+slices fully covered: 29 of 29; rows kept 358
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[592842.681384]     Attempting to turn on EMU...
+[592842.681643]     Configuring interrupt handler
+[592842.683209]     Finished initializing.
+[592842.685270] Turning on Sync-PMU
+[592842.687137] Configuring PMU on core 3
+rmmod ok
+=== 2026 cloverleaf done at 2026-11-02T10:08:20-05:00 ===

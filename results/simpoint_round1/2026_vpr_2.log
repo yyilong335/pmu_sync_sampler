@@ -1,0 +1,45 @@
+=== 2026 vpr_2 starting at 2026-11-02T11:16:22-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/834.vpr_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0001
+command=./vpr_base.gcc_14_2_singleThread-m64 stratixiv_arch.timing.xml sparcT1_core_stratixiv_arch_timing.blif --place_algorithm bounding_box --place_static_notiming_move_prob 50 25 25 --max_criticality 0.0 --router_initial_timing all_critical --routing_failure_predictor off --route_chan_width 300 --max_router_iterations 20 --router_lookahead classic --initial_pres_fac 1.0 --pres_fac_mult 2.0 --astar_fac 1.5 --router_profiler_astar_fac 1.5 --seed 3 --sdc_file sparcT1_core_stratixiv_arch_timing.sdc --pack_verbosity 0 --netlist_verbosity 0 --base_cost_type demand_only --place_file ref_sparcT1_core_stratixiv_arch_timing.place --analysis --route
+stop=398811990724 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_vpr_2, check binary SHA-256 ---
+vpr_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 vpr_2 on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=640659
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=97s
+--- stop sampler ---
+--- results ---
+missed: 99206
+samples read:         4,604,781
+P (user INST, d8):    398,812,004,627   stop point 398,811,990,724   P - stop +13,903
+kernel+user INST, d7: 412,189,033,764 (all samples, incl. idle loop)
+main pid 640664:        user 398,811,219,534   kernel+user 412,044,288,014   kernel share 3.2116%
+user INST elsewhere:  pid 0 5,918; other pids 779,175
+slices fully covered: 23 of 23; rows kept 310
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[596996.144404]     Attempting to turn on EMU...
+[596996.144672]     Configuring interrupt handler
+[596996.146164]     Finished initializing.
+[596996.148484] Turning on Sync-PMU
+[596996.148735] Configuring PMU on core 3
+rmmod ok
+=== 2026 vpr_2 done at 2026-11-02T11:18:11-05:00 ===

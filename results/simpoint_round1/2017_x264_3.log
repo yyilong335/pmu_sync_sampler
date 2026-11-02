@@ -1,0 +1,46 @@
+=== 2017 x264_3 starting at 2026-11-02T09:59:29-05:00 ===
+rundir=/p/csd/SPEC2017/benchspec/CPU/625.x264_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./x264_s_base.gcc_14_2_singleThread-m64 --seek 500 --dumpyuv 200 --frames 1250 -o BuckBunny_New.264 BuckBunny.yuv 1280x720
+stop=98710117462 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2017_x264_3, check binary SHA-256 ---
+x264_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2017 x264_3 on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=631907
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=17s
+--- stop sampler ---
+--- results ---
+missed: 99199
+samples read:         745,427
+P (user INST, d8):    98,710,247,721   stop point 98,710,117,462   P - stop +130,259
+kernel+user INST, d7: 100,796,064,461 (all samples, incl. idle loop)
+main pid 631913:        user 98,710,152,291   kernel+user 100,638,105,320   kernel share 1.9157%
+user INST elsewhere:  pid 0 181; other pids 95,249
+slices fully covered: 15 of 15; rows kept 120
+stopped at the stop point
+bench stderr (tail):
+x264 [info]: profile High, level 3.1
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[592395.251851]     Attempting to turn on EMU...
+[592395.252112]     Configuring interrupt handler
+[592395.253725]     Finished initializing.
+[592395.256011] Turning on Sync-PMU
+[592395.256266] Configuring PMU on core 3
+rmmod ok
+=== 2017 x264_3 done at 2026-11-02T10:00:10-05:00 ===

@@ -1,0 +1,385 @@
+--------------------------------------------------------------------------------
+ Model Input Parameters:  ROMS/TOMS version 4.1  
+--------------------------------------------------------------------------------
+
+ Benchmark Test, Idealized Southern Ocean, Large Grid
+ Version adapted for spec, built without netcdf
+
+ Operating system  : 
+ CPU/hardware      : 
+ Compiler system   : 
+ Compiler command  : 
+ Compiler flags    : 
+ Local Root        : 
+ Header Dir        : 
+ Header file       : benchmark.h
+ Analytical Dir    : 
+
+ Resolution, Grid 01: 8192x0256x040,  Parallel Threads: 0,  Tiling: 000x000
+
+
+ Physical Parameters, Grid: 01
+ =============================
+
+        100  ntimes            Number of timesteps for 3-D equations.
+    150.000  dt                Timestep size (s) for 3-D equations.
+         20  ndtfast           Number of timesteps for 2-D equations between
+                                 each 3D timestep.
+          1  ERstr             Starting ensemble/perturbation run number.
+          1  ERend             Ending ensemble/perturbation run number.
+          0  nrrec             Number of restart records to read from disk.
+          T  LcycleRST         Switch to recycle time-records in restart file.
+       1000  nRST              Number of timesteps between the writing of data
+                                 into restart fields.
+          1  ninfo             Number of timesteps between print of information
+                                 to standard output.
+          T  ldefout           Switch to create a new output NetCDF file(s).
+       1000  nHIS              Number of timesteps between the writing fields
+                                 into history file.
+          0  nQCK              Number of timesteps between the writing fields
+                                 into quicksave file.
+ 5.0000E+02  nl_tnu2(01)       NLM Horizontal, harmonic mixing coefficient
+                                 (m2/s) for tracer 01: temp
+ 5.0000E+02  nl_tnu2(02)       NLM Horizontal, harmonic mixing coefficient
+                                 (m2/s) for tracer 02: salt
+ 5.0000E+03  nl_visc2          NLM Horizontal, harmonic mixing coefficient
+                                 (m2/s) for momentum.
+          F  LuvSponge         Turning OFF sponge on horizontal momentum.
+          F  LtracerSponge(01) Turning OFF sponge on tracer 01: temp
+          F  LtracerSponge(02) Turning OFF sponge on tracer 02: salt
+ 1.0000E-05  Akt_bak(01)       Background vertical mixing coefficient (m2/s)
+                                 for tracer 01: temp
+ 1.0000E-05  Akt_bak(02)       Background vertical mixing coefficient (m2/s)
+                                 for tracer 02: salt
+ 1.0000E-04  Akv_bak           Background vertical mixing coefficient (m2/s)
+                                 for momentum.
+ 3.0000E-04  rdrg              Linear bottom drag coefficient (m/s).
+ 3.0000E-03  rdrg2             Quadratic bottom drag coefficient.
+ 2.0000E-02  Zob               Bottom roughness (m).
+ 1.0000E+01  blk_ZQ            Height (m) of surface air humidity measurement.
+ 1.0000E+01  blk_ZT            Height (m) of surface air temperature measurement.
+ 1.0000E+01  blk_ZW            Height (m) of surface winds measurement.
+          1  lmd_Jwt           Jerlov water type.
+          2  Vtransform        S-coordinate transformation equation.
+          4  Vstretching       S-coordinate stretching function.
+ 0.0000E+00  theta_s           S-coordinate surface control parameter.
+ 0.0000E+00  theta_b           S-coordinate bottom  control parameter.
+    400.000  Tcline            S-coordinate surface/bottom layer width (m) used
+                                 in vertical coordinate stretching.
+   1025.000  rho0              Mean density (kg/m3) for Boussinesq approximation.
+      0.000  dstart            Time-stamp assigned to model initialization (days).
+       0.00  time_ref          Reference time for units attribute (yyyymmdd.dd)
+ 0.0000E+00  Tnudg(01)         Nudging/relaxation time scale (days)
+                                 for tracer 01: temp
+ 0.0000E+00  Tnudg(02)         Nudging/relaxation time scale (days)
+                                 for tracer 02: salt
+ 0.0000E+00  Znudg             Nudging/relaxation time scale (days)
+                                 for free-surface.
+ 0.0000E+00  M2nudg            Nudging/relaxation time scale (days)
+                                 for 2D momentum.
+ 0.0000E+00  M3nudg            Nudging/relaxation time scale (days)
+                                 for 3D momentum.
+ 0.0000E+00  obcfac            Factor between passive and active
+                                 open boundary conditions.
+          F  VolCons(1)        NLM western  edge boundary volume conservation.
+          F  VolCons(2)        NLM southern edge boundary volume conservation.
+          F  VolCons(3)        NLM eastern  edge boundary volume conservation.
+          F  VolCons(4)        NLM northern edge boundary volume conservation.
+     10.000  T0                Background potential temperature (C) constant.
+     35.000  S0                Background salinity (PSU) constant.
+      1.000  gamma2            Slipperiness variable: free-slip (1.0) or 
+                                                      no-slip (-1.0).
+          F  LuvSrc            Turning OFF momentum point Sources/Sinks.
+          F  LwSrc             Turning OFF volume influx point Sources/Sinks.
+          F  LtracerSrc(01)    Turning OFF point Sources/Sinks on tracer 01: temp
+          F  LtracerSrc(02)    Turning OFF point Sources/Sinks on tracer 02: salt
+          F  LsshCLM           Turning OFF processing of SSH climatology.
+          F  Lm2CLM            Turning OFF processing of 2D momentum climatology.
+          F  Lm3CLM            Turning OFF processing of 3D momentum climatology.
+          F  LtracerCLM(01)    Turning OFF processing of climatology tracer 01: temp
+          F  LtracerCLM(02)    Turning OFF processing of climatology tracer 02: salt
+          F  LnudgeM2CLM       Turning OFF nudging of 2D momentum climatology.
+          F  LnudgeM3CLM       Turning OFF nudging of 3D momentum climatology.
+          F  LnudgeTCLM(01)    Turning OFF nudging of climatology tracer 01: temp
+          F  LnudgeTCLM(02)    Turning OFF nudging of climatology tracer 02: salt
+
+          T  Hout(idFsur)      Write out free-surface.
+          T  Hout(idUbar)      Write out 2D U-momentum component.
+          T  Hout(idVbar)      Write out 2D V-momentum component.
+          T  Hout(idUvel)      Write out 3D U-momentum component.
+          T  Hout(idVvel)      Write out 3D V-momentum component.
+          T  Hout(idWvel)      Write out W-momentum component.
+          T  Hout(idTvar)      Write out tracer 01: temp
+          T  Hout(idTvar)      Write out tracer 02: salt
+
+          1  inp_lib           Using standard NetCDF library for input files.
+          1  out_lib           Using standard NetCDF library for output files.
+
+ Output/Input Files:
+
+               Output Restart File:  roms_rst.nc
+  ROMS I/O variables Metadata File:  varinfo.yaml
+
+ Tracer Advection Scheme: NLM
+ ========================
+
+ Variable               Grid  Horizontal         Vertical
+ ---------              ----  ------------       ------------
+
+ temp                     1   Upstream3          Centered4
+
+ salt                     1   Upstream3          Centered4
+
+ Akima4     Fourth-order Akima advection
+ Centered2  Second-order centered differences advection
+ Centered4  Fourth-order centered differences advection
+ HSIMT      Third High-order Spatial Inteporlation at Middle Time Advection with TVD limiter
+ MPDATA     Multidimensional Positive Definite Advection Algorithm, recursive method
+ Splines    Conservative Parabolic Splines Reconstruction Advection (only vertical; not recommended)
+ Split_U3   Split third-order Upstream Advection
+ Upstream3  Third-order Upstream-biased Advection (only horizontal)
+
+
+ Lateral Boundary Conditions: NLM
+ ============================
+
+ Variable               Grid  West Edge    South Edge   East Edge    North Edge
+ ---------              ----  ----------   ----------   ----------   ----------
+
+ zeta                     1   Periodic     Closed       Periodic     Closed
+
+ ubar                     1   Periodic     Closed       Periodic     Closed
+
+ vbar                     1   Periodic     Closed       Periodic     Closed
+
+ u                        1   Periodic     Closed       Periodic     Closed
+
+ v                        1   Periodic     Closed       Periodic     Closed
+
+ temp                     1   Periodic     Closed       Periodic     Closed
+
+ salt                     1   Periodic     Closed       Periodic     Closed
+
+ Activated C-preprocessing Options:
+
+ BENCHMARK                Benchmark Test, Idealized Southern Ocean, Large Grid
+ ALBEDO                   Shortwave radiation from albedo equation
+ ANA_BSFLUX               Analytical kinematic bottom salinity flux
+ ANA_BTFLUX               Analytical kinematic bottom temperature flux
+ ANA_CLOUD                Analytical cloud fraction
+ ANA_GRID                 Analytical grid set-up
+ ANA_HUMIDITY             Analytical surface air humidity
+ ANA_INITIAL              Analytical initial conditions
+ ANA_PAIR                 Analytical surface air pressure
+ ANA_RAIN                 Analytical rain fall rate
+ ANA_SRFLUX               Analytical kinematic shortwave radiation flux
+ ANA_SSFLUX               Analytical kinematic surface salinity flux
+ ANA_WINDS                Analytical surface wind components
+ ASSUMED_SHAPE            Using assumed-shape arrays
+ BULK_FLUXES              Surface bulk fluxes parameterization
+ CURVGRID                 Orthogonal curvilinear grid
+ DJ_GRADPS                Parabolic Splines density Jacobian (Shchepetkin, 2002)
+ DOUBLE_PRECISION         Double precision arithmetic numerical kernel.
+ LMD_CONVEC               LMD convective mixing due to shear instability
+ LMD_MIXING               Large/McWilliams/Doney interior mixing
+ LMD_NONLOCAL             LMD convective nonlocal transport
+ LMD_RIMIX                LMD diffusivity due to shear instability
+ LMD_SKPP                 KPP surface boundary layer mixing
+ LONGWAVE                 Compute net longwave radiation internally
+ MIX_GEO_TS               Mixing of tracers along geopotential surfaces
+ MIX_S_UV                 Mixing of momentum along constant S-surfaces
+ NONLINEAR                Nonlinear Model
+ NONLIN_EOS               Nonlinear Equation of State for seawater
+ POWER_LAW                Power-law shape time-averaging barotropic filter
+ PROFILE                  Time profiling activated
+ RI_SPLINES               Parabolic Spline Reconstruction for Richardson Number
+ !RST_SINGLE              Double precision fields in restart NetCDF file
+ SALINITY                 Using salinity
+ SOLAR_SOURCE             Solar Radiation Source Term
+ SOLVE3D                  Solving 3D Primitive Equations
+ SPHERICAL                Spherical grid configuration
+ SPLINES_VDIFF            Parabolic Spline Reconstruction for Vertical Diffusion
+ SPLINES_VVISC            Parabolic Spline Reconstruction for Vertical Viscosity
+ TS_DIF2                  Harmonic mixing of tracers
+ UV_ADV                   Advection of momentum
+ UV_COR                   Coriolis term
+ UV_U3HADVECTION          Third-order upstream horizontal advection of 3D momentum
+ UV_C4VADVECTION          Fourth-order centered vertical advection of momentum
+ UV_QDRAG                 Quadratic bottom stress
+ UV_VIS2                  Harmonic mixing of momentum
+ VAR_RHO_2D               Variable density barotropic mode
+
+ Process Information:
+
+
+ INITIAL: Configuring and initializing forward nonlinear model ...
+ *******
+
+    ANA_GRID    - longitude of PSI-points: lon_psi
+                   (Grid = 01, Min =  4.39453125E-02 Max =  3.60000000E+02)
+    ANA_GRID    - latitude of PSI-points: lat_psi
+                   (Grid = 01, Min = -6.99218750E+01 Max = -4.99218750E+01)
+    ANA_GRID    - longitude of RHO-points: lon_rho
+                   (Grid = 01, Min =  2.19726562E-02 Max =  3.59978027E+02)
+    ANA_GRID    - latitude of RHO-points: lat_rho
+                   (Grid = 01, Min = -7.00390625E+01 Max = -4.99609375E+01)
+    ANA_GRID    - longitude of U-points: lon_u
+                   (Grid = 01, Min =  4.39453125E-02 Max =  3.60000000E+02)
+    ANA_GRID    - latitude of U-points: lat_u
+                   (Grid = 01, Min = -7.00390625E+01 Max = -4.99609375E+01)
+    ANA_GRID    - longitude of V-points: lon_v
+                   (Grid = 01, Min =  2.19726562E-02 Max =  3.59978027E+02)
+    ANA_GRID    - latitude of V-points: lat_v
+                   (Grid = 01, Min = -6.99218750E+01 Max = -4.99218750E+01)
+    ANA_GRID    - reciprocal XI-grid spacing: pm
+                   (Grid = 01, Min =  3.18097958E-04 Max =  5.99437177E-04)
+    ANA_GRID    - reciprocal ETA-grid spacing: pn
+                   (Grid = 01, Min =  1.15107474E-04 Max =  1.15107474E-04)
+    ANA_GRID    - ETA-derivative of inverse metric factor pm: dmde
+                   (Grid = 01, Min =  0.00000000E+00 Max =  6.25985394E+00)
+    ANA_GRID    - XI-derivative of inverse metric factor pn: dndx
+                   (Grid = 01, Min =  0.00000000E+00 Max =  0.00000000E+00)
+    ANA_GRID    - angle between XI-axis and EAST: angler
+                   (Grid = 01, Min =  0.00000000E+00 Max =  0.00000000E+00)
+    ANA_GRID    - Coriolis parameter at RHO-points: f
+                   (Grid = 01, Min = -1.37080917E-04 Max = -1.11657751E-04)
+    ANA_GRID    - bathymetry at RHO-points: h
+                   (Grid = 01, Min =  5.00000000E+02 Max =  4.00000000E+03)
+
+ Vertical S-coordinate System, Grid 01:
+
+ level   S-coord     Cs-curve   Z   at hmin       at hc    half way     at hmax
+
+    40   0.0000000   0.0000000        0.000       0.000       0.000       0.000
+    39  -0.0250000  -0.0006250       -5.729      -5.125      -9.685     -11.364
+    38  -0.0500000  -0.0025000      -11.806     -10.500     -21.757     -27.273
+    37  -0.0750000  -0.0056250      -18.229     -16.125     -36.218     -47.727
+    36  -0.1000000  -0.0100000      -25.000     -22.000     -53.066     -72.727
+    35  -0.1250000  -0.0156250      -32.118     -28.125     -72.302    -102.273
+    34  -0.1500000  -0.0225000      -39.583     -34.500     -93.927    -136.364
+    33  -0.1750000  -0.0306250      -47.396     -41.125    -117.939    -175.000
+    32  -0.2000000  -0.0400000      -55.556     -48.000    -144.340    -218.182
+    31  -0.2250000  -0.0506250      -64.062     -55.125    -173.128    -265.909
+    30  -0.2500000  -0.0625000      -72.917     -62.500    -204.304    -318.182
+    29  -0.2750000  -0.0756250      -82.118     -70.125    -237.869    -375.000
+    28  -0.3000000  -0.0900000      -91.667     -78.000    -273.821    -436.364
+    27  -0.3250000  -0.1056250     -101.562     -86.125    -312.161    -502.273
+    26  -0.3500000  -0.1225000     -111.806     -94.500    -352.889    -572.727
+    25  -0.3750000  -0.1406250     -122.396    -103.125    -396.005    -647.727
+    24  -0.4000000  -0.1600000     -133.333    -112.000    -441.509    -727.273
+    23  -0.4250000  -0.1806250     -144.618    -121.125    -489.402    -811.364
+    22  -0.4500000  -0.2025000     -156.250    -130.500    -539.682    -900.000
+    21  -0.4750000  -0.2256250     -168.229    -140.125    -592.350    -993.182
+    20  -0.5000000  -0.2500000     -180.556    -150.000    -647.406   -1090.909
+    19  -0.5250000  -0.2756250     -193.229    -160.125    -704.850   -1193.182
+    18  -0.5500000  -0.3025000     -206.250    -170.500    -764.682   -1300.000
+    17  -0.5750000  -0.3306250     -219.618    -181.125    -826.902   -1411.364
+    16  -0.6000000  -0.3600000     -233.333    -192.000    -891.509   -1527.273
+    15  -0.6250000  -0.3906250     -247.396    -203.125    -958.505   -1647.727
+    14  -0.6500000  -0.4225000     -261.806    -214.500   -1027.889   -1772.727
+    13  -0.6750000  -0.4556250     -276.563    -226.125   -1099.661   -1902.273
+    12  -0.7000000  -0.4900000     -291.667    -238.000   -1173.821   -2036.364
+    11  -0.7250000  -0.5256250     -307.118    -250.125   -1250.369   -2175.000
+    10  -0.7500000  -0.5625000     -322.917    -262.500   -1329.304   -2318.182
+     9  -0.7750000  -0.6006250     -339.063    -275.125   -1410.628   -2465.909
+     8  -0.8000000  -0.6400000     -355.556    -288.000   -1494.340   -2618.182
+     7  -0.8250000  -0.6806250     -372.396    -301.125   -1580.439   -2775.000
+     6  -0.8500000  -0.7225000     -389.583    -314.500   -1668.927   -2936.364
+     5  -0.8750000  -0.7656250     -407.118    -328.125   -1759.802   -3102.273
+     4  -0.9000000  -0.8100000     -425.000    -342.000   -1853.066   -3272.727
+     3  -0.9250000  -0.8556250     -443.229    -356.125   -1948.718   -3447.727
+     2  -0.9500000  -0.9025000     -461.806    -370.500   -2046.757   -3627.273
+     1  -0.9750000  -0.9506250     -480.729    -385.125   -2147.185   -3811.364
+     0  -1.0000000  -1.0000000     -500.000    -400.000   -2250.000   -4000.000
+
+ Time Splitting Weights for Grid 01:    ndtfast =  20    nfast =  29
+ ==================================
+
+    Primary            Secondary            Accumulated to Current Step
+
+  1-0.0009651193358779 0.0500000000000000-0.0009651193358779 0.0500000000000000
+  2-0.0013488780126037 0.0500482559667939-0.0023139973484816 0.1000482559667939
+  3-0.0011514592651644 0.0501156998674241-0.0034654566136460 0.1501639558342180
+  4-0.0003735756740661 0.0501732728306823-0.0038390322877121 0.2003372286649003
+  5 0.0009829200513762 0.0501919516143856-0.0028561122363360 0.2505291802792859
+  6 0.0029141799764308 0.0501428056118168 0.0000580677400949 0.3006719858911027
+  7 0.0054132615310267 0.0499970966129953 0.0054713292711215 0.3506690825040980
+  8 0.0084687837865132 0.0497264335364439 0.0139401130576347 0.4003955160405419
+  9 0.0120633394191050 0.0493029943471183 0.0260034524767397 0.4496985103876602
+ 10 0.0161716623600090 0.0486998273761630 0.0421751148367487 0.4983983377638232
+ 11 0.0207585511322367 0.0478912442581626 0.0629336659689854 0.5462895820219857
+ 12 0.0257765478740990 0.0468533167015507 0.0887102138430844 0.5931428987235364
+ 13 0.0311633730493853 0.0455644893078458 0.1198735868924697 0.6387073880313822
+ 14 0.0368391158442262 0.0440063206553765 0.1567127027366959 0.6827137086867586
+ 15 0.0427031802506397 0.0421643648631652 0.1994158829873356 0.7248780735499238
+ 16 0.0486309868367616 0.0400292058506332 0.2480468698240972 0.7649072794005570
+ 17 0.0544704302037592 0.0375976565087951 0.3025173000278564 0.8025049359093521
+ 18 0.0600380921294286 0.0348741349986072 0.3625553921572849 0.8373790709079593
+ 19 0.0651152103984763 0.0318722303921357 0.4276706025557612 0.8692513013000950
+ 20 0.0694434033194839 0.0286164698722119 0.4971140058752452 0.8978677711723069
+ 21 0.0727201499285570 0.0251442997062377 0.5698341558038021 0.9230120708785446
+ 22 0.0745940258796570 0.0215082922098099 0.6444281816834592 0.9445203630883545
+ 23 0.0746596950216180 0.0177785909158270 0.7190878767050772 0.9622989540041815
+ 24 0.0724526566618460 0.0140456061647461 0.7915405333669232 0.9763445601689277
+ 25 0.0674437485167025 0.0104229733316538 0.8589842818836257 0.9867675335005816
+ 26 0.0590334053485720 0.0070507859058187 0.9180176872321977 0.9938183194064003
+ 27 0.0465456732896124 0.0040991156383901 0.9645633605218101 0.9979174350447905
+ 28 0.0292219798521903 0.0017718319739095 0.9937853403740005 0.9996892670187000
+ 29 0.0062146596259994 0.0003107329813000 0.9999999999999999 1.0000000000000000
+
+ ndtfast, nfast =   20  29   nfast/ndtfast =  1.45000
+
+ Centers of gravity and integrals (values must be 1, 1, approx 1/2, 1, 1):
+
+    1.000000000000 1.060707743385 0.530353871693 1.000000000000 1.000000000000
+
+ Power filter parameters, Fgamma, gamma =  0.28400   0.14200
+
+ Metrics information for Grid 01:
+ ===============================
+
+ Minimum X-grid spacing, DXmin =  1.66823153E+00 km
+ Maximum X-grid spacing, DXmax =  3.14368570E+00 km
+ Minimum Y-grid spacing, DYmin =  8.68753316E+00 km
+ Maximum Y-grid spacing, DYmax =  8.68753316E+00 km
+ Minimum Z-grid spacing, DZmin =  5.72916667E+00 m
+ Maximum Z-grid spacing, DZmax =  1.88636364E+02 m
+
+ Minimum barotropic Courant Number =  2.97468527E-01
+ Maximum barotropic Courant Number =  8.20626778E-01
+ Maximum Coriolis   Courant Number =  2.05621375E-02
+
+    ANA_INITIAL - vertically integrated u-momentum component: ubar
+                   (Grid = 01, Min =  0.00000000E+00 Max =  0.00000000E+00)
+    ANA_INITIAL - vertically integrated v-momentum component: vbar
+                   (Grid = 01, Min =  0.00000000E+00 Max =  0.00000000E+00)
+    ANA_INITIAL - free-surface: zeta
+                   (Grid = 01, Min =  0.00000000E+00 Max =  0.00000000E+00)
+    ANA_INITIAL - u-momentum component: u
+                   (Grid = 01, Min =  0.00000000E+00 Max =  0.00000000E+00)
+    ANA_INITIAL - v-momentum component: v
+                   (Grid = 01, Min =  0.00000000E+00 Max =  0.00000000E+00)
+    ANA_INITIAL - potential temperature: temp
+                   (Grid = 01, Min =  4.47452712E-02 Max =  3.53482817E+00)
+    ANA_INITIAL - salinity: salt
+                   (Grid = 01, Min =  3.50000000E+01 Max =  3.50000000E+01)
+
+ Basin information for Grid 01:
+
+ Maximum grid stiffness ratios:  rx0 =   4.193425E-01 (Beckmann and Haidvogel)
+                                 rx1 =   1.847073E+01 (Haney)
+
+ Initial domain volumes:  TotVolume =  1.6599368831E+17 m3
+                         MinCellVol =  8.3343407640E+07 m3
+                         MaxCellVol =  5.1434589821E+09 m3
+                            Max/Min =  6.1714047070E+01
+
+
+ NL ROMS/TOMS: started time-stepping: (Grid: 01 TimeSteps: 000000000001 - 000000000100)
+
+
+ TIME-STEP YYYY-MM-DD hh:mm:ss.ss  KINETIC_ENRG   POTEN_ENRG    TOTAL_ENRG    NET_VOLUME
+                     C => (i,j,k)       Cu            Cv            Cw         Max Speed
+
+         0 0001-01-01 00:00:00.00  0.000000E+00  1.961076E+04  1.961076E+04  1.659937E+17
+                    (0001,000,00)  0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00

@@ -1,0 +1,612 @@
+VPR FPGA Placement and Routing.
+Version: 8.1.0-dev+f265293e5
+Revision: v8.0.0-6511-gf265293e5
+Compiled:  
+Compiler:  
+Build Info: built for Spec CPU v8
+
+University of Toronto
+verilogtorouting.org
+vtr-users@googlegroups.com
+This is free open source code under MIT license.
+
+Warning 1: To use RLPlace for WLdriven placements, the reward function should be basic or nonPenalizing_basic.
+you can specify the reward function using --place_reward_fun.
+Setting the placement reward function to "basic"
+VPR was run with the following command-line:
+./vpr_base.gcc_14_2_singleThread-m64 stratixiv_arch.timing.xml sparcT1_core_stratixiv_arch_timing.blif --place_algorithm bounding_box --place_static_notiming_move_prob 50 25 25 --max_criticality 0.0 --router_initial_timing all_critical --routing_failure_predictor off --route_chan_width 300 --max_router_iterations 20 --router_lookahead classic --initial_pres_fac 1.0 --pres_fac_mult 2.0 --astar_fac 1.5 --router_profiler_astar_fac 1.5 --seed 3 --sdc_file sparcT1_core_stratixiv_arch_timing.sdc --pack_verbosity 0 --netlist_verbosity 0 --base_cost_type demand_only --place_file ref_sparcT1_core_stratixiv_arch_timing.place --analysis --route
+
+
+Architecture file: stratixiv_arch.timing.xml
+Circuit name: sparcT1_core_stratixiv_arch_timing
+
+# Loading Architecture Description
+
+Timing analysis: ON
+Circuit netlist file: sparcT1_core_stratixiv_arch_timing.net
+Circuit placement file: ref_sparcT1_core_stratixiv_arch_timing.place
+Circuit routing file: sparcT1_core_stratixiv_arch_timing.route
+Circuit SDC file: sparcT1_core_stratixiv_arch_timing.sdc
+Vpr floorplanning constraints file: not specified
+
+Packer: LOAD
+Placer: LOAD
+Router: ENABLED
+Analysis: ENABLED
+
+VPR was run with the following options:
+
+NetlistOpts.abosrb_buffer_luts            : true
+NetlistOpts.sweep_dangling_primary_ios    : true
+NetlistOpts.sweep_dangling_nets           : true
+NetlistOpts.sweep_dangling_blocks         : true
+NetlistOpts.sweep_constant_primary_outputs: false
+NetlistOpts.netlist_verbosity             : 0
+NetlistOpts.const_gen_inference           : COMB_SEQ
+
+PackerOpts.allow_unrelated_clustering: auto
+PackerOpts.alpha_clustering: 0.750000
+PackerOpts.beta_clustering: 0.900000
+PackerOpts.cluster_seed_type: BLEND2
+PackerOpts.connection_driven: true
+PackerOpts.global_clocks: true
+PackerOpts.hill_climbing_flag: false
+PackerOpts.inter_cluster_net_delay: 1.000000
+PackerOpts.timing_driven: true
+PackerOpts.target_external_pin_util: auto
+
+PlacerOpts.place_freq: PLACE_ONCE
+PlacerOpts.place_algorithm: BOUNDING_BOX_PLACE
+PlacerOpts.pad_loc_type: FREE
+PlacerOpts.constraints_file: No constraints file given
+PlacerOpts.place_cost_exp: 1.000000
+PlacerOpts.place_chan_width: 300
+PlacerOpts.rlim_escape_fraction: 0.000000
+PlacerOpts.move_stats_file: 
+PlacerOpts.placement_saves_per_temperature: 0
+PlacerOpts.effort_scaling: CIRCUIT
+PlacerOpts.place_delta_delay_matrix_calculation_method: ASTAR_ROUTE
+PlaceOpts.seed: 0
+AnnealSched.type: AUTO_SCHED
+AnnealSched.inner_num: 0.500000
+
+RouterOpts.route_type: DETAILED
+RouterOpts.flat_routing: false
+RouterOpts.has_choking_spot: false
+RouterOpts.router_algorithm: TIMING_DRIVEN
+RouterOpts.base_cost_type: DEMAND_ONLY
+RouterOpts.fixed_channel_width: 300
+RouterOpts.check_route: FULL
+RouterOpts.acc_fac: 1.000000
+RouterOpts.bb_factor: 3
+RouterOpts.bend_cost: 0.000000
+RouterOpts.first_iter_pres_fac: 0.000000
+RouterOpts.initial_pres_fac: 1.000000
+RouterOpts.pres_fac_mult: 2.000000
+RouterOpts.max_router_iterations: 20
+RouterOpts.min_incremental_reroute_fanout: 16
+RouterOpts.do_check_rr_graph: true
+RouterOpts.verify_binary_search: false
+RouterOpts.min_channel_width_hint: 0
+RouterOpts.read_rr_edge_metadata: false
+RouterOpts.exit_after_first_routing_iteration: false
+RouterOpts.astar_fac: 1.500000
+RouterOpts.router_profiler_astar_fac: 1.500000
+RouterOpts.criticality_exp: 1.000000
+RouterOpts.max_criticality: 0.000000
+RouterOpts.init_wirelength_abort_threshold: 0.850000
+RouterOpts.save_routing_per_iteration: false
+RouterOpts.congested_routing_iteration_threshold_frac: 1.000000
+RouterOpts.high_fanout_threshold: 64
+RouterOpts.router_debug_net: -2
+RouterOpts.router_debug_sink_rr: -2
+RouterOpts.router_debug_iteration: -2
+RouterOpts.max_convergence_count: 1
+RouterOpts.reconvergence_cpd_threshold: 0.990000
+RouterOpts.update_lower_bound_delays: true
+RouterOpts.first_iteration_timing_report_file: 
+RouterOpts.incr_reroute_delay_ripup: AUTO
+RouterOpts.route_bb_update: DYNAMIC
+RouterOpts.lookahead_type: CLASSIC
+RouterOpts.initial_timing: ALL_CRITICAL
+RouterOpts.router_heap: BINARY_HEAP
+RouterOpts.routing_failure_predictor = OFF
+RouterOpts.routing_budgets_algorithm = DISABLE
+
+AnalysisOpts.gen_post_synthesis_netlist: false
+AnalysisOpts.timing_report_npaths: 100
+AnalysisOpts.timing_report_skew: false
+AnalysisOpts.echo_dot_timing_graph_node: -1
+AnalysisOpts.timing_report_detail: NETLIST
+AnalysisOpts.post_synth_netlist_unconn_input_handling: UNCONNECTED
+AnalysisOpts.post_synth_netlist_unconn_output_handling: UNCONNECTED
+
+# Building complex block graph
+# Load circuit
+Found constant-zero generator 'gnd'
+Found constant-one generator 'vcc'
+# Clean circuit
+# Compress circuit
+# Verify circuit
+Circuit Statistics:
+  Blocks: 91975
+    .input                                                                                                 :     173
+    .output                                                                                                :     137
+    0-LUT                                                                                                  :       2
+    dffeas                                                                                                 :   44924
+    stratixiv_lcell_comb                                                                                   :   42530
+    stratixiv_mac_mult.input_type{comb}                                                                    :       8
+    stratixiv_mac_out.opmode{36_bit_multiply}.input_type{comb}.output_type{comb}                           :       2
+    stratixiv_ram_block.opmode{dual_port}.output_type{comb}.port_a_address_width{4}.port_b_address_width{4}:     308
+    stratixiv_ram_block.opmode{dual_port}.output_type{comb}.port_a_address_width{5}.port_b_address_width{5}:    2455
+    stratixiv_ram_block.opmode{dual_port}.output_type{comb}.port_a_address_width{7}.port_b_address_width{7}:     890
+    stratixiv_ram_block.opmode{dual_port}.output_type{comb}.port_a_address_width{8}.port_b_address_width{8}:     544
+    stratixiv_ram_block.opmode{rom}.output_type{comb}.port_a_address_width{8}                              :       2
+  Nets  : 92814
+    Avg Fanout:     4.7
+    Max Fanout: 53320.0
+    Min Fanout:     1.0
+  Netlist Clocks: 1
+# Build Timing Graph
+  Timing Graph Nodes: 595678
+  Timing Graph Edges: 1028142
+  Timing Graph Levels: 218
+Netlist contains 1 clocks
+  Netlist Clock 'gclk' Fanout: 53320 pins (10.1%), 49123 blocks (53.4%)
+# Load Timing Constraints
+Warning 2: get_clocks target name or pattern 'gclk' matched no clocks
+Warning 3: get_clocks target name or pattern 'gclk' matched no clocks
+Warning 4: get_clocks target name or pattern 'gclk' matched no clocks
+Warning 5: get_clocks target name or pattern 'gclk' matched no clocks
+Warning 6: get_clocks target name or pattern 'gclk' matched no clocks
+Warning 7: set_input_delay command matched but was not applied to primary output 'spc_pcx_req_pq[0]'
+Warning 8: set_input_delay command matched but was not applied to primary output 'spc_pcx_req_pq[1]'
+Warning 9: set_input_delay command matched but was not applied to primary output 'spc_pcx_req_pq[2]'
+Warning 10: set_input_delay command matched but was not applied to primary output 'spc_pcx_req_pq[3]'
+Warning 11: set_input_delay command matched but was not applied to primary output 'spc_pcx_req_pq[4]'
+Warning 12: set_input_delay command matched but was not applied to primary output 'spc_pcx_atom_pq'
+Warning 13: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[0]'
+Warning 14: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[1]'
+Warning 15: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[2]'
+Warning 16: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[3]'
+Warning 17: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[4]'
+Warning 18: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[5]'
+Warning 19: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[6]'
+Warning 20: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[7]'
+Warning 21: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[8]'
+Warning 22: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[9]'
+Warning 23: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[10]'
+Warning 24: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[11]'
+Warning 25: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[12]'
+Warning 26: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[13]'
+Warning 27: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[14]'
+Warning 28: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[15]'
+Warning 29: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[16]'
+Warning 30: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[17]'
+Warning 31: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[18]'
+Warning 32: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[19]'
+Warning 33: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[20]'
+Warning 34: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[21]'
+Warning 35: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[22]'
+Warning 36: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[23]'
+Warning 37: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[24]'
+Warning 38: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[25]'
+Warning 39: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[26]'
+Warning 40: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[27]'
+Warning 41: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[28]'
+Warning 42: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[29]'
+Warning 43: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[30]'
+Warning 44: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[31]'
+Warning 45: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[32]'
+Warning 46: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[33]'
+Warning 47: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[34]'
+Warning 48: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[35]'
+Warning 49: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[36]'
+Warning 50: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[37]'
+Warning 51: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[38]'
+Warning 52: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[39]'
+Warning 53: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[40]'
+Warning 54: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[41]'
+Warning 55: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[42]'
+Warning 56: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[43]'
+Warning 57: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[44]'
+Warning 58: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[45]'
+Warning 59: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[46]'
+Warning 60: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[47]'
+Warning 61: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[48]'
+Warning 62: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[49]'
+Warning 63: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[50]'
+Warning 64: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[51]'
+Warning 65: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[52]'
+Warning 66: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[53]'
+Warning 67: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[54]'
+Warning 68: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[55]'
+Warning 69: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[56]'
+Warning 70: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[57]'
+Warning 71: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[58]'
+Warning 72: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[59]'
+Warning 73: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[60]'
+Warning 74: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[61]'
+Warning 75: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[62]'
+Warning 76: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[63]'
+Warning 77: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[64]'
+Warning 78: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[65]'
+Warning 79: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[66]'
+Warning 80: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[67]'
+Warning 81: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[68]'
+Warning 82: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[69]'
+Warning 83: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[70]'
+Warning 84: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[71]'
+Warning 85: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[72]'
+Warning 86: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[73]'
+Warning 87: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[74]'
+Warning 88: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[75]'
+Warning 89: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[76]'
+Warning 90: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[77]'
+Warning 91: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[78]'
+Warning 92: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[79]'
+Warning 93: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[80]'
+Warning 94: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[81]'
+Warning 95: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[82]'
+Warning 96: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[83]'
+Warning 97: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[84]'
+Warning 98: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[85]'
+Warning 99: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[86]'
+Warning 100: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[87]'
+Warning 101: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[88]'
+Warning 102: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[89]'
+Warning 103: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[90]'
+Warning 104: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[91]'
+Warning 105: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[92]'
+Warning 106: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[93]'
+Warning 107: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[94]'
+Warning 108: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[95]'
+Warning 109: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[96]'
+Warning 110: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[97]'
+Warning 111: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[98]'
+Warning 112: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[99]'
+Warning 113: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[100]'
+Warning 114: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[101]'
+Warning 115: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[102]'
+Warning 116: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[103]'
+Warning 117: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[104]'
+Warning 118: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[105]'
+Warning 119: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[106]'
+Warning 120: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[107]'
+Warning 121: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[108]'
+Warning 122: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[109]'
+Warning 123: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[110]'
+Warning 124: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[111]'
+Warning 125: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[112]'
+Warning 126: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[113]'
+Warning 127: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[114]'
+Warning 128: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[115]'
+Warning 129: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[116]'
+Warning 130: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[117]'
+Warning 131: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[118]'
+Warning 132: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[119]'
+Warning 133: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[120]'
+Warning 134: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[121]'
+Warning 135: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[122]'
+Warning 136: set_input_delay command matched but was not applied to primary output 'spc_pcx_data_pa[123]'
+Warning 137: set_input_delay command matched but was not applied to primary output 'spc_sscan_so'
+Warning 138: set_input_delay command matched but was not applied to primary output 'spc_scanout0'
+Warning 139: set_input_delay command matched but was not applied to primary output 'spc_scanout1'
+Warning 140: set_input_delay command matched but was not applied to primary output 'tst_ctu_mbist_done'
+Warning 141: set_input_delay command matched but was not applied to primary output 'tst_ctu_mbist_fail'
+Warning 142: set_input_delay command matched but was not applied to primary output 'spc_efc_ifuse_data'
+Warning 143: set_input_delay command matched but was not applied to primary output 'spc_efc_dfuse_data'
+Warning 144: set_output_delay command matched but was not applied to primary input 'pcx_spc_grant_px[0]'
+Warning 145: set_output_delay command matched but was not applied to primary input 'pcx_spc_grant_px[1]'
+Warning 146: set_output_delay command matched but was not applied to primary input 'pcx_spc_grant_px[2]'
+Warning 147: set_output_delay command matched but was not applied to primary input 'pcx_spc_grant_px[3]'
+Warning 148: set_output_delay command matched but was not applied to primary input 'pcx_spc_grant_px[4]'
+Warning 149: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[0]'
+Warning 150: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[1]'
+Warning 151: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[2]'
+Warning 152: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[3]'
+Warning 153: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[4]'
+Warning 154: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[5]'
+Warning 155: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[6]'
+Warning 156: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[7]'
+Warning 157: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[8]'
+Warning 158: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[9]'
+Warning 159: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[10]'
+Warning 160: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[11]'
+Warning 161: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[12]'
+Warning 162: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[13]'
+Warning 163: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[14]'
+Warning 164: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[15]'
+Warning 165: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[16]'
+Warning 166: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[17]'
+Warning 167: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[18]'
+Warning 168: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[19]'
+Warning 169: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[20]'
+Warning 170: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[21]'
+Warning 171: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[22]'
+Warning 172: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[23]'
+Warning 173: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[24]'
+Warning 174: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[25]'
+Warning 175: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[26]'
+Warning 176: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[27]'
+Warning 177: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[28]'
+Warning 178: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[29]'
+Warning 179: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[30]'
+Warning 180: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[31]'
+Warning 181: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[32]'
+Warning 182: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[33]'
+Warning 183: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[34]'
+Warning 184: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[35]'
+Warning 185: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[36]'
+Warning 186: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[37]'
+Warning 187: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[38]'
+Warning 188: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[39]'
+Warning 189: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[40]'
+Warning 190: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[41]'
+Warning 191: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[42]'
+Warning 192: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[43]'
+Warning 193: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[44]'
+Warning 194: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[45]'
+Warning 195: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[46]'
+Warning 196: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[47]'
+Warning 197: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[48]'
+Warning 198: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[49]'
+Warning 199: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[50]'
+Warning 200: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[51]'
+Warning 201: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[52]'
+Warning 202: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[53]'
+Warning 203: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[54]'
+Warning 204: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[55]'
+Warning 205: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[56]'
+Warning 206: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[57]'
+Warning 207: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[58]'
+Warning 208: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[59]'
+Warning 209: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[60]'
+Warning 210: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[61]'
+Warning 211: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[62]'
+Warning 212: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[63]'
+Warning 213: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[64]'
+Warning 214: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[65]'
+Warning 215: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[66]'
+Warning 216: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[67]'
+Warning 217: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[68]'
+Warning 218: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[69]'
+Warning 219: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[70]'
+Warning 220: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[71]'
+Warning 221: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[72]'
+Warning 222: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[73]'
+Warning 223: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[74]'
+Warning 224: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[75]'
+Warning 225: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[76]'
+Warning 226: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[77]'
+Warning 227: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[78]'
+Warning 228: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[79]'
+Warning 229: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[80]'
+Warning 230: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[81]'
+Warning 231: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[82]'
+Warning 232: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[83]'
+Warning 233: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[84]'
+Warning 234: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[85]'
+Warning 235: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[86]'
+Warning 236: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[87]'
+Warning 237: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[88]'
+Warning 238: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[89]'
+Warning 239: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[90]'
+Warning 240: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[91]'
+Warning 241: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[92]'
+Warning 242: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[93]'
+Warning 243: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[94]'
+Warning 244: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[95]'
+Warning 245: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[96]'
+Warning 246: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[97]'
+Warning 247: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[98]'
+Warning 248: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[99]'
+Warning 249: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[100]'
+Warning 250: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[101]'
+Warning 251: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[102]'
+Warning 252: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[103]'
+Warning 253: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[104]'
+Warning 254: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[105]'
+Warning 255: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[106]'
+Warning 256: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[107]'
+Warning 257: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[108]'
+Warning 258: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[109]'
+Warning 259: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[110]'
+Warning 260: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[111]'
+Warning 261: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[112]'
+Warning 262: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[113]'
+Warning 263: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[114]'
+Warning 264: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[115]'
+Warning 265: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[116]'
+Warning 266: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[117]'
+Warning 267: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[118]'
+Warning 268: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[119]'
+Warning 269: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[120]'
+Warning 270: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[121]'
+Warning 271: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[122]'
+Warning 272: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[123]'
+Warning 273: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[124]'
+Warning 274: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[125]'
+Warning 275: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[126]'
+Warning 276: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[127]'
+Warning 277: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[128]'
+Warning 278: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[129]'
+Warning 279: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[130]'
+Warning 280: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[131]'
+Warning 281: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[132]'
+Warning 282: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[133]'
+Warning 283: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[134]'
+Warning 284: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[135]'
+Warning 285: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[136]'
+Warning 286: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[137]'
+Warning 287: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[138]'
+Warning 288: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[139]'
+Warning 289: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[140]'
+Warning 290: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[141]'
+Warning 291: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[142]'
+Warning 292: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[143]'
+Warning 293: set_output_delay command matched but was not applied to primary input 'cpx_spc_data_cx2[144]'
+Warning 294: set_output_delay command matched but was not applied to primary input 'const_cpuid[0]'
+Warning 295: set_output_delay command matched but was not applied to primary input 'const_cpuid[1]'
+Warning 296: set_output_delay command matched but was not applied to primary input 'const_cpuid[2]'
+Warning 297: set_output_delay command matched but was not applied to primary input 'const_cpuid[3]'
+Warning 298: set_output_delay command matched but was not applied to primary input 'const_maskid[0]'
+Warning 299: set_output_delay command matched but was not applied to primary input 'const_maskid[1]'
+Warning 300: set_output_delay command matched but was not applied to primary input 'const_maskid[2]'
+Warning 301: set_output_delay command matched but was not applied to primary input 'const_maskid[3]'
+Warning 302: set_output_delay command matched but was not applied to primary input 'const_maskid[4]'
+Warning 303: set_output_delay command matched but was not applied to primary input 'const_maskid[5]'
+Warning 304: set_output_delay command matched but was not applied to primary input 'const_maskid[6]'
+Warning 305: set_output_delay command matched but was not applied to primary input 'const_maskid[7]'
+Warning 306: set_output_delay command matched but was not applied to primary input 'ctu_tst_mbist_enable'
+Warning 307: set_output_delay command matched but was not applied to primary input 'ctu_tst_macrotest'
+Warning 308: set_output_delay command matched but was not applied to primary input 'ctu_tst_scan_disable'
+Warning 309: set_output_delay command matched but was not applied to primary input 'ctu_tst_short_chain'
+Warning 310: set_output_delay command matched but was not applied to primary input 'global_shift_enable'
+Warning 311: set_output_delay command matched but was not applied to primary input 'ctu_tst_scanmode'
+Warning 312: set_output_delay command matched but was not applied to primary input 'gclk'
+Warning 313: set_output_delay command matched but was not applied to primary input 'cmp_grst_l'
+Warning 314: set_output_delay command matched but was not applied to primary input 'cmp_arst_l'
+Warning 315: set_output_delay command matched but was not applied to primary input 'ctu_tst_pre_grst_l'
+Warning 316: set_output_delay command matched but was not applied to primary input 'gdbginit_l'
+
+Applied 9 SDC commands from 'sparcT1_core_stratixiv_arch_timing.sdc'
+Timing constraints created 2 clocks
+  Constrained Clock 'virtual_io_clock' (Virtual Clock)
+  Constrained Clock 'gclk' Source: 'gclk.inpad[0]'
+
+# Load packing
+Begin loading packed FPGA netlist file.
+Netlist generated from file 'sparcT1_core_stratixiv_arch_timing.net'.
+Detected 3 constant generators (to see names run with higher pack verbosity)
+Finished loading packed FPGA netlist file
+Warning 317: Treated 3 constant nets as global which will not be routed (to see net names increase packer verbosity).
+Warning 318: Netlist contains 406 global net to non-global architecture pin connections
+Warning 319: Logic block #4280 (~GND) has only 1 output pin '~GND.data_out[6]'. It may be a constant generator.
+Warning 320: Logic block #4281 (gnd) has only 1 output pin 'gnd.data_out[6]'. It may be a constant generator.
+Warning 321: Logic block #4282 (vcc) has only 1 output pin 'vcc.data_out[6]'. It may be a constant generator.
+Cluster level netlist and block usage statistics
+Netlist num_nets: 60637
+Netlist num_blocks: 4461
+Netlist EMPTY blocks: 0.
+Netlist io blocks: 310.
+Netlist PLL blocks: 0.
+Netlist LAB blocks: 4022.
+Netlist DSP blocks: 1.
+Netlist M9K blocks: 128.
+Netlist M144K blocks: 0.
+Netlist inputs pins: 173
+Netlist output pins: 137
+
+Pb types usage...
+  io                           : 310
+   pad                         : 310
+    inpad                      : 173
+    outpad                     : 137
+  LAB                          : 4022
+   alm                         : 37739
+    lut                        : 42532
+     lcell_comb                : 42530
+     lut6                      : 2
+      lut                      : 2
+    dff                        : 44924
+     dffeas                    : 44924
+  DSP                          : 1
+   half_DSP                    : 2
+    mac_mult                   : 8
+     mac_mult_comb             : 8
+    mac_out                    : 2
+     mac_out_36_bit_multiply   : 2
+  M9K                          : 128
+   ram_block_M9K               : 128
+    prim_ram_A256x36_B256x36   : 16
+     memory_slice              : 544
+    prim_ram_A128x36_B128x36   : 28
+     memory_slice              : 890
+    prim_ram_A32x36_B32x36     : 69
+     memory_slice              : 2455
+    prim_ram_A16x36_B16x36     : 14
+     memory_slice              : 308
+    prim_ram_256x36            : 1
+     memory_slice              : 2
+
+# Create Device
+## Build Device Grid
+FPGA sized to 82 x 61: 5002 grid tiles (auto)
+
+Resource usage...
+	Netlist
+		310	blocks of type: io
+	Architecture
+		516	blocks of type: io
+	Netlist
+		0	blocks of type: PLL
+	Architecture
+		16	blocks of type: PLL
+	Netlist
+		4022	blocks of type: LAB
+	Architecture
+		4047	blocks of type: LAB
+	Netlist
+		1	blocks of type: DSP
+	Architecture
+		28	blocks of type: DSP
+	Netlist
+		128	blocks of type: M9K
+	Architecture
+		171	blocks of type: M9K
+	Netlist
+		0	blocks of type: M144K
+	Architecture
+		14	blocks of type: M144K
+
+Device Utilization: 0.86 (target 1.00)
+	Physical Tile io:
+	Block Utilization: 0.60 Logical Block: io
+	Physical Tile PLL:
+	Block Utilization: 0.00 Logical Block: PLL
+	Physical Tile LAB:
+	Block Utilization: 0.99 Logical Block: LAB
+	Physical Tile DSP:
+	Block Utilization: 0.04 Logical Block: DSP
+	Physical Tile M9K:
+	Block Utilization: 0.75 Logical Block: M9K
+	Physical Tile M144K:
+	Block Utilization: 0.00 Logical Block: M144K
+
+FPGA size limited by block type(s): LAB
+
+## Build routing resource graph
+SOURCE->OPIN and IPIN->SINK edge count:636652
+OPIN->CHANX/CHANY edge count before creating direct connections: 3892374
+OPIN->CHANX/CHANY edge count after creating direct connections: 4076492
+CHAN->CHAN type edge count:11025186
+  RR Graph Nodes: 1450842
+  RR Graph Edges: 15738330
+
+# Load Placement
+Reading ref_sparcT1_core_stratixiv_arch_timing.place.
+
+Successfully read ref_sparcT1_core_stratixiv_arch_timing.place.
+
+
+# Routing
+RR graph channel widths unchanged, skipping RR graph rebuild
+Confirming router algorithm: TIMING_DRIVEN.
+## Initializing router criticalities
+Initial Net Connection Criticality Histogram:
+[        0:      0.1)      0 (  0.0%) |
+[      0.1:      0.2)      0 (  0.0%) |
+[      0.2:      0.3)      0 (  0.0%) |
+[      0.3:      0.4)      0 (  0.0%) |
+[      0.4:      0.5)      0 (  0.0%) |
+[      0.5:      0.6)      0 (  0.0%) |
+[      0.6:      0.7)      0 (  0.0%) |
+[      0.7:      0.8)      0 (  0.0%) |
+[      0.8:      0.9)      0 (  0.0%) |
+[      0.9:        1) 167939 (100.0%) |********************************************
+---- ------ ------- ---- ------- ------- ------- ----------------- --------------- -------- ---------- ---------- ---------- ---------- --------
+Iter   Time    pres  BBs    Heap  Re-Rtd  Re-Rtd Overused RR Nodes      Wirelength      CPD       sTNS       sWNS       hTNS       hWNS Est Succ
+      (sec)     fac Updt    push    Nets   Conns                                       (ns)       (ns)       (ns)       (ns)       (ns)     Iter
+---- ------ ------- ---- ------- ------- ------- ----------------- --------------- -------- ---------- ---------- ---------- ---------- --------
+   1    0.0     0.0    0 1.2e+08   60633  163586   91600 ( 6.314%) 1333406 (46.4%)   13.894 -9.813e+05    -12.894      0.000      0.000    

@@ -1,0 +1,7 @@
+ABC command line: "source -x bitcoin.in".
+
+abc - > read bitcoin_miner_stratixiv_arch_timing.blif
+Hierarchy reader converted 1087150 instances of blackboxes.
+abc - > ps
+top                           : i/o =2563802/9949137  lat =    0  nd =8502730  edge =      0  cube =     0  lev = 0
+abc - > lutpack -v

@@ -1,0 +1,45 @@
+=== 2017 pop2 starting at 2026-11-02T09:57:16-05:00 ===
+rundir=/p/csd/SPEC2017/benchspec/CPU/628.pop2_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./speed_pop2_base.gcc_14_2_singleThread-m64 
+stop=97372213811 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2017_pop2, check binary SHA-256 ---
+speed_pop2_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2017 pop2 on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=631486
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=23s
+--- stop sampler ---
+--- results ---
+missed: 99100
+samples read:         1,030,358
+P (user INST, d8):    97,372,261,865   stop point 97,372,213,811   P - stop +48,054
+kernel+user INST, d7: 101,190,240,523 (all samples, incl. idle loop)
+main pid 631491:        user 97,370,967,637   kernel+user 101,031,975,099   kernel share 3.6236%
+user INST elsewhere:  pid 0 1,225,053; other pids 69,175
+slices fully covered: 24 of 24; rows kept 284
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[592253.704491]     Attempting to turn on EMU...
+[592253.704752]     Configuring interrupt handler
+[592253.706441]     Finished initializing.
+[592253.708794] Turning on Sync-PMU
+[592253.709047] Configuring PMU on core 3
+rmmod ok
+=== 2017 pop2 done at 2026-11-02T09:57:54-05:00 ===

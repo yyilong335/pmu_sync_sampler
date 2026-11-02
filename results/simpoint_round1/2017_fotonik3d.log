@@ -1,0 +1,45 @@
+=== 2017 fotonik3d starting at 2026-11-02T09:30:02-05:00 ===
+rundir=/p/csd/SPEC2017/benchspec/CPU/649.fotonik3d_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./fotonik3d_s_base.gcc_14_2_singleThread-m64 
+stop=784586605315 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2017_fotonik3d, check binary SHA-256 ---
+fotonik3d_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2017 fotonik3d on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=628470
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=196s
+--- stop sampler ---
+--- results ---
+missed: 98928
+samples read:         9,389,182
+P (user INST, d8):    784,586,614,194   stop point 784,586,605,315   P - stop +8,879
+kernel+user INST, d7: 814,939,772,061 (all samples, incl. idle loop)
+main pid 628475:        user 784,586,160,700   kernel+user 814,849,697,515   kernel share 3.7140%
+user INST elsewhere:  pid 0 14,396; other pids 439,098
+slices fully covered: 30 of 30; rows kept 470
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[590612.102730]     Attempting to turn on EMU...
+[590612.102989]     Configuring interrupt handler
+[590612.103759]     Finished initializing.
+[590612.106081] Turning on Sync-PMU
+[590612.106334] Configuring PMU on core 3
+rmmod ok
+=== 2017 fotonik3d done at 2026-11-02T09:33:25-05:00 ===

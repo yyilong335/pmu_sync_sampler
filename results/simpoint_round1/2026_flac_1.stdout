@@ -1,0 +1,7 @@
+NOTE: --keep-foreign-metadata is a new feature; make sure to test the output file before deleting the original.
+
+flac 1.4.3
+Copyright (C) 2000-2009  Josh Coalson, 2011-2023  Xiph.Org Foundation
+flac comes with ABSOLUTELY NO WARRANTY.  This is free software, and you are
+welcome to redistribute it under certain conditions.  Type `flac' for details.
+

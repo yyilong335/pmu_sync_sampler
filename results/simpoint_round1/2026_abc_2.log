@@ -1,0 +1,45 @@
+=== 2026 abc_2 starting at 2026-11-02T10:02:43-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/829.abc_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0001
+command=./abc_base.gcc_14_2_singleThread-m64 -F bitcoin.in
+stop=258269387584 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_abc_2, check binary SHA-256 ---
+abc_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 abc_2 on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=632311
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=156s
+--- stop sampler ---
+--- results ---
+missed: 99027
+samples read:         7,507,340
+P (user INST, d8):    258,269,444,130   stop point 258,269,387,584   P - stop +56,546
+kernel+user INST, d7: 284,030,215,603 (all samples, incl. idle loop)
+main pid 632317:        user 258,269,062,871   kernel+user 283,790,642,020   kernel share 8.9931%
+user INST elsewhere:  pid 0 3,147; other pids 378,112
+slices fully covered: 20 of 20; rows kept 709
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[592575.151216]     Attempting to turn on EMU...
+[592575.151476]     Configuring interrupt handler
+[592575.153131]     Finished initializing.
+[592575.155588] Turning on Sync-PMU
+[592575.155847] Configuring PMU on core 3
+rmmod ok
+=== 2026 abc_2 done at 2026-11-02T10:05:29-05:00 ===

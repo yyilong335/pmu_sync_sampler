@@ -1,0 +1,45 @@
+=== 2026 roms starting at 2026-11-02T10:58:36-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/865.roms_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./roms_s_base.gcc_14_2_singleThread-m64  < roms_benchmark3.in
+stop=385130113010 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_roms, check binary SHA-256 ---
+roms_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 roms on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=638623
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=105s
+--- stop sampler ---
+--- results ---
+missed: 99145
+samples read:         4,986,998
+P (user INST, d8):    385,130,133,268   stop point 385,130,113,010   P - stop +20,258
+kernel+user INST, d7: 432,670,564,074 (all samples, incl. idle loop)
+main pid 638628:        user 385,129,636,616   kernel+user 432,577,985,949   kernel share 10.9687%
+user INST elsewhere:  pid 0 7,561; other pids 489,091
+slices fully covered: 30 of 30; rows kept 406
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[595919.013464]     Attempting to turn on EMU...
+[595919.013724]     Configuring interrupt handler
+[595919.014215]     Finished initializing.
+[595919.016236] Turning on Sync-PMU
+[595919.016488] Configuring PMU on core 3
+rmmod ok
+=== 2026 roms done at 2026-11-02T11:00:22-05:00 ===

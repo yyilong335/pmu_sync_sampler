@@ -1,0 +1,46 @@
+=== 2017 gcc_1 starting at 2026-11-02T09:33:25-05:00 ===
+rundir=/p/csd/SPEC2017/benchspec/CPU/602.gcc_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./sgcc_base.gcc_14_2_singleThread-m64 gcc-pp.c -O5 -fipa-pta -o gcc-pp.opts-O5_-fipa-pta.s
+stop=887968150281 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2017_gcc_1, check binary SHA-256 ---
+sgcc_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2017 gcc_1 on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=628764
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=256s
+--- stop sampler ---
+--- results ---
+missed: 99343
+samples read:         12,330,059
+P (user INST, d8):    887,968,153,887   stop point 887,968,150,281   P - stop +3,606
+kernel+user INST, d7: 924,654,174,265 (all samples, incl. idle loop)
+main pid 628770:        user 887,966,679,026   kernel+user 924,547,298,445   kernel share 3.9566%
+user INST elsewhere:  pid 0 21,057; other pids 1,453,804
+slices fully covered: 14 of 14; rows kept 217
+stopped at the stop point
+bench stderr (tail):
+gcc-pp.c:25469:7: warning: right shift count >= width of type
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[590812.397855]     Attempting to turn on EMU...
+[590812.398116]     Configuring interrupt handler
+[590812.399646]     Finished initializing.
+[590812.402017] Turning on Sync-PMU
+[590812.402271] Configuring PMU on core 3
+rmmod ok
+=== 2017 gcc_1 done at 2026-11-02T09:37:47-05:00 ===

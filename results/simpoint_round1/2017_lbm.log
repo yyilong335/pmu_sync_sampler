@@ -1,0 +1,45 @@
+=== 2017 lbm starting at 2026-11-02T09:42:18-05:00 ===
+rundir=/p/csd/SPEC2017/benchspec/CPU/619.lbm_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./lbm_s_base.gcc_14_2_singleThread-m64 2000 reference.dat 0 0 200_200_260_ldc.of
+stop=91667546595 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2017_lbm, check binary SHA-256 ---
+lbm_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2017 lbm on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=630357
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=36s
+--- stop sampler ---
+--- results ---
+missed: 99057
+samples read:         1,636,027
+P (user INST, d8):    91,667,575,971   stop point 91,667,546,595   P - stop +29,376
+kernel+user INST, d7: 97,931,239,869 (all samples, incl. idle loop)
+main pid 630362:        user 91,667,481,585   kernel+user 97,840,653,963   kernel share 6.3094%
+user INST elsewhere:  pid 0 0; other pids 94,386
+slices fully covered: 17 of 17; rows kept 605
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[591341.411448]     Attempting to turn on EMU...
+[591341.411715]     Configuring interrupt handler
+[591341.413146]     Finished initializing.
+[591341.415129] Turning on Sync-PMU
+[591341.415381] Configuring PMU on core 3
+rmmod ok
+=== 2017 lbm done at 2026-11-02T09:42:55-05:00 ===

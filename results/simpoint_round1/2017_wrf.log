@@ -1,0 +1,45 @@
+=== 2017 wrf starting at 2026-11-02T09:58:51-05:00 ===
+rundir=/p/csd/SPEC2017/benchspec/CPU/621.wrf_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./wrf_s_base.gcc_14_2_singleThread-m64 
+stop=97572450562 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2017_wrf, check binary SHA-256 ---
+wrf_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2017 wrf on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=631734
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=29s
+--- stop sampler ---
+--- results ---
+missed: 99185
+samples read:         1,328,563
+P (user INST, d8):    97,572,483,863   stop point 97,572,450,562   P - stop +33,301
+kernel+user INST, d7: 102,083,009,578 (all samples, incl. idle loop)
+main pid 631740:        user 97,572,120,171   kernel+user 101,978,858,640   kernel share 4.3212%
+user INST elsewhere:  pid 0 131,947; other pids 231,745
+slices fully covered: 29 of 29; rows kept 376
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[592342.166591]     Attempting to turn on EMU...
+[592342.166851]     Configuring interrupt handler
+[592342.168481]     Finished initializing.
+[592342.170785] Turning on Sync-PMU
+[592342.171037] Configuring PMU on core 3
+rmmod ok
+=== 2017 wrf done at 2026-11-02T09:59:29-05:00 ===

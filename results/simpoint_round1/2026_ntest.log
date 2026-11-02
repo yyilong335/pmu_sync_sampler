@@ -1,0 +1,45 @@
+=== 2026 ntest starting at 2026-11-02T10:52:38-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/807.ntest_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./ntest_s_base.gcc_14_2_singleThread-m64 Othello.01e4.ggf 20 21
+stop=94452844505 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_ntest, check binary SHA-256 ---
+ntest_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 ntest on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=638142
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=23s
+--- stop sampler ---
+--- results ---
+missed: 99379
+samples read:         978,920
+P (user INST, d8):    94,452,872,253   stop point 94,452,844,505   P - stop +27,748
+kernel+user INST, d7: 96,869,087,514 (all samples, incl. idle loop)
+main pid 638148:        user 94,452,804,475   kernel+user 96,778,024,952   kernel share 2.4026%
+user INST elsewhere:  pid 0 14,850; other pids 52,928
+slices fully covered: 15 of 15; rows kept 179
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[595561.995280]     Attempting to turn on EMU...
+[595561.995539]     Configuring interrupt handler
+[595561.995855]     Finished initializing.
+[595561.997931] Turning on Sync-PMU
+[595561.998184] Configuring PMU on core 3
+rmmod ok
+=== 2026 ntest done at 2026-11-02T10:53:02-05:00 ===
