@@ -9,6 +9,11 @@
 # killed. With --to-end the benchmark runs to completion instead, and the
 # summary's P is its total user-mode instruction count (plan section 4).
 #
+# A benchmark whose plan entry names thread T.N (N > 0) still runs all its
+# threads on CPU 3; the sched_process_fork tracepoint (no PMU counter) is
+# recorded on CPU 3 so the filter can tell which TID is the Nth thread
+# created, and P counts only that thread's user instructions (plan section 6).
+#
 # The benchmark runs in a private mount namespace where the profiling nodes'
 # glibc build (libc6 2.35-0ubuntu3.10) is bind-mounted over bastion's own;
 # nothing outside that namespace sees it.
@@ -29,6 +34,7 @@ cd "$HERE"
 PLAN_SRC=/u/kbh8sa/simpoint-scripts/early_simpoints/pmu_plan.md
 GLIBC_DIR=/localtmp/kbh8sa/glibc-2.35-0ubuntu3.10
 WORK_ROOT=/localtmp/kbh8sa/simpoint_run
+TRACE=/sys/kernel/tracing/instances/simpoint
 KO="$HERE/module/pmu_sync_sample.ko"
 EVENTS_CONF="$HERE/events_aegis.conf"
 FILTER="$HERE/simpoint_filter.py"
@@ -99,10 +105,7 @@ run_one() {
     local entry RUNDIR BIN ARGS STDIN SHA STOP THREAD LIBDIRS LIBS_SHA256
     entry="$(python3 "$FILTER" info "$PLAN" "$name")" || { echo "unknown bench: $1"; return 1; }
     eval "$entry"
-    if [ "$THREAD" != "T.0" ]; then
-        echo "$1: its position is counted on thread $THREAD -- multi-threaded benchmarks not supported yet"
-        return 1
-    fi
+    local tnum="${THREAD#T.}" thread_opts=""
 
     local work="$WORK_ROOT/$bench"
     local csv="$OUT_DIR/$bench.csv" sum="$OUT_DIR/$bench.summary"
@@ -113,7 +116,7 @@ run_one() {
     echo "=== $name starting at $(date -Iseconds) ==="
     echo "rundir=$RUNDIR"
     echo "command=./$BIN $ARGS${STDIN:+ < $STDIN}"
-    echo "stop=$STOP mode=${TO_END:-stop at stop point}"
+    echo "stop=$STOP mode=${TO_END:-stop at stop point} thread=$THREAD"
 
     echo "--- copy run directory to $work, check binary SHA-256 ---"
     if ! runuser -u "$USER_NAME" -- bash -c '
@@ -150,9 +153,17 @@ run_one() {
         slot=$((slot + 1))
     done
 
+    if [ "$tnum" != 0 ]; then
+        echo "--- record thread creation on CPU 3 (sched_process_fork) ---"
+        [ -d "$TRACE" ] && rmdir "$TRACE"
+        mkdir "$TRACE" && echo 1 > "$TRACE/events/sched/sched_process_fork/enable" ||
+            { echo "tracing setup failed"; return 1; }
+        thread_opts="--thread $tnum $TRACE/per_cpu/cpu3/trace_pipe"
+    fi
+
     echo "--- launch textreader | simpoint_filter ---"
     "$HERE/textreader" 2> "$tr_err" |
-        python3 "$FILTER" filter "$PLAN" "$name" $TO_END > "$csv" 2> "$sum" &
+        python3 "$FILTER" filter "$PLAN" "$name" $TO_END $thread_opts > "$csv" 2> "$sum" &
     local filter_pid=$!
 
     echo "--- arm sampler (status=1) ---"
@@ -195,6 +206,10 @@ run_one() {
     echo "--- stop sampler ---"
     echo 0 > /sys/sync_pmu/status
     wait
+    if [ "$tnum" != 0 ]; then
+        echo 0 > "$TRACE/events/sched/sched_process_fork/enable"
+        rmdir "$TRACE"
+    fi
 
     echo "--- results ---"
     echo "missed: $(cat /sys/sync_pmu/missed 2>/dev/null || echo -1)"
