@@ -10,6 +10,7 @@ fresh machine wouldn't otherwise have.
 ```
 master ──► kernel-5.15 ──► adl  (Alder Lake i5-1240P, CPU 2 — validated bare metal)
                        └─► skl  (Skylake-SP / Xeon Gold 6142 — bastion target)
+                            └─► rdpmc-microbench  (REF-driven PMI, rdpmc, no per-PMI resets)
 ```
 
 - **`master`** — frozen reference (original 2.6.32-era code). Do not push.
@@ -24,6 +25,13 @@ master ──► kernel-5.15 ──► adl  (Alder Lake i5-1240P, CPU 2 — vali
   the no-watcher CLAUDE.md note inherited from `adl`. **Validated bare
   metal on bastion** (2026-05-11): two clean smoke runs at period=50,000,
   `missed=0`, no oops/WARN, 134k + 424k sample CSVs landed in `results/`.
+- **`rdpmc-microbench`** — off `skl`. Research branch for per-PMI overhead:
+  `rdpmc` reads, FIXED_CTR2 (REF_TSC) drives the PMI, only FIXED_CTR2 is
+  reloaded per PMI, and samples carry `handler_entry_ccnt`. Hosts the SPEC
+  sweeps (`spec_multibench_run.sh`, `spec_perl_stability.sh`) and
+  [`SAMPLER_ACCURACY.md`](SAMPLER_ACCURACY.md), which answers open
+  questions 1–2 below for this branch. See README's "`rdpmc-microbench`
+  branch differences".
 
 Run `git fetch origin && git status -sb` before claiming a delta — don't
 trust stale state.
@@ -227,6 +235,11 @@ should be near-empty.
   period + handler prologue overhead. The IPC numbers in the table above
   confirm this is correct (memory-bound shows low IPC, compute-bound
   shows high IPC, watcher-free bench reaches near-architectural ceiling).
+- **On `rdpmc-microbench`** the invariants above apply to a different
+  shape: `entry_ccnt` read, `OVF_CTRL` clear, `gatherSample` (`rdpmc`),
+  FIXED_CTR2 reload, LVTPC re-arm. There are no resets at exit. GP,
+  FIXED_CTR0 and FIXED_CTR1 are cumulative since arm, and `textreader`
+  computes per-PMI deltas.
 
 ## Workflow expectation
 

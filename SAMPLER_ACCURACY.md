@@ -1,10 +1,12 @@
 # Sampler accuracy and limitations
 
-**How accurate is the synchronous PMU sampler, and what are the things it can't do?** This is a summary of what we measured on Skylake-SP / Xeon Gold 6142 (bastion), CPU 3, period = 50,000 core cycles, workload = SPEC CPU 2017 `600.perlbench_s` / `checkspam` (ref-speed input).
+**How accurate is the synchronous PMU sampler, and what are the things it can't do?** This is a summary of what we measured on Skylake-SP / Xeon Gold 6142 (bastion), CPU 3, period = 50,000, workload = SPEC CPU 2017 `600.perlbench_s` / `checkspam` (ref-speed input).
+
+On this branch (`rdpmc-microbench`) the PMI is driven by **FIXED_CTR2 (CPU_CLK_UNHALTED.REF_TSC)**, so `period` = 50,000 **unhalted REF cycles**. The first measurements below (the two-run stability table, the per-sample stability and overhead breakdowns, run-1 PID attribution) were taken earlier on this branch, when FIXED_CTR1 (core cycles) still drove the PMI; they are labeled **CORE-driven**. The ten-run section is REF-driven and matches the current code.
 
 ## Bottom line
 
-For counters that measure **committed work** (instructions retired, loads, stores, branches), two runs of the same 3.7-minute workload agree to within **1 part in 16,000** (CV = 0.006 %). For counters that measure **microarchitectural state** (cache misses, stalls), CV is 0.2–1.4 %. Sample-level cycle counts are stable: 97.4 % of the ~10 million per-PMI samples land within a 500-cycle band around the mean of 52,237. The methodology is production-ready for real-workload characterization.
+For counters that measure **committed work** (instructions retired, loads, stores, branches), ten runs of the same ~3.7-minute workload agree to within **1 part in 25,000** (CV = 0.004 %). For counters that measure **microarchitectural state** (cache misses, stalls), CV is 0.08–0.87 %. Sample-level cycle counts are stable: in the CORE-driven runs, 97.4 % of the ~10 million per-PMI samples landed within a 500-cycle band around the mean of 52,237. The methodology is production-ready for real-workload characterization.
 
 ## How the sampler works
 
@@ -24,28 +26,28 @@ The sampler is a Linux kernel module (`pmu_sync_sample.ko`) plus a small userspa
 The sysfs store handler runs `smp_call_function_single(CPU=3, startCtrsLocal, …)`. On CPU 3, `startCtrsLocal`:
 
 - Clears `MSR_CORE_PERF_GLOBAL_CTRL` to stop any prior counting.
-- Sets `FIXED_CTR1 = 0xFFFFFFFFFFFF − period` — i.e. loads `-period` so it overflows after exactly `period` cycles.
-- Programs the 8 general-purpose event selectors (`MSR_ARCH_PERFMON_EVENTSEL0..7`) from `/sys/sync_pmu/0..7`, forcing USR+OS+EN and clearing INT (only FIXED1 raises PMI in this driver).
-- Zeros `PMC0..7`, `FIXED_CTR0`, `FIXED_CTR2` so the first sample after arm isn't contaminated by whatever was in the counters when `GLOBAL_CTRL` was last off.
-- Sets `MSR_CORE_PERF_FIXED_CTR_CTRL = 0x3B3` — FIXED1 counts USR+OS *and raises PMI on overflow*; FIXED0/2 count USR+OS silently.
+- Sets `FIXED_CTR2 = 0xFFFFFFFFFFFF − period` — i.e. loads `-period` into the REF_TSC counter so it overflows after `period` REF cycles.
+- Programs the 8 general-purpose event selectors (`MSR_ARCH_PERFMON_EVENTSEL0..7`) from `/sys/sync_pmu/0..7`, forcing USR+OS+EN and clearing INT (only FIXED2 raises PMI in this driver).
+- Zeros `PMC0..7`, `FIXED_CTR0`, `FIXED_CTR1` so the first sample after arm isn't contaminated by whatever was in the counters when `GLOBAL_CTRL` was last off.
+- Sets `MSR_CORE_PERF_FIXED_CTR_CTRL = 0xB33` — FIXED2 counts USR+OS *and raises PMI on overflow*; FIXED0/1 count USR+OS silently. (All measurements in this document used `0xB33`. The branch now programs `0xB32`, which makes FIXED0 — INST — user-only; kernel+user INST moved to GP slot 7.)
 - Programs the local APIC's `LVTPC = APIC_DM_NMI` via `apic_write` so that overflow gets delivered as an NMI on this CPU. (`apic_write` dispatches correctly under both xAPIC and x2APIC — a direct MSR write would silently no-op under x2APIC.)
 - Enables `MSR_CORE_PERF_GLOBAL_CTRL = 0xFF | (7ULL<<32)` — 8 GP + 3 fixed counters, all counting.
 
-From this instant, counters tick and PMIs will fire on CPU 3 every `period` core cycles.
+From this instant, counters tick and the first PMI fires on CPU 3 after `period` unhalted REF cycles. Later PMIs are spaced `period` plus the handler time apart (see "PMI-to-PMI spacing" below).
 
 ### 3. Each PMI — `my_nmi_handler` in `intel.c`
 
 Runs on CPU 3 in NMI context (nothing else can preempt it, so it must be quick and lock-free):
 
-- Immediately captures `entry_ccnt = read_ccnt()` — FIXED_CTR1's value at the top of the handler. This measures hardware+kernel PMI delivery cost.
+- Immediately captures `entry_ccnt = read_ccnt()` — FIXED_CTR2's value at the top of the handler, i.e. REF cycles since the overflow. This measures hardware+kernel PMI delivery cost.
 - Bumps `total_interrupts`.
 - Clears `MSR_CORE_PERF_GLOBAL_OVF_CTRL` so this overflow can be re-armed.
-- Calls `gatherSample(entry_ccnt)` in `pmu_sync_sample_main.c` — this reads FIXED_CTR1 again (for `cyc`), captures `current->pid`, reads PMC0..7 + FIXED_CTR0 + FIXED_CTR1 + FIXED_CTR2 with `rdpmc`, and writes one `struct sample` into the per-CPU current buffer (`lbuffer`).
-- Reloads FIXED_CTR1 to `-period` so the next overflow fires in exactly `period` cycles.
+- Calls `gatherSample(entry_ccnt)` in `pmu_sync_sample_main.c` — this reads FIXED_CTR2 again (for `cyc`), captures `current->pid`, reads PMC0..7 + FIXED_CTR0 + FIXED_CTR1 + FIXED_CTR2 with `rdpmc`, and writes one `struct sample` into the per-CPU current buffer (`lbuffer`).
+- Reloads FIXED_CTR2 to `-period` so the next overflow fires `period` REF cycles from now.
 - Re-arms `LVTPC` (the mask bit auto-sets when a PMI fires; must be cleared before iret or no more PMIs come).
 - Returns `NMI_HANDLED`.
 
-Counters are *not* reset in the handler (except FIXED_CTR1, which has to be reloaded). Every other counter accumulates monotonically since arm; the userspace reader computes per-PMI deltas. This saves ~800 cyc/PMI (10 avoided wrmsrls) and lets those cycles go back to the workload.
+Counters are *not* reset in the handler (except FIXED_CTR2, which has to be reloaded). Every other counter accumulates monotonically since arm; the userspace reader computes per-PMI deltas. This saves ~800 cyc/PMI (10 avoided wrmsrls) and lets those cycles go back to the workload.
 
 ### 4. Buffer full → `irq_work`
 
@@ -66,7 +68,8 @@ If a PMI fires while `lbuffer == NULL` (the tiny window between full and refill)
 
 - `open("/dev/pmu_samples", O_RDONLY)` and loop `fread(&buf, sizeof(struct buffer), 1, f)`.
 - Each read blocks on `wait_event_interruptible(&read_queue, …)` until a full buffer is available, then copies it out and returns the buffer to `empty_buffers`.
-- For each sample in the buffer, `textreader` computes per-CPU deltas of each counter (unsigned subtraction against a per-core "previous value" map) and writes one CSV row: `pid, core, cyc, d[0..10], handler_entry_ccnt, cmdline, exe`.
+- For each sample in the buffer, `textreader` computes per-CPU deltas of PMC0..7, FIXED_CTR0 (INST) and FIXED_CTR1 (core cycles) — unsigned subtraction against a per-core "previous value" map — and writes one CSV row: `pid, core, cyc, d[0..10], handler_entry_ccnt, cmdline, exe`.
+- `d[10]` (FIXED_CTR2) is passed through raw: it is the REF cycles since the overflow at FIXED_CTR2's second read, not a per-window REF count. `cyc` is the per-window REF measure.
 
 Because deltas are computed in userspace, the kernel handler stays minimal.
 
@@ -75,21 +78,34 @@ Because deltas are computed in userspace, the kernel handler stays minimal.
 - Writing `0` to status calls `stopAll()`: sets `shutdown = 2`, wakes all readers with EOF, masks `LVTPC`, clears `GLOBAL_CTRL`. After this, further reads of `/dev/pmu_samples` return 0 (EOF), so the reader exits cleanly.
 - `rmmod pmu_sync_sample` unregisters the NMI handler, destroys `/dev/pmu_samples` and `/sys/sync_pmu/`, releases the counter reservation, and frees the buffer pool.
 
-The net result: one CSV row = one PMI = one `period`-cycle window of the workload's hardware counters, captured atomically inside a single NMI on CPU 3.
+The net result: one CSV row = one PMI = one PMI-to-PMI window (`period` REF cycles plus the handler) of the workload's hardware counters, captured atomically inside a single NMI on CPU 3.
 
 ## How the "cycle" column is calculated
 
-Column 3 of the CSV (`cyc`) is `read_ccnt() + period`, computed inside the NMI handler:
+Column 3 of the CSV (`cyc`) is `read_ccnt() + period`, computed inside the NMI handler. `read_ccnt()` reads FIXED_CTR2, so `cyc` is in REF cycles:
 
-- FIXED_CTR1 has been counting up since it was loaded to `-period` at the previous PMI.
-- At overflow (T = 0) it hits 0 and raises the PMI. From then on it keeps counting: at T = 2,000 (say) it reads as 2,000.
-- The handler reads it at T ≈ 2,200 → `read_ccnt()` returns 2,200.
-- We add `period` (50,000) because that's the number of cycles that elapsed *between the two overflows*, and store 52,200 in `cyc`.
-- So `cyc = period + (cycles from overflow to the first counter read)`. Always ≥ period; the excess is PMI+kernel+handler latency.
+- FIXED_CTR2 has been counting up since it was loaded to `-period` at the end of the previous handler.
+- `period` REF cycles later it overflows (T = 0) and raises the PMI. From then on it keeps counting: at T = 2,000 (say) it reads as 2,000.
+- The handler reads it at T ≈ 2,400 → `read_ccnt()` returns 2,400.
+- We add `period` (50,000) because that's the number of REF cycles from the previous reload to the overflow, and store 52,400 in `cyc`.
+- So `cyc = period + (REF cycles from overflow to the first counter read)`. Always ≥ period; the excess is PMI+kernel+handler latency.
 
-## Per-sample cycle stability
+### PMI-to-PMI spacing is longer than `cyc`
 
-Over run 1's 10,139,748 workload samples:
+FIXED_CTR2 is reloaded at the *end* of the handler, after all 11 counter reads, so consecutive PMIs are `period + (overflow → reload)` REF cycles apart — about 600 REF more than `cyc`. The closest observable is `period + d[10]` (`d[10]` is FIXED_CTR2 re-read last, just before the reload). `d[9]` (the FIXED_CTR1 delta between the same read point in consecutive handlers) covers that same full gap in core cycles.
+
+| run (`results/multibench/`, all rows but the first) | mean `cyc` | mean `period + d[10]` | mean `d[9]` | implied TSC rate (core = 2.40 GHz) |
+|---|---:|---:|---:|---:|
+| `spec_perl_1.csv` | 52,385 | 52,961 | 49,051 | 2.591 GHz |
+| `spec_mcf.csv`    | 52,810 | 53,395 | 49,451 | 2.591 GHz |
+
+TSC on bastion measured directly (`rdtsc` vs `CLOCK_MONOTONIC_RAW` over 1 s): **2.594 GHz**. That matches `period + d[10]`. Using `cyc / d[9]` instead implies 2.56 GHz — the figure quoted in commit `1a9e2f8` — which is an artifact of `cyc` stopping short of the reload.
+
+So `period` = 50,000 REF ≈ 19.3 µs of unhalted time, and the actual PMI-to-PMI gap is ~53,000 REF ≈ 20.4 µs.
+
+## Per-sample cycle stability (CORE-driven runs)
+
+Over run 1's 10,139,748 workload samples (FIXED_CTR1 drove the PMI; values in core cycles):
 
 | stat | value | comment |
 |---|---:|---|
@@ -113,9 +129,11 @@ Per-PMI overhead breakdown for the first sample:
 
 So the interrupt+handler consumes **~2,200 out of 52,200 cycles** per sample = **4.2 % of measured time is sampler overhead**, not workload. This is a systematic offset, not noise, and it's the same for every sample.
 
-## The interrupt cost, decomposed
+The same columns under the current REF-driven code (`results/multibench/spec_perl_1.csv` means, REF cycles of FIXED_CTR2): `handler_entry_ccnt` ≈ 2,145, `cyc − period` ≈ 2,385, `d[10]` ≈ 2,961.
 
-`cyc − period` averages 2,237 cycles. Almost all of that is unavoidable hardware+kernel PMI delivery:
+## The interrupt cost, decomposed (CORE-driven)
+
+`cyc − period` averages 2,237 core cycles. Almost all of that is unavoidable hardware+kernel PMI delivery:
 
 | component | cycles | who owns it |
 |---|---:|---|
@@ -126,7 +144,7 @@ So the interrupt+handler consumes **~2,200 out of 52,200 cycles** per sample = *
 
 We already applied the biggest optimizations: **rdpmc instead of rdmsr** (saved ~800 cyc/PMI) and **no counter reset in the handler** (saved another ~800 cyc/PMI). The remaining ~2,000-cyc floor is hardware.
 
-## Cross-run stability (two SPEC perl runs)
+## Cross-run stability (two SPEC perl runs, CORE-driven)
 
 Both runs completed cleanly (rc=0, no oops, no WARN). Each ran for ~223–226 s and generated ~10.1 M samples. The cross-run summary from `results/spec_perl_stability.log`:
 
@@ -156,7 +174,7 @@ The sampler was later switched to REF-driven PMI (FIXED_CTR2 armed with `−peri
 
 ### How CV is computed
 
-For each metric x across n runs: `mean = Σx/n`, `stddev = √(Σ(x − mean)² / (n − 1))`, `CV(%) = 100 · stddev / mean`. Read as relative spread — 0.004 % = 4 parts per million.
+For each metric x across n runs: `mean = Σx/n`, `stddev = √(Σ(x − mean)² / (n − 1))`, `CV(%) = 100 · stddev / mean`. Read as relative spread — 0.004 % = 40 parts per million.
 
 ### Ten-run REF-driven results
 
@@ -174,7 +192,7 @@ For each metric x across n runs: `mean = Σx/n`, `stddev = √(Σ(x − mean)² 
 | STALL_ISSUE  | 1.131 × 10¹¹ | 0.869 |
 | n_clean      | 10.98 M      | 0.193 |
 
-Per-sample means: `cyc(REF) = 52,388`, `corecyc = 49,062`, `INST = 112,833`, IPC = INST/corecyc = **2.30**. Handler physical overhead unchanged at ~933 ns (2,388 REF ≈ 2,238 CORE-equivalent). Skipped rows (u32 underflow): 3 across 110 M samples; missed rate 0.0002 %–0.042 % per run.
+Per-sample means: `cyc(REF) = 52,388`, `corecyc = 49,062`, `INST = 112,833`, IPC = INST/corecyc = **2.30**. Handler physical overhead essentially unchanged: 2,388 REF ≈ 921 ns at the 2.594 GHz TSC ≈ 2,210 core cycles at 2.40 GHz, vs 2,237 core ≈ 932 ns in the CORE-driven runs. Skipped rows (u32 underflow): 3 across 110 M samples; missed rate 0.0002 %–0.042 % per run.
 
 CVs are lower than the two-run CORE-driven values above — mostly a statistical n=2→n=10 effect, but importantly the switch to REF did not introduce new variance.
 
@@ -227,9 +245,9 @@ What each does for CPU 3:
 
 The result: CPU 3 runs a single task at a fixed 2.4 GHz, no C-state entry/exit jitter, no external interrupts, no other user tasks scheduled here. This is why the per-sample cycle CV is 0.43 % and not something like 5 %.
 
-## PID attribution
+## PID attribution (CORE-driven run 1)
 
-Every CSV row carries the PID that was on CPU 3 at PMI time (`current->pid` read inside the NMI handler). For run 1:
+Every CSV row carries the PID that was on CPU 3 at PMI time (`current->pid` read inside the NMI handler). For run 1 of the CORE-driven pair (REF-driven runs: see the ten-run table above):
 
 | PID   | rows       | share      | who |
 |---:   |---:        |---:        |---|
@@ -237,15 +255,15 @@ Every CSV row carries the PID that was on CPU 3 at PMI time (`current->pid` read
 | 0     | 73,392     | 0.72 %     | idle task on CPU 3 |
 | 174   | 42         | 0.0004 %   | a kernel thread |
 
-The 73,392 pid=0 samples are **evenly distributed across the full run** (7,339–7,340 per each of 10 buckets). Not a start/end artifact — it's a steady residual of the idle task briefly running on CPU 3. With `idle=poll` in effect, the CPU keeps ticking even when the idle task runs, so PMIs still fire and get correctly attributed to pid 0. This is actually a feature, not a bug: without `idle=poll` you'd see fewer pid=0 rows only because HLT stops FIXED_CTR1, hiding the same underlying off-workload time.
+The 73,392 pid=0 samples are **evenly distributed across the full run** (7,339–7,340 per each of 10 buckets). Not a start/end artifact — it's a steady residual of the idle task briefly running on CPU 3. With `idle=poll` in effect, the CPU keeps ticking even when the idle task runs, so PMIs still fire and get correctly attributed to pid 0. This is actually a feature, not a bug: without `idle=poll` you'd see fewer pid=0 rows only because HLT stops the PMI-driving counter (FIXED_CTR1 then, FIXED_CTR2 now — both count only unhalted cycles), hiding the same underlying off-workload time.
 
 Getting pid=0 substantially below 0.7 % on this workload would require reducing the small amount of off-workload time (occasional page faults, residual `nohz_full` ticks, minor kernel housekeeping). For the sampler's purpose — measuring workload counter behavior — this is far below the noise floor.
 
 ## Limitations
 
-1. **Sample-based attribution.** One PID per sample, but counters accumulate against CPU 3 continuously. If perl was descheduled mid-period (very rare here), that PMI's counter deltas cover both perl and idle work but attribute to whoever was on-CPU when FIXED_CTR1 overflowed. Over 10 million samples this averages out, but individual per-sample counts can be slightly "wrong" in this sense. Every sample-based profiler (`perf`, VTune) has the same limitation.
+1. **Sample-based attribution.** One PID per sample, but counters accumulate against CPU 3 continuously. If perl was descheduled mid-period (very rare here), that PMI's counter deltas cover both perl and idle work but attribute to whoever was on-CPU when FIXED_CTR2 overflowed. Over 10 million samples this averages out, but individual per-sample counts can be slightly "wrong" in this sense. Every sample-based profiler (`perf`, VTune) has the same limitation.
 
-2. **~2,200 cycles/PMI is sampler overhead, not workload.** So the reported `cyc` for each sample is `period + 2200`, not `period`. If you want a "pure workload IPC", you should note that ~4.2 % of the measured cycles are the interrupt itself. This overhead is *systematic* — the same for every sample — so relative comparisons (workload A vs workload B under the same sampler) are unaffected.
+2. **~3,000 REF cycles/PMI is sampler overhead, not workload.** Overflow → reload measures ~2,960 REF (`d[10]`), plus an unmeasured ~200 for the LVTPC write and iret, out of a ~53,000-REF PMI-to-PMI gap. The reported `cyc` is `period + ~2,400`, not `period`. If you want a "pure workload IPC", note that ~6 % of the core cycles in `d[9]` are the interrupt itself. This overhead is *systematic* — the same for every sample — so relative comparisons (workload A vs workload B under the same sampler) are unaffected.
 
 3. **`idle=poll` shows the residual off-workload time; HLT-based idle would hide it.** With poll, ~0.7 % pid=0 samples reflect actual off-workload cycles. With HLT, those cycles wouldn't produce PMIs at all and would be invisible.
 
@@ -253,7 +271,7 @@ Getting pid=0 substantially below 0.7 % on this workload would require reducing 
 
 5. **Reader's exe/cmdline attribution race.** Because `taskset` briefly runs before `execve`s to perl, the userspace reader sometimes caches the cmdline as `taskset` and sometimes as the full perl path. Doesn't affect counter data or PID; only cosmetic string columns differ. Analyses should filter by PID, not exe suffix.
 
-6. **PMI is tied to CORE cycles, not REF cycles.** The 50,000-cycle period is core cycles. Because the core is pinned to 2.4 GHz, this is a fixed 20.83 μs wall interval — but if frequency scaling were re-enabled, the PMI rate would vary. TSC/REF_TSC is observed passively for wall-time correlation.
+6. **PMI is tied to unhalted REF cycles, not core cycles.** FIXED_CTR2 (CPU_CLK_UNHALTED.REF_TSC) ticks at the constant TSC rate (2.594 GHz on bastion), so `period` = 50,000 REF ≈ 19.3 µs regardless of core frequency. The core cycles per window (`d[9]`, ~49,000 at the pinned 2.40 GHz) follow the core clock. Like the core-cycle counter, REF_TSC only counts while the core is unhalted, so a halted CPU 3 produces no PMIs.
 
 7. **One PMU counter set per run.** Eight GP slots are configured before arming and can't change without stopping the sampler. The paper's methodology fixes the event set at run start; if you need more events, you have to either drop counters or take multiple sampled runs at slightly different event configurations.
 
@@ -261,9 +279,9 @@ Getting pid=0 substantially below 0.7 % on this workload would require reducing 
 
 The sampler delivers reference-quality data on our target hardware:
 
-- **Committed-work counters (INST, LOAD, STORE, BRANCH) reproduce to 6 parts per million** across independent runs.
-- **Per-sample cycle count is stable within 0.4 %** of the mean; the interrupt cost is a systematic ~4.2 % offset that's the same every sample.
-- **Environment overhead is at the practical floor** for a general-purpose Linux system: 99.3 % of CPU 3 time is attributed to the workload, and the remaining 0.7 % is unavoidable kernel housekeeping made visible by `idle=poll`.
-- **10 million samples per run, missed rate 0.015–0.030 %** — the reader keeps up with the sampler easily.
+- **Committed-work counters (INST, LOAD, STORE, BRANCH) reproduce to CV 0.004 % (40 parts per million)** across ten independent runs.
+- **Per-sample cycle count is stable within 0.4 %** of the mean (CORE-driven runs); the interrupt cost is a systematic ~6 % offset (~3,000 of ~53,000 REF per PMI) that's the same every sample.
+- **Environment overhead is at the practical floor** for a general-purpose Linux system: 99.93–99.94 % of CPU 3 samples are attributed to the workload in REF-driven runs 2–10, and the remainder is unavoidable kernel housekeeping made visible by `idle=poll`.
+- **~11 million samples per run, missed rate 0.0002–0.042 %** — the reader keeps up with the sampler easily.
 
 For characterizing workloads on Skylake-SP: **the sampler is not the limiting source of noise.** Microarchitectural variability (cache/predictor warm-up, small scheduling jitter) is the dominant source of run-to-run variance, and it's inherent to the hardware, not the methodology.

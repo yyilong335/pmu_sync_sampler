@@ -74,12 +74,13 @@ A Linux kernel module for synchronous PMU sampling. Read [`README.md`](README.md
 
 - **Production target**: bastion bare metal — Linux 5.15 / Intel Xeon Gold 6142 (Skylake-SP, SMT off, 8 GP + 3 fixed PMU counters).
 - **CPU**: only CPU 3. The module fires PMIs only on CPU 3 (`PMU_TARGET_CPU` in [`module/pmu_api.h`](module/pmu_api.h)). The user's workload is `taskset -c 3 ./prog`. Don't make this multi-CPU without an explicit ask — the all-CPU code path was removed for a reason (deadlock under contention).
-- **Period**: always **50,000** core cycles. Don't sweep periods. Don't propose 1M as a "safety ramp." Test directly at 50,000.
+- **Period**: always **50,000** core cycles (REF_TSC cycles on `rdpmc-microbench`, where FIXED_CTR2 drives the PMI). Don't sweep periods. Don't propose 1M as a "safety ramp." Test directly at 50,000.
 - **Test surface**: a KVM guest with `--cpu host-passthrough` for safety. Bare-metal validation is the next step the user is preparing for.
 
 ## Branches
 
 - **`kernel-5.15`** is the active branch. All current work goes here.
+- **`rdpmc-microbench`** (off `skl`) is the research branch for per-PMI overhead and the SPEC sweeps. Its NMI handler deliberately diverges from master: `rdpmc` reads, FIXED_CTR2 (REF_TSC) drives the PMI, only FIXED_CTR2 is reloaded per PMI (deltas computed in `textreader`), and `struct sample` gains `handler_entry_ccnt` (64 bytes). See README's "`rdpmc-microbench` branch differences".
 - **`master`** carries Subtasks 0/1/2 + the original code. The user has said "I should not have committed anything in the master branch — please just keep it original." **Do not push to master without explicit approval.**
 - The branch is normally a few commits ahead of origin. Run `git fetch origin && git status` before claiming a delta — don't trust stale state from earlier in a conversation.
 
@@ -95,9 +96,9 @@ Plus latent bugs found and fixed during VM testing: x2APIC `LVTPC` programming v
 
 ## What NOT to change without an explicit ask
 
-- **NMI-handler MSR ordering in [`module/intel.c`](module/intel.c)** must match the original repo. We tried reordering for variance reduction; it didn't help and was reverted. The handler shape — `OVF_CTRL` clear, `gatherSample`, FIXED_CTR1 reset, GP/FIXED resets, LVTPC re-arm — is fixed.
+- **NMI-handler MSR ordering in [`module/intel.c`](module/intel.c)** must match the original repo. We tried reordering for variance reduction; it didn't help and was reverted. The handler shape — `OVF_CTRL` clear, `gatherSample`, FIXED_CTR1 reset, GP/FIXED resets, LVTPC re-arm — is fixed. On `rdpmc-microbench` the shape is `entry_ccnt` read, `OVF_CTRL` clear, `gatherSample`, FIXED_CTR2 reload, LVTPC re-arm (no GP/FIXED resets); the same no-reorder rule applies.
 - **`gatherSample` read order in [`module/pmu_sync_sample_main.c`](module/pmu_sync_sample_main.c)** — `read_ccnt`, then GP loop, then fixed loop. Same reasoning.
-- **Buffer pool size, sample struct layout, sysfs interface, char-device behavior** — stable, downstream tools depend on them.
+- **Buffer pool size, sample struct layout, sysfs interface, char-device behavior** — stable, downstream tools depend on them. (`rdpmc-microbench` has its own 64-byte layout with `handler_entry_ccnt`; keep it stable there.)
 
 ## Known issues, not blocking bare-metal validation
 
@@ -111,6 +112,7 @@ Plus latent bugs found and fixed during VM testing: x2APIC `LVTPC` programming v
 - `s->fixed[1]` (CPU_CLK_CORE) is the *same MSR* as `cyc - period`, just read later in the handler. It will be ~5,000 cycles larger than `cyc - period` because of intervening GP `rdmsrl`s.
 - `s->fixed[2]` (REF_TSC) is FIXED_CTR2 = TSC ticks. Reset to 0 in the previous handler. Spans the full handler-N tail + period + handler-N+1 prologue. In the VM it includes VMEXIT TSC time that CORE doesn't, so REF_TSC > CPU_CLK_CORE. On bare metal the two converge.
 - Per-sample variance in the VM is dominated by KVM's PMI delivery jitter (~500-cycle floor). Nothing inside the module can shrink it. On bare metal: tens of cycles. Don't propose in-handler reorders to "improve variance" — that experiment was already done and disproved.
+- **On `rdpmc-microbench`** the bullets above shift. `cyc` and `handler_entry_ccnt` come from FIXED_CTR2, in REF cycles since the overflow (`cyc` adds `period`). `d[9]` (CPU_CLK_CORE) is a per-PMI core-cycle delta covering the full PMI-to-PMI gap. `d[10]` (REF_TSC) is FIXED_CTR2 re-read last — the same MSR as `cyc − period`, read later — not a per-window count. PMI spacing ≈ `period + d[10]` ≈ 53,000 REF on bastion. See [`SAMPLER_ACCURACY.md`](SAMPLER_ACCURACY.md).
 - See [`SAMPLING_WORKFLOW.md`](SAMPLING_WORKFLOW.md) for the full analysis.
 
 ## Style and conventions

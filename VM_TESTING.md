@@ -1,5 +1,10 @@
 # pmu_sync_sampler — kernel-5.15 modernization plan
 
+> **Branch scope:** this is the `kernel-5.15` test log. Its driver details
+> also hold for `adl` and `skl`, but not for `rdpmc-microbench`: FIXED_CTR1
+> drives the PMI, reads use `rdmsrl`, counters are reset every PMI, and the
+> sample is 60 bytes. See README's "`rdpmc-microbench` branch differences".
+
 ## What we're building
 
 The original module (last touched on Linux 2.6.32 / Nehalem) samples Intel PMU

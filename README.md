@@ -15,6 +15,7 @@ target is **Linux 5.15 / Intel Xeon Gold 6142 (Skylake-SP, SMT off, 8 GP + 3 fix
 |---|---|
 | **`master`** | The **original** code (John Demme, 2.6.32-era) — last touched on Linux 2.6.32 / Intel Xeon 5550 (Nehalem). Used `register_die_notifier` for NMI, hardcoded char-device major 222, sampled 4 GP + 1 fixed counter, ARM/OMAP4 port still present. **Frozen reference**; don't add commits here without explicit approval. |
 | **`kernel-5.15`** | The **modernized** version this README describes. Linux 5.15, Skylake-SP, 8 GP + 3 fixed, irq_work-safe NMI, x2APIC LVTPC, udev-managed device, configurable events via `events.conf`. All current work goes here. |
+| **`rdpmc-microbench`** | Research branch off `skl` for cutting per-PMI overhead: `rdpmc` reads, no per-PMI counter resets, PMI driven by FIXED_CTR2 (REF_TSC). Adds the SPEC sweeps and [`SAMPLER_ACCURACY.md`](SAMPLER_ACCURACY.md). See [`rdpmc-microbench` branch differences](#rdpmc-microbench-branch-differences). |
 
 Concretely, `kernel-5.15` adds on top of `master`:
 
@@ -98,8 +99,11 @@ cat /sys/sync_pmu/missed     # 0 if reader kept up
 
 **Branches**: `master` (frozen reference), `kernel-5.15` (common ancestor
 for the per-uarch ports), `adl` (Alder Lake i5-1240P, `PMU_TARGET_CPU=2`),
-`skl` (Skylake-SP / bastion, `PMU_TARGET_CPU=3`). Driver code is identical
+`skl` (Skylake-SP / bastion, `PMU_TARGET_CPU=3`), `rdpmc-microbench`
+(off `skl`; REF-driven, `rdpmc`, no per-PMI resets). Driver code is identical
 across `kernel-5.15` / `adl` / `skl`; only HW-specific values differ.
+`rdpmc-microbench` changes the NMI handler — see
+[below](#rdpmc-microbench-branch-differences).
 **Don't push to `master` without explicit approval.**
 
 ### Where we are (2026-05-11)
@@ -237,6 +241,32 @@ For the deep details:
    copies one full buffer, returns it to `empty_buffers`. `/sys/sync_pmu/missed`
    counts NMIs that found `lbuffer == NULL`.
 
+### `rdpmc-microbench` branch differences
+
+The diagram and pipeline above describe `kernel-5.15` / `adl` / `skl`.
+On `rdpmc-microbench` the NMI handler differs as follows:
+
+| | `kernel-5.15` / `adl` / `skl` | `rdpmc-microbench` |
+|---|---|---|
+| PMI-driving counter | FIXED_CTR1 (CPU_CLK_UNHALTED.CORE) | FIXED_CTR2 (CPU_CLK_UNHALTED.REF_TSC) |
+| `period` unit | unhalted core cycles | unhalted REF cycles (TSC rate, 2.594 GHz on bastion) |
+| `FIXED_CTR_CTRL` | `0x3B3` (PMI on FIXED1) | `0xB32` (PMI on FIXED2; FIXED0 = INST is user-only, for simpoint positions; slot 7 of `events_aegis.conf` keeps kernel+user INST) |
+| Counter reads | `rdmsrl` | `rdpmc` (~30 vs ~130 cycles each on Skylake-SP) |
+| Handler exit | reloads FIXED_CTR1, resets PMC0..7 + FIXED_CTR0/2 | reloads only FIXED_CTR2; other counters accumulate from arm |
+| Per-PMI deltas | from the per-PMI reset | computed in `textreader`; `d[10]` (FIXED_CTR2) passed through raw |
+| `struct sample` | 60 bytes, 68 per buffer | 64 bytes, 63 per buffer; adds `handler_entry_ccnt` (FIXED_CTR2 at handler entry) |
+| CSV row | `pid,core,cyc,c0..c10,cmdline,exe` | `pid,core,cyc,d0..d10,handler_entry_ccnt,cmdline,exe` |
+
+Reading `rdpmc-microbench` CSVs:
+
+- `cyc` = `period` + REF cycles from overflow to the first counter read.
+- PMIs are actually spaced `period` + (overflow → FIXED_CTR2 reload) apart
+  ≈ `period + d[10]` ≈ 53,000 REF at period=50,000. `d[9]` (core cycles)
+  covers that same full gap.
+- CSVs are not column-compatible with `skl` CSVs.
+
+Details and measurements: [`SAMPLER_ACCURACY.md`](SAMPLER_ACCURACY.md).
+
 ### Terminology
 
 | Term | What it is |
@@ -251,7 +281,7 @@ For the deep details:
 
 | File | RW | Meaning |
 |---|---|---|
-| `period` | RW | Cycles between PMIs. Minimum 10,000. Always 50,000 in production. |
+| `period` | RW | Cycles between PMIs (core cycles; REF cycles on `rdpmc-microbench`). Minimum 10,000. Always 50,000 in production. |
 | `status` | RW | `0` = stop, `1` = start sampling, `2` = print MSR dump to dmesg. |
 | `missed` | RW | Count of PMIs that landed when no buffer was available. |
 | `0..7` | RW | Per-counter eventsel low 32 bits. Format: `event \| (umask<<8) \| (invert<<23) \| (cmask<<24)`. USR/OS/EN forced by the driver, INT cleared. Decimal or `0x…`. |
@@ -272,7 +302,7 @@ module/
   pmu_sync_sample_main.c           ─ char-dev / sysfs / buffer pipeline / irq_work
   intel.c                          ─ Intel-specific MSR + NMI handler
   pmu_api.h                        ─ arch-abstraction header (PMU_TARGET_CPU=3 here)
-  sample_buffer.h                  ─ kernel↔userspace ABI for samples (60 bytes packed)
+  sample_buffer.h                  ─ kernel↔userspace ABI for samples (60 bytes packed; 64 on rdpmc-microbench)
   Makefile                         ─ builds against /lib/modules/$(uname -r)/build
 sender/                            ─ TCP shipper (legacy; wire format predates 8+3)
 reader/                            ─ TCP parser (legacy; mirror of sender)

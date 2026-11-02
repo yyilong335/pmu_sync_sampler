@@ -5,6 +5,27 @@ Companion to [VM_TESTING.md](VM_TESTING.md). This doc answers
 what do `cyc` / `CPU_CLK_CORE` / `REF_TSC` actually measure" — and
 identifies why no counter we read can equal `period` exactly.
 
+## Branch scope
+
+This doc describes the `kernel-5.15` / `adl` / `skl` handler: FIXED_CTR1
+drives the PMI, reads use `rdmsrl`, and all counters are reset at handler
+exit. Its numbers come from the KVM test guest.
+
+On `rdpmc-microbench`, FIXED_CTR2 (REF_TSC) drives the PMI, reads use
+`rdpmc`, and only FIXED_CTR2 is reloaded per PMI. There, the field table
+in "What `cyc`, `CPU_CLK_CORE`, and `REF_TSC` actually measure" becomes:
+
+| Field | Hardware source | Reset point | Read point | What its value means |
+|---|---|---|---|---|
+| `handler_entry_ccnt` | FIXED_CTR2 | reloaded to `−period` at end of handler N | top of handler N+1 | REF cycles from overflow to handler entry |
+| `cyc` (= `read_ccnt() + period`) | FIXED_CTR2 | same | first read in `gatherSample` | `period` + REF cycles from overflow to that read |
+| `d[9]` CPU_CLK_CORE | FIXED_CTR1 | never (delta in `textreader`) | after 8 GP + FIXED_CTR0 `rdpmc`s | core cycles between the same read point in handlers N and N+1 = full PMI-to-PMI gap |
+| `d[10]` REF_TSC | FIXED_CTR2 (same MSR as `cyc`) | same as `cyc` | last read | REF cycles from overflow to the last read; `period + d[10]` ≈ PMI-to-PMI gap |
+
+On that branch, "every 50,000 unhalted core cycles" below reads as
+"every 50,000 unhalted REF cycles". Bare-metal numbers are in
+[`SAMPLER_ACCURACY.md`](SAMPLER_ACCURACY.md).
+
 ## Where things run
 
 - **Workload**: `taskset -c 3 ./benchmarks/microbench_mem` runs entirely on
