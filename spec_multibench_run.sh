@@ -263,8 +263,8 @@ run_one() {
     # --- per-bench totals for the summary line ---
     # cols: pid,core,cyc,d0..d7,d8,d9,d10,hec,cmdline,exe
     # events_aegis.conf: d0=LOAD d1=L1D_REPL d2=STORE d3=L1I_MISS
-    #                    d4=BRANCH d5=LLC_REF d6=LLC_MISS d7=unused
-    #                    d8=INST d9=CORE-cyc(delta) d10=REF-cyc(raw)
+    #                    d4=BRANCH d5=LLC_REF d6=LLC_MISS d7=INST_ANY_P (kernel+user)
+    #                    d8=INST (user-only) d9=CORE-cyc(delta) d10=REF-cyc(raw)
     awk -F, -v bench="$bench" -v wall=$((t1-t0)) -v missed="$missed" '
     { rows_by_pid[$1]++ }
     {

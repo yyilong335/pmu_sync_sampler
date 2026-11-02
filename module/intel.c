@@ -160,10 +160,12 @@ void startCtrsLocal(unsigned long* cfgs) {
     wrmsrl(MSR_ARCH_PERFMON_FIXED_CTR0, 0);
     wrmsrl(MSR_ARCH_PERFMON_FIXED_CTR0 + 1, 0);
 
-    /* FIXED_CTR_CTRL: FIXED0 OS|USR=0x3, FIXED1 OS|USR=0x3,
-     * FIXED2 OS|USR|PMI=0xB → 0x3 | (0x3<<4) | (0xB<<8) = 0xB33.
-     * FIXED2 (REF_TSC) drives the PMI; FIXED1 (CORE) counts silently. */
-    wrmsrl(MSR_CORE_PERF_FIXED_CTR_CTRL, 0xB33ULL);
+    /* FIXED_CTR_CTRL: FIXED0 USR=0x2, FIXED1 OS|USR=0x3,
+     * FIXED2 OS|USR|PMI=0xB → 0x2 | (0x3<<4) | (0xB<<8) = 0xB32.
+     * FIXED2 (REF_TSC) drives the PMI; FIXED1 (CORE) counts silently.
+     * FIXED0 is user-only so INST counts the same stream SDE does
+     * (simpoint positions); GP slots can't be user-only (pmn_config). */
+    wrmsrl(MSR_CORE_PERF_FIXED_CTR_CTRL, 0xB32ULL);
 
     wrmsrl(MSR_CORE_PERF_GLOBAL_OVF_CTRL,
             (1ULL << 63) | (1ULL << 62) | (7ULL << 32) | 0xFFULL);
