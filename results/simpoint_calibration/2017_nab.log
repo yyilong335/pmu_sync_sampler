@@ -1,0 +1,45 @@
+=== 2017 nab starting at 2026-11-02T09:48:14-05:00 ===
+rundir=/p/csd/SPEC2017/benchspec/CPU/644.nab_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./nab_s_base.gcc_14_2_singleThread-m64 3j1n 20140317 220
+stop=184628952228 mode=stop at stop point
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2017_nab, check binary SHA-256 ---
+nab_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2017 nab on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=630859
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=58s
+--- stop sampler ---
+--- results ---
+missed: 99159
+samples read:         2,750,706
+P (user INST, d8):    184,629,009,039   stop point 184,628,952,228   P - stop +56,811
+kernel+user INST, d7: 191,560,091,245 (all samples, incl. idle loop)
+main pid 630864:        user 184,628,771,761   kernel+user 191,470,966,506   kernel share 3.5735%
+user INST elsewhere:  pid 0 2,463; other pids 234,815
+slices fully covered: 13 of 13; rows kept 200
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[591698.283311]     Attempting to turn on EMU...
+[591698.283571]     Configuring interrupt handler
+[591698.284995]     Finished initializing.
+[591698.287103] Turning on Sync-PMU
+[591698.287356] Configuring PMU on core 3
+rmmod ok
+=== 2017 nab done at 2026-11-02T09:49:14-05:00 ===
