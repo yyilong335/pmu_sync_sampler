@@ -1,0 +1,50 @@
+=== 2026 marian_1 starting at 2026-11-02T13:46:00-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/872.marian_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
+command=./marian-decoder_base.gcc_14_2_singleThread-m64 --cpu-threads 1 -m model.alphas.npz -v vocab.spm vocab.spm --beam-size 8 --mini-batch 32 --maxi-batch 100 --maxi-batch-sort src -w 64 --skip-cost --gemm-type intgemm8 --intgemm-options precomputed-alpha standard-only --quiet --quiet-translation -i TildeMODEL-spec-long.en --log TildeMODEL-spec.log --log-level off -o TildeMODEL-spec.out
+stop=582886522146 mode=stop at stop point thread=T.3
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_marian_1, check binary SHA-256 ---
+marian-decoder_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- record thread creation on CPU 3 (sched_process_fork) ---
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 marian_1 on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=683995
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=79s
+--- stop sampler ---
+--- results ---
+missed: 99356
+samples read:         3,734,024
+P (user INST, d8):    582,886,526,004   stop point 582,886,522,146   P - stop +3,858
+kernel+user INST, d7: 594,109,936,959 (all samples, incl. idle loop)
+P counts thread T.3 only. User INST per thread (idle and kernel-thread samples credited to the last user thread):
+  T.0   tid   684000   user 403,689,399
+  T.1   tid   684005   user 72,675,701
+  T.2   tid   684006   user 724,443,725
+  T.3   tid   684007   user 582,886,526,004
+  before any user thread: 0
+slices fully covered: 21 of 21; rows kept 188
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[605969.108596]     Attempting to turn on EMU...
+[605969.108856]     Configuring interrupt handler
+[605969.109178]     Finished initializing.
+[605969.136471] Turning on Sync-PMU
+[605969.136733] Configuring PMU on core 3
+rmmod ok
+=== 2026 marian_1 done at 2026-11-02T13:47:26-05:00 ===

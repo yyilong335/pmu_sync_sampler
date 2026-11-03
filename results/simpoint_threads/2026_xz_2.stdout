@@ -1,0 +1,4 @@
+SPEC CPU XZ driver: input=cld.tar.xz insize=2700
+Loading Input Data
+Compressed size: 82270464; Uncompressed size: 226775040
+SHA-512 of decompressed data compared successfully!

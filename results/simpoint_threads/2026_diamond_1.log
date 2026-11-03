@@ -1,0 +1,117 @@
+=== 2026 diamond_1 starting at 2026-11-02T14:04:35-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/838.diamond_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0001
+command=./Diamond_base.gcc_14_2_singleThread-m64 blastp -q uniprot_sprot.fasta.gz -d uniprot_sprot.fasta.gz --index-chunks 1 --fast --masking tantan --outfmt 6 qseqid sseqid slen mismatch gapopen qstart qend sstart send -o uniprot.tsv -p 1
+stop=1008766011998 mode=stop at stop point thread=T.68
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_diamond_1, check binary SHA-256 ---
+Diamond_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- record thread creation on CPU 3 (sched_process_fork) ---
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 diamond_1 on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=689232
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=1417s
+--- stop sampler ---
+--- results ---
+missed: 99957
+samples read:         69,174,512
+P (user INST, d8):    1,008,766,028,163   stop point 1,008,766,011,998   P - stop +16,165
+kernel+user INST, d7: 8,762,694,758,245 (all samples, incl. idle loop)
+P counts thread T.68 only. User INST per thread (idle and kernel-thread samples credited to the last user thread):
+  T.0   tid   689237   user 118,096,889,079
+  T.0   tid   689779   user 4,359,020
+  T.1   tid   689349   user 236,076,274,269
+  T.2   tid   689586   user 7,434,741,935
+  T.3   tid   689610   user 32,446,179,512
+  T.4   tid   689621   user 236,073,102,000
+  T.5   tid   690143   user 7,434,743,644
+  T.6   tid   690150   user 32,446,726,282
+  T.7   tid   690299   user 37,048,397,369
+  T.8   tid   690304   user 37,048,396,977
+  T.9   tid   690318   user 20,499,152,485
+  T.10  tid   690332   user 24,685,140,570
+  T.11  tid   690339   user 6,771,635,107,412
+  T.12  tid   691077   user 15,013,396,362
+  T.13  tid   691078   user 41,431
+  T.14  tid   691079   user 0
+  T.15  tid   691080   user 0
+  T.16  tid   691081   user 88,947
+  T.17  tid   691082   user 58,614
+  T.18  tid   691083   user 0
+  T.19  tid   691084   user 2,076
+  T.20  tid   691089   user 53,673
+  T.21  tid   691090   user 19,236
+  T.22  tid   691091   user 81,665
+  T.23  tid   691092   user 0
+  T.24  tid   691093   user 1,626
+  T.25  tid   691094   user 42,892
+  T.26  tid   691096   user 0
+  T.27  tid   691097   user 1,626
+  T.28  tid   691098   user 104,478
+  T.29  tid   691099   user 0
+  T.30  tid   691100   user 13,634
+  T.31  tid   691101   user 40,542
+  T.32  tid   691102   user 0
+  T.33  tid   691103   user 2,606
+  T.34  tid   691104   user 98,898
+  T.35  tid   691105   user 0
+  T.36  tid   691106   user 13,680
+  T.37  tid   691107   user 1,723
+  T.38  tid   691108   user 0
+  T.39  tid   691109   user 1,626
+  T.40  tid   691110   user 124,451
+  T.41  tid   691111   user 1,723
+  T.42  tid   691112   user 0
+  T.43  tid   691113   user 13,949
+  T.44  tid   691114   user 107,023
+  T.45  tid   691115   user 1,722
+  T.46  tid   691116   user 0
+  T.47  tid   691117   user 13,450
+  T.48  tid   691118   user 77,152
+  T.49  tid   691119   user 1,585
+  T.50  tid   691120   user 1,722
+  T.51  tid   691121   user 0
+  T.52  tid   691122   user 0
+  T.53  tid   691123   user 124,300
+  T.54  tid   691124   user 1,724
+  T.55  tid   691125   user 0
+  T.56  tid   691126   user 12,587
+  T.57  tid   691127   user 92,757
+  T.58  tid   691128   user 1,723
+  T.59  tid   691129   user 0
+  T.60  tid   691130   user 1,626
+  T.61  tid   691131   user 90,802
+  T.62  tid   691132   user 0
+  T.63  tid   691133   user 10,955
+  T.64  tid   691134   user 0
+  T.65  tid   691135   user 2,566
+  T.66  tid   691136   user 0
+  T.67  tid   691137   user 1,626
+  T.68  tid   691147   user 1,008,766,028,163
+  before any user thread: 0
+  WARNING: several TIDs missing from the fork trace were all taken as T.0
+slices fully covered: 14 of 14; rows kept 123
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[607088.874361]     Attempting to turn on EMU...
+[607088.874624]     Configuring interrupt handler
+[607088.875423]     Finished initializing.
+[607088.902079] Turning on Sync-PMU
+[607088.902342] Configuring PMU on core 3
+rmmod ok
+=== 2026 diamond_1 done at 2026-11-02T14:28:24-05:00 ===

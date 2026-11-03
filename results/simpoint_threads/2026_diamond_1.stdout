@@ -1,0 +1,33 @@
+diamond v2.1.5.159 (C) Max Planck Society for the Advancement of Science
+Documentation, support and updates available at http://www.diamondsearch.org
+Please cite: http://dx.doi.org/10.1038/s41592-021-01101-x Nature Methods (2021)
+
+#CPU threads: 1
+Scoring parameters: (Matrix=BLOSUM62 Lambda=0.267 K=0.041 Penalties=11/1)
+Temporary directory: 
+#Target sequences to report alignments for: 25
+Opening the database...  [1s]
+Database: uniprot_sprot.fasta.gz (type: FASTA file, sequences: 454472, letters: 159772981)
+Block size = 2000000000
+Opening the input file...  [1s]
+Opening the output file...  [2s]
+Loading query sequences...  [3s]
+Masking queries...  [4s]
+Algorithm: Double-indexed
+Building query histograms...  [5s]
+Seeking in database...  [6s]
+Loading reference sequences...  [7s]
+Masking reference...  [8s]
+Initializing temporary storage...  [2s]
+Building reference histograms...  [3s]
+Allocating buffers...  [9s]
+Processing query block 1, reference block 1/1, shape 1/1.
+Building reference seed array...  [1s]
+Building query seed array...  [2s]
+Computing hash join...  [3s]
+Masking low complexity seeds...  [1s]
+Searching alignments...  [4s]
+Deallocating memory...  [5s]
+Deallocating buffers...  [4s]
+Clearing query masking...  [10s]
+Computing alignments... 

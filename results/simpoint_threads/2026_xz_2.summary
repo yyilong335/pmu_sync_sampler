@@ -1,0 +1,9 @@
+samples read:         3,852,619
+P (user INST, d8):    99,774,693,095   stop point 99,774,690,848   P - stop +2,247
+kernel+user INST, d7: 241,125,520,089 (all samples, incl. idle loop)
+P counts thread T.1 only. User INST per thread (idle and kernel-thread samples credited to the last user thread):
+  T.0   tid   683677   user 124,703,852,612
+  T.1   tid   683749   user 99,774,693,095
+  before any user thread: 0
+slices fully covered: 16 of 16; rows kept 356
+stopped at the stop point

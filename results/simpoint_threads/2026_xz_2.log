@@ -1,0 +1,48 @@
+=== 2026 xz_2 starting at 2026-11-02T13:44:38-05:00 ===
+rundir=/p/csd/SPEC2026/benchspec/CPU/801.xz_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0001
+command=./xz_s_base.gcc_14_2_singleThread-m64 cld.tar.xz 2700 19cf30ae51eddcbefda78dd06014b4b96281456e078ca7c13e1c0c9e6aaea8dff3efb4ad6b0456697718cede6bd5454852652806a657bb56e07d61128434b474 959312906 1042731420 8
+stop=99774690848 mode=stop at stop point thread=T.1
+--- copy run directory to /localtmp/kbh8sa/simpoint_run/2026_xz_2, check binary SHA-256 ---
+xz_s_base.gcc_14_2_singleThread-m64: OK
+--- drop caches ---
+--- insmod ---
+--- configure events (aegis) period=50000 ---
+  slot 0  LOAD               0x81D0
+  slot 1  L1D_REPLACEMENT    0x0151
+  slot 2  STORE              0x82D0
+  slot 3  L1I_MISS           0x0283
+  slot 4  BRANCH             0x00C4
+  slot 5  LLC_REFERENCE      0x4F2E
+  slot 6  LLC_MISS           0x412E
+  slot 7  INST_ANY_P         0x00C0
+--- record thread creation on CPU 3 (sched_process_fork) ---
+--- launch textreader | simpoint_filter ---
+--- arm sampler (status=1) ---
+--- launch 2026 xz_2 on CPU 3 as kbh8sa, glibc 3.10 namespace ---
+bench pid=683672
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=81s
+--- stop sampler ---
+--- results ---
+missed: 99203
+samples read:         3,852,619
+P (user INST, d8):    99,774,693,095   stop point 99,774,690,848   P - stop +2,247
+kernel+user INST, d7: 241,125,520,089 (all samples, incl. idle loop)
+P counts thread T.1 only. User INST per thread (idle and kernel-thread samples credited to the last user thread):
+  T.0   tid   683677   user 124,703,852,612
+  T.1   tid   683749   user 99,774,693,095
+  before any user thread: 0
+slices fully covered: 16 of 16; rows kept 356
+stopped at the stop point
+bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
+--- dmesg tail ---
+[605880.869606]     Attempting to turn on EMU...
+[605880.869868]     Configuring interrupt handler
+[605880.871135]     Finished initializing.
+[605880.950580] Turning on Sync-PMU
+[605880.950842] Configuring PMU on core 3
+rmmod ok
+=== 2026 xz_2 done at 2026-11-02T13:46:00-05:00 ===
