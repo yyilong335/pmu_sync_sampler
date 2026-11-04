@@ -21,6 +21,3 @@ Starting molecular dynamics with in vaccuo non-bonded energy...
 
       iter    Total
 ff:     0 826336.40
-ff:   220 195732.60
-
-...Done, md returns 0

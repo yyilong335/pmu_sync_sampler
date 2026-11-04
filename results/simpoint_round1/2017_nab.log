@@ -1,7 +1,7 @@
-=== 2017 nab starting at 2026-11-02T20:52:37-05:00 ===
+=== 2017 nab starting at 2026-11-03T13:08:14-05:00 ===
 rundir=/p/csd/SPEC2017/benchspec/CPU/644.nab_s/run/run_base_refspeed_gcc_14_2_singleThread-m64.0000
 command=./nab_s_base.gcc_14_2_singleThread-m64 3j1n 20140317 220
-stop=16214863916986 mode=--to-end thread=T.0
+stop=16214863916986 mode=stop at stop point thread=T.0
 --- copy run directory to /localtmp/kbh8sa/simpoint_run/2017_nab, check binary SHA-256 ---
 nab_s_base.gcc_14_2_singleThread-m64: OK
 --- drop caches ---
@@ -18,25 +18,28 @@ nab_s_base.gcc_14_2_singleThread-m64: OK
 --- launch textreader | simpoint_filter ---
 --- arm sampler (status=1) ---
 --- launch 2017 nab on CPU 3 as kbh8sa, glibc 3.10 namespace ---
-bench pid=723011
-bench exited first, rc=0
-wall=4677s
+bench pid=805438
+filter exited (stop point reached), rc=0 -- killing bench
+bench rc=143 (143 = SIGTERM, expected)
+wall=4651s
 --- stop sampler ---
 --- results ---
-missed: 1014
-samples read:         227,577,231
-P (user INST, d8):    16,320,025,098,779   stop point 16,214,863,916,986   P - stop +105,161,181,793
-kernel+user INST, d7: 16,851,385,600,035 (all samples, incl. idle loop)
-main pid 723016:        user 16,320,021,903,129   kernel+user 16,851,266,632,350   kernel share 3.1526%
-user INST elsewhere:  pid 0 1,220; other pids 3,194,430
-slices fully covered: 15 of 15; rows kept 216
-read to end of input
+missed: 99495
+samples read:         226,177,285
+P (user INST, d8):    16,214,863,947,562   stop point 16,214,863,916,986   P - stop +30,576
+kernel+user INST, d7: 16,742,768,500,599 (all samples, incl. idle loop)
+main pid 805445:        user 16,214,863,528,723   kernel+user 16,742,680,501,339   kernel share 3.1525%
+user INST elsewhere:  pid 0 1,840; other pids 416,999
+slices fully covered: 15 of 15; rows kept 222
+stopped at the stop point
 bench stderr (tail):
+
+Session terminated, killing shell... ...killed.
 --- dmesg tail ---
-[631559.102820]     Attempting to turn on EMU...
-[631559.103085]     Configuring interrupt handler
-[631559.103745]     Finished initializing.
-[631559.105699] Turning on Sync-PMU
-[631559.105956] Configuring PMU on core 3
+[690095.239645]     Attempting to turn on EMU...
+[690095.239910]     Configuring interrupt handler
+[690095.241181]     Finished initializing.
+[690095.242777] Turning on Sync-PMU
+[690095.243036] Configuring PMU on core 3
 rmmod ok
-=== 2017 nab done at 2026-11-02T22:10:35-05:00 ===
+=== 2017 nab done at 2026-11-03T14:25:47-05:00 ===
