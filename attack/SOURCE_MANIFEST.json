@@ -1,0 +1,173 @@
+{
+  "source_root": "/myproject/LLMSC/attack",
+  "files": {
+    "spectrev1/spectre.c": {
+      "source": "/myproject/LLMSC/attack/spectre-v1/spectre.c",
+      "sha256": "939626735b3cc64712c8fd559399d47dc99d3454b72f3861b539d06784149afb"
+    },
+    "spectrev2/main.cpp": {
+      "source": "/myproject/LLMSC/attack/spectre-v2/main.cpp",
+      "sha256": "22cb2fe7b4405212a36389f2b8f713503d515c59c453a42a69901df7ff180dec"
+    },
+    "spectrev2/01.asm": {
+      "source": "/myproject/LLMSC/attack/spectre-v2/01.asm",
+      "sha256": "f12e9daa38f9fe9162b2ba53bc75710e76b8065b19931a6895f997ea199b51eb"
+    },
+    "spectrev4/ssb.c": {
+      "source": "/myproject/pmu_sync_sampler/attack/repo/CVE-2018-3639/spectre.c",
+      "sha256": "4fee4ea17082a7bb15837b3f4509e7d2f8ccebaf01603805775e13bd7cb6a7a1"
+    },
+    "meltdown/test.c": {
+      "source": "/myproject/LLMSC/attack/meltdown/test.c",
+      "sha256": "59c7b5538aa0a4d7800ab5c9571df47ad67dc33f4f252d52d73b43236b4bded1"
+    },
+    "meltdown/libkdump/libkdump.c": {
+      "source": "/myproject/LLMSC/attack/meltdown/libkdump/libkdump.c",
+      "sha256": "f2198e84f687c050fc14e47e512d50b2e4c07fbdef53adc891895f8de7ab3027"
+    },
+    "meltdown/libkdump/libkdump.h": {
+      "source": "/myproject/LLMSC/attack/meltdown/libkdump/libkdump.h",
+      "sha256": "d560c6e88a0a063d7153eaecd1946cf829629edf57f1376ab1e44cdce263ce40"
+    },
+    "pp/pp.c": {
+      "source": "/myproject/LLMSC/attack/covert/flush_flush/app/pp/pp.c",
+      "sha256": "cf0cd5ef3513d414f735f596d317ed64a0ecb5786f38be61d4184dae6f0f44d6"
+    },
+    "fr/fr.c": {
+      "source": "/myproject/LLMSC/attack/covert/flush_flush/app/fr/fr.c",
+      "sha256": "d908f55cea137214acbaa600bbdc13a03718e2b7c13ceb22db0de2a6e314dd6b"
+    },
+    "ff/ff.c": {
+      "source": "/myproject/LLMSC/attack/covert/flush_flush/app/ff/ff.c",
+      "sha256": "b715d3bf8dd4eb2faa85558a672c24a6ec673fdd83595f090eafab195660f80d"
+    },
+    "retbleed/ret_bti.c": {
+      "source": "/myproject/LLMSC/attack/retbleed/retbleed_intel/pocs/ret_bti.c",
+      "sha256": "2972a3c5fc497aa96770b0a372427e95eb5732562d04e2225f74a322f75277e8"
+    },
+    "ret2spec/ret2spec_sa.cc": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/ret2spec_sa.cc",
+      "sha256": "02a36fbbe0be7906ed1e8ebfda6a2e192b6f2eef6308b2099a8706101cd1ea75"
+    },
+    "ret2spec/ret2spec_common.cc": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/ret2spec_common.cc",
+      "sha256": "d3a453176c0ef54d75f2edbb88ae4d5987c9f52e170fd8cf4150666174431643"
+    },
+    "ret2spec/cache_sidechannel.cc": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/cache_sidechannel.cc",
+      "sha256": "d17f9a5a6b66f5e3e925b4a63376ed37216a221a3f9e80a35422df11134ec715"
+    },
+    "ret2spec/timing_array.cc": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/timing_array.cc",
+      "sha256": "71af1bdfbe4cb9f6a7977f264e1533d723d6e9c969a3913cb9cf23d8a0bcc00b"
+    },
+    "ret2spec/instr.cc": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/instr.cc",
+      "sha256": "ac82d215976cdf5ab34ac1c8b66b76d806c8cb074909eea6e21e6692d43324ce"
+    },
+    "ret2spec/utils.cc": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/utils.cc",
+      "sha256": "34af0c4038e2f28c74be231f000fa93ef0074d4657e22e814db6a5cd2289488d"
+    },
+    "ret2spec/faults.cc": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/faults.cc",
+      "sha256": "1070dd8191aa3422f3f29b2dcf604172db481b123000c85a2692d96998836dfe"
+    },
+    "ret2spec/asm/measurereadlatency_x86_64.S": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/asm/measurereadlatency_x86_64.S",
+      "sha256": "0674c4c34aab4bb2f9899241254d8de2c348eaa636c4e378c4489b1dc2dec293"
+    },
+    "zombieload/main.c": {
+      "source": "/myproject/LLMSC/attack/ZombieLoad/attacker/variant2_linux_windows/main.c",
+      "sha256": "a3766b221741d746800f7105ce59b0447cf0cf9b60685acd406a1d20333ab5c5"
+    },
+    "zombieload/victim/secret.c": {
+      "source": "/myproject/LLMSC/attack/ZombieLoad/victim/userspace_linux_windows/secret.c",
+      "sha256": "e73ae60816d3ec100d54b812ec926f55da8e9f2e0b29e10c9c441c7703425996"
+    },
+    "spectrev2/LICENSE": {
+      "source": "/myproject/LLMSC/attack/spectre-v2/LICENSE",
+      "sha256": "9adcf9a5fba262b303a4f7b8397a346e3701b69d9bf92e2aeb9a519cb2d4f577"
+    },
+    "LICENSE.flush_flush": {
+      "source": "/myproject/LLMSC/attack/covert/flush_flush/LICENSE",
+      "sha256": "88d9b4eb60579c191ec391ca04c16130572d7eedc4a86daa58bf28c6e14c9bcd"
+    },
+    "ret2spec/LICENSE": {
+      "source": "/myproject/LLMSC/attack/safeside/LICENSE",
+      "sha256": "f0033b7826a2619ee7e935d6b6584ef0dad6c201ac437322e59eef8ad332b059"
+    },
+    "ret2spec/LICENSE.GPL-2.0": {
+      "source": "/myproject/LLMSC/attack/safeside/LICENSE.GPL-2.0",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "retbleed/LICENSE": {
+      "source": "/myproject/LLMSC/attack/retbleed/LICENSE",
+      "sha256": "db38d7e6d640249dca7ee7d21e78356428c27ad754e1c0657badc3bd49122361"
+    },
+    "cacheutils.h": {
+      "source": "/myproject/LLMSC/attack/covert/flush_flush/app/cacheutils.h",
+      "sha256": "420ed69475dbf90fc4c726451ba015c097c8d48380745a1010a93d6ffc3efd32"
+    },
+    "retbleed/common.h": {
+      "source": "/myproject/LLMSC/attack/retbleed/retbleed_intel/pocs/common.h",
+      "sha256": "cbf7bdf6e162c88b690810f5776d51c59dad6e0d7e0218df1b9c0cd4be0e4fdc"
+    },
+    "ret2spec/cache_sidechannel.h": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/cache_sidechannel.h",
+      "sha256": "619b442b27186592308a924d2ca3ffa891ffede26470c2c0cabad0179e1ba2b8"
+    },
+    "ret2spec/instr.h": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/instr.h",
+      "sha256": "ce98694df3bdfc4a54a6cdc6d14bb6926a02f14b8f9f2ef2247624b5f004989f"
+    },
+    "ret2spec/local_content.h": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/local_content.h",
+      "sha256": "7d7bb954b942eba32bbbe090fbf110826ea717a7e686e4a58ea43db1dde2e60d"
+    },
+    "ret2spec/ret2spec_common.h": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/ret2spec_common.h",
+      "sha256": "eadd0eeff203dcb0540a72c93bd86e9f719e4ce009fa272b7a7241cdaba75c0c"
+    },
+    "ret2spec/utils.h": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/utils.h",
+      "sha256": "c894d9419b2706e90bf10088fc32503169c20a8699404b3d1588373ce89456c7"
+    },
+    "ret2spec/asm/measurereadlatency.h": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/asm/measurereadlatency.h",
+      "sha256": "9a0ba6a6720155a18882a3639b89f651d7eb9367e0f42ac28fed9249436106ab"
+    },
+    "ret2spec/timing_array.h": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/timing_array.h",
+      "sha256": "8e0eddc1aa0898112702eaecc5777d32882b0ed74e001578de43600e2c84bd99"
+    },
+    "ret2spec/compiler_specifics.h": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/compiler_specifics.h",
+      "sha256": "d5df12ff41ca885b8785694e57b422481af65235c2089074dfb7b157afa828be"
+    },
+    "ret2spec/hardware_constants.h": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/hardware_constants.h",
+      "sha256": "241e805f6c53c7f1923e43c8792f1fb4333828bb24b8f5276a3fc143ca2710b2"
+    },
+    "ret2spec/faults.h": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/faults.h",
+      "sha256": "2482deb5dc1b0d2c664bcb5e98c8f15e47abc2ed30f77cd38998de38a46a0677"
+    },
+    "zombieload/cacheutils.h": {
+      "source": "/myproject/LLMSC/attack/ZombieLoad/attacker/variant2_linux_windows/cacheutils.h",
+      "sha256": "3d3b760fba74ef45233ed668c33a5a39cad178daf2e659038d0b298481a6492a"
+    },
+    "ret2spec/instr_x86.h": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/instr_x86.h",
+      "sha256": "6c7854734740700d0d87a6f8a260900a95ae4ed81c1f0de0c964ee062a5ca60c"
+    },
+    "ret2spec/instr_aarch64.h": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/instr_aarch64.h",
+      "sha256": "3c0a2ec709edc9ecfde9fdc69c2a174d8a816cf11f9b0fff468df0d6dba92cef"
+    },
+    "ret2spec/instr_ppc64le.h": {
+      "source": "/myproject/LLMSC/attack/safeside/demos/instr_ppc64le.h",
+      "sha256": "229cef482e928eb1ec42cb7b6248c0bbf133e6576d147d3db87ac5068dd26bba"
+    }
+  }
+}
