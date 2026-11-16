@@ -14,8 +14,8 @@
       "sha256": "f12e9daa38f9fe9162b2ba53bc75710e76b8065b19931a6895f997ea199b51eb"
     },
     "spectrev4/ssb.c": {
-      "source": "/myproject/pmu_sync_sampler/attack/repo/CVE-2018-3639/spectre.c",
-      "sha256": "4fee4ea17082a7bb15837b3f4509e7d2f8ccebaf01603805775e13bd7cb6a7a1"
+      "source": "/myproject/pmu_sync_sampler/attack/eval/CVE-2018-3639/spectre.c",
+      "sha256": "2b4346f2694de8f8f2e04fb7cea9a495ce1afbf95a20e45cace92e53019b6f38"
     },
     "meltdown/test.c": {
       "source": "/myproject/LLMSC/attack/meltdown/test.c",

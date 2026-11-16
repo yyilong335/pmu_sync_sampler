@@ -43,8 +43,11 @@ $(BIN)/ff: ff/ff.c cacheutils.h poc.h | $(BIN)
 $(BIN)/ret2spec: $(RET2SPEC) $(wildcard ret2spec/*.h) ret2spec/asm/measurereadlatency.h poc.h | $(BIN)
 	$(CXX) -std=c++11 -O1 $(INC) -o $@ $(RET2SPEC)
 
+# PoCs are never built at -O1 (project rule). Measured -O1 casualty:
+# spectrev4 decodes 0/4 at -O1 vs 16/16 at -O0 - gcc reorders around the
+# asm chains. retbleed is verified 12/12 attempts on the armed core at -O0.
 $(BIN)/retbleed: retbleed/ret_bti.c retbleed/common.h poc.h | $(BIN)
-	$(CC) -O1 $(INC) -o $@ $<
+	$(CC) -O0 $(INC) -o $@ $<
 
 $(BIN)/zombieload: zombieload/main.c zombieload/cacheutils.h poc.h | $(BIN)
 	$(CC) -Os -std=gnu99 $(INC) -o $@ $<
