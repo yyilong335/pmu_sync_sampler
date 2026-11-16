@@ -23,6 +23,10 @@ int main(int argc, char **argv)
 {
 	struct poc_options options = poc_parse(argc, argv, 4);
 	struct poc_result result = poc_results(options.attempts, options.attempts);
+	/* Iteration budget from --max-trials; capped so a bare run keeps the
+	 * upstream shape. Sized so a 4-attempt run yields ~2000 PMI samples
+	 * at period 50,000 (collect_pocs.py passes the target explicitly). */
+	unsigned iters = options.max_trials > 14000 ? 14000 : options.max_trials;
 	srand(time(0));
 
 	for (unsigned attempt = 0; attempt < options.attempts; attempt++)
@@ -31,7 +35,7 @@ int main(int argc, char **argv)
 		int seed = rand() % (NUM_OF_SET - 1) + 1;
 		memset(array, -1, CACHE_SIZE * 2 * sizeof(uint8_t));
 		memset(histogram, 0, sizeof(histogram));
-		for (int i = 0; i < 10000; i++)
+		for (unsigned i = 0; i < iters; i++)
 		{
 			size_t time, delta;
 			// prime
@@ -64,7 +68,7 @@ int main(int argc, char **argv)
 			for (int j = 0; j < 600; j++)
 			{
 				cnt[i] += histogram[i][j];
-				if (cnt[i] > 5000)
+				if (cnt[i] > iters / 2)
 				{
 					modes[i] = j;
 					break;

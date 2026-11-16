@@ -18,9 +18,9 @@
 //  3. judge THRESHOLD 400 -> 50: noise slots measure 0-2 hits per 999
 //     rounds in every measurement, on both armed and clean cores; the
 //     criterion is separation from noise, not signal strength.
-// The fast scan shortens a round from ~110k to ~6k cycles, so the whole
-// run is ~20x shorter and its captured trace has ~20x fewer PMI samples
-// than the upstream build.
+// The fast scan shortens a round from ~110k to ~8.4k cycles; ROUNDS is
+// sized so a 4-attempt run captures ~2000 PMI samples at period 50,000
+// (see the ROUNDS comment).
 //
 // Build at -O0 (never -O1 for these PoCs; the Makefile rule enforces it).
 #include "common.h"
@@ -33,7 +33,10 @@
 // reload buffer entry that will turn hot as a reslut of mispeculation
 #define SECRET 10
 
-#define ROUNDS 999
+#define ROUNDS 2900
+// ROUNDS is sized so a 4-attempt run is ~2000 PMI samples at period 50,000
+// (~41 ms at the pinned 2.4 GHz, ~8.4k cycles per -O0 round). 999 rounds
+// gave only ~700 samples.
 
 // separation-from-noise criterion; noise slots measure 0-2 hits/999.
 #define THRESHOLD 50

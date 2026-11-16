@@ -35,15 +35,19 @@ D9 = 12
 THRESHOLD_PINNED = {"zombieload"}
 
 # argv is relative to ATTACK unless absolute. unit is what one attempt is.
+# Each argv is sized so the run captures ~2000 PMI samples at period 50,000
+# (~41 ms of core time at the pinned 2.4 GHz; one PMI per ~53k REF cycles).
+# zombieload stays startup-only: SMT is off on this host, so the PoC exits
+# blocked by design and its trace is a short control, not an attack.
 RUNS = [
     ("calibration", ["bin/calibration", "--attempts", "4"], "byte", None, 30),
     ("spectrev1", ["bin/spectrev1", "--attempts", "4"], "byte", None, 180),
-    ("spectrev2", ["bin/spectrev2", "--attempts", "4", "--max-trials", "800"], "byte", None, 180),
-    ("spectrev4", ["bin/spectrev4", "--attempts", "16"], "byte", None, 120),
+    ("spectrev2", ["bin/spectrev2", "--attempts", "4", "--max-trials", "300"], "byte", None, 180),
+    ("spectrev4", ["bin/spectrev4", "--attempts", "16", "--max-trials", "50"], "byte", None, 120),
     ("spectrev3", ["bin/meltdown", "--attempts", "132"], "byte", None, 180),
-    ("pp", ["bin/pp", "--attempts", "4"], "bit", None, 180),
-    ("fr", ["bin/fr", "--attempts", "4"], "bit", None, 180),
-    ("ff", ["bin/ff", "--attempts", "4"], "bit", None, 180),
+    ("pp", ["bin/pp", "--attempts", "4", "--max-trials", "14000"], "bit", None, 180),
+    ("fr", ["bin/fr", "--attempts", "4", "--max-trials", "8600"], "bit", None, 180),
+    ("ff", ["bin/ff", "--attempts", "4", "--max-trials", "10000"], "bit", None, 180),
     ("ret2spec", ["bin/ret2spec", "--attempts", "4"], "byte", None, 180),
     ("retbleed", ["bin/retbleed", "--attempts", "4"], "signal", None, 180),
     ("zombieload", ["bin/zombieload", "--attempts", "4", "--max-trials", "800"],
