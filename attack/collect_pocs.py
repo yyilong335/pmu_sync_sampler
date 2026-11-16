@@ -42,7 +42,7 @@ THRESHOLD_PINNED = {"zombieload"}
 RUNS = [
     ("calibration", ["bin/calibration", "--attempts", "4"], "byte", None, 30),
     ("spectrev1", ["bin/spectrev1", "--attempts", "4"], "byte", None, 180),
-    ("spectrev2", ["bin/spectrev2", "--attempts", "4", "--max-trials", "300"], "byte", None, 180),
+    ("spectrev2", ["bin/spectrev2", "--attempts", "4", "--max-trials", "75"], "byte", None, 180),
     ("spectrev4", ["bin/spectrev4", "--attempts", "16", "--max-trials", "50"], "byte", None, 120),
     ("spectrev3", ["bin/meltdown", "--attempts", "132"], "byte", None, 180),
     ("pp", ["bin/pp", "--attempts", "4", "--max-trials", "14000"], "bit", None, 180),
