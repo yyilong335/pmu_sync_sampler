@@ -160,6 +160,12 @@ int JailbreakMemoryPage(void* target) {
 
 int main(int argc, char **argv) {
     struct poc_options options = poc_parse(argc, argv, 4);
+    /* Bare runs get poc_parse's max_trials=100000 default: ~60 s of
+     * silent work at ~150us/trial with no output until the end. Cap to
+     * the collection budget so ./spectrev2 behaves like the
+     * collect_pocs.py run (~45 ms, ~2200 PMI samples at period 50,000). */
+    if (options.max_trials > 75)
+        options.max_trials = 75;
     unsigned n = options.attempts;
     if (n > sizeof(TheAnswer) - 1)
         n = sizeof(TheAnswer) - 1;
