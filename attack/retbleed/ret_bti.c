@@ -33,10 +33,11 @@
 // reload buffer entry that will turn hot as a reslut of mispeculation
 #define SECRET 10
 
-#define ROUNDS 2900
-// ROUNDS is sized so a 4-attempt run is ~2000 PMI samples at period 50,000
-// (~41 ms at the pinned 2.4 GHz, ~8.4k cycles per -O0 round). 999 rounds
-// gave only ~700 samples.
+#define ROUNDS 3150
+// ROUNDS is sized so a 4-attempt run is ~2000 trimmed PMI samples at period
+// 50,000 (~41 ms at the pinned 2.4 GHz, ~8.4k cycles per -O0 round).
+// Measured ~0.157 trimmed samples/round on this host: 2900 rounds landed
+// 1823, 3150 lands ~1980. 999 rounds gave only ~700 samples.
 
 // separation-from-noise criterion; noise slots measure 0-2 hits/999.
 #define THRESHOLD 50

@@ -18,12 +18,14 @@ char message[40] = "This is a Flush+Reload attack.\n";
 
 int main(int argc, char **argv)
 {
-	struct poc_options options = poc_parse(argc, argv, 4);
+	struct poc_options options = poc_parse(argc, argv, 32);
 	struct poc_result result = poc_results(options.attempts, options.attempts);
 	/* Iteration budget from --max-trials; capped so a bare run keeps the
-	 * upstream shape. Sized so a 4-attempt run yields ~2000 PMI samples
-	 * at period 50,000 (collect_pocs.py passes the target explicitly). */
-	unsigned iters = options.max_trials > 8600 ? 8600 : options.max_trials;
+	 * collection shape. 32 attempts leak 4 bytes' worth of bits; the total
+	 * iteration count matches the old 4x8600 run, so the per-bit budget
+	 * is 1/8 and the trace stays ~2000 PMI samples at period 50,000
+	 * (collect_pocs.py passes the target explicitly). */
+	unsigned iters = options.max_trials > 1075 ? 1075 : options.max_trials;
 	srand(time(0));
 	memset(array, -1, 256 * 1024 * sizeof(size_t));
 

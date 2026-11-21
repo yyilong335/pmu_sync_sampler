@@ -29,29 +29,27 @@ PERIOD = 50000
 CPU = 3
 D9 = 12
 
-# PoCs whose Flush+Reload cut-off must be calibrated before the victim starts.
-# Calibrating while a contending victim runs inflates the threshold until every
-# line looks cached, which destroys the signal.
-THRESHOLD_PINNED = {"zombieload"}
-
 # argv is relative to ATTACK unless absolute. unit is what one attempt is.
-# Each argv is sized so the run captures ~2000 PMI samples at period 50,000
-# (~41 ms of core time at the pinned 2.4 GHz; one PMI per ~53k REF cycles).
-# zombieload stays startup-only: SMT is off on this host, so the PoC exits
-# blocked by design and its trace is a short control, not an attack.
+# Every attack trace leaks 4 bytes' worth of material: byte-oriented
+# families request 4 bytes, the bit families (pp/fr/ff) request 32 bits,
+# and retbleed keeps its native 4 signals (a signal is a one-bit
+# demonstration, not secret material). Budgets are sized so each trimmed
+# trace lands ~2000 PMI samples at period 50,000 (~41 ms of core time at
+# the pinned 2.4 GHz; one PMI per ~53k REF cycles); the bit families keep
+# their old total iteration count (attempts x per-bit iters), so the
+# per-bit budget is 1/8. ret2spec's leak loop exits on convergence with no
+# budget knob, so it lands ~1700 samples at 4 attempts.
 RUNS = [
-    ("calibration", ["bin/calibration", "--attempts", "4"], "byte", None, 30),
-    ("spectrev1", ["bin/spectrev1", "--attempts", "4"], "byte", None, 180),
-    ("spectrev2", ["bin/spectrev2", "--attempts", "4", "--max-trials", "75"], "byte", None, 180),
-    ("spectrev4", ["bin/spectrev4", "--attempts", "16", "--max-trials", "50"], "byte", None, 120),
-    ("spectrev3", ["bin/meltdown", "--attempts", "132"], "byte", None, 180),
-    ("pp", ["bin/pp", "--attempts", "4", "--max-trials", "14000"], "bit", None, 180),
-    ("fr", ["bin/fr", "--attempts", "4", "--max-trials", "8600"], "bit", None, 180),
-    ("ff", ["bin/ff", "--attempts", "4", "--max-trials", "10000"], "bit", None, 180),
-    ("ret2spec", ["bin/ret2spec", "--attempts", "4"], "byte", None, 180),
-    ("retbleed", ["bin/retbleed", "--attempts", "4"], "signal", None, 180),
-    ("zombieload", ["bin/zombieload", "--attempts", "4", "--max-trials", "800"],
-     "byte", ["bin/zombieload-victim"], 30),
+    ("calibration", ["bin/calibration", "--attempts", "4"], "byte", 30),
+    ("spectrev1", ["bin/spectrev1", "--attempts", "4"], "byte", 180),
+    ("spectrev2", ["bin/spectrev2", "--attempts", "4", "--max-trials", "61"], "byte", 180),
+    ("spectrev4", ["bin/spectrev4", "--attempts", "4", "--max-trials", "175"], "byte", 120),
+    ("spectrev3", ["bin/meltdown", "--attempts", "4", "--max-trials", "40"], "byte", 180),
+    ("pp", ["bin/pp", "--attempts", "32", "--max-trials", "1750"], "bit", 180),
+    ("fr", ["bin/fr", "--attempts", "32", "--max-trials", "1075"], "bit", 180),
+    ("ff", ["bin/ff", "--attempts", "32", "--max-trials", "1250"], "bit", 180),
+    ("ret2spec", ["bin/ret2spec", "--attempts", "4"], "byte", 180),
+    ("retbleed", ["bin/retbleed", "--attempts", "4"], "signal", 180),
 ]
 
 
@@ -92,47 +90,10 @@ def preflight(runs):
         raise SystemExit(f"error: module vermagic {token} != {kernel}; rebuild the module")
     if not READER.is_file() or not os.access(READER, os.X_OK):
         raise SystemExit(f"error: missing {READER}; run make textreader")
-    for name, argv, _unit, victim, _timeout in runs:
-        paths = [argv[0]] + (victim or [])
-        for path in paths:
-            full = Path(path) if path.startswith("/") else ATTACK / path
-            if not full.is_file():
-                raise SystemExit(f"error: missing {full}")
-
-
-def victim_cpu():
-    """CPU to pin the ZombieLoad victim to.
-
-    MDS needs the victim on a sibling hyperthread of the sampled CPU. This host
-    has HT disabled in firmware (only 16 of the MADT's 224 local APICs are
-    enabled), so thread_siblings_list is just "3" and no sibling exists. Fall
-    back to a different physical core so the run still completes and the PoC's
-    own diagnostic explains the failure.
-    """
-    path = Path(f"/sys/devices/system/cpu/cpu{CPU}/topology/thread_siblings_list")
-    if path.is_file():
-        for tok in path.read_text().strip().split(","):
-            lo = tok.split("-")[0]
-            if lo.isdigit() and int(lo) != CPU:
-                return int(lo)
-    return CPU + 1
-
-
-def idle_threshold(poc):
-    """Run the PoC's --self-test to get its idle Flush+Reload threshold.
-
-    ZombieLoad calibrates the cut-off from a page that is not under attack. Run
-    with a contending victim already scheduled, that calibration reads ~380-460
-    cycles instead of ~200 and every line then looks cached. Ask for the number
-    while the machine is quiet and pass it back in with --threshold.
-    """
-    argv = poc if poc[0].startswith("/") else str(ATTACK / poc[0])
-    r = subprocess.run(" ".join([f"taskset -c {CPU}", argv, "--self-test"]),
-                       shell=True, capture_output=True, text=True)
-    for line in (r.stdout + r.stderr).splitlines():
-        if line.startswith("threshold="):
-            return int(line.split("threshold=")[1].split()[0])
-    return None
+    for name, argv, _unit, _timeout in runs:
+        full = Path(argv[0]) if argv[0].startswith("/") else ATTACK / argv[0]
+        if not full.is_file():
+            raise SystemExit(f"error: missing {full}")
 
 
 def configure():
@@ -173,15 +134,10 @@ def snapshot_tids(pid, found):
             found.add(int(entry.name))
 
 
-def collect_one(name, argv, victim, timeout):
+def collect_one(name, argv, timeout):
     configure()
     OUT.mkdir(parents=True, exist_ok=True)
     argv = list(argv)
-    if name in THRESHOLD_PINNED:
-        t = idle_threshold(argv)
-        if t:
-            argv += ["--threshold", str(t)]
-            print(f"    {name}: pinned threshold={t} (measured without the victim)", flush=True)
     csv_path = OUT / f"{name}.csv"
     stdout_path = OUT / f"{name}.stdout"
     stderr_path = OUT / f"{name}.stderr"
@@ -193,7 +149,6 @@ def collect_one(name, argv, victim, timeout):
     meta = {
         "name": name,
         "command": cmd,
-        "victim": None,
         "timeout_s": timeout,
         "timed_out": False,
         "tids": [],
@@ -206,13 +161,6 @@ def collect_one(name, argv, victim, timeout):
         err = reader_err.read_text(errors="replace").strip() if reader_err.exists() else ""
         raise RuntimeError(f"textreader exited early ({reader.returncode}): {err}")
     Path("/sys/sync_pmu/status").write_text("1\n")
-    victim_proc = None
-    if victim:
-        vcpu = victim_cpu()
-        vcmd = ["taskset", "-c", str(vcpu), str(ATTACK / victim[0])] + victim[1:]
-        victim_proc = subprocess.Popen(vcmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        meta["victim"] = vcmd
-        meta["victim_cpu"] = vcpu
     proc = subprocess.Popen(
         ["taskset", "-c", str(CPU), *cmd],
         stdout=open(stdout_path, "w"), stderr=open(stderr_path, "w"))
@@ -229,9 +177,6 @@ def collect_one(name, argv, victim, timeout):
     snapshot_tids(proc.pid, tids)
     meta["returncode"] = proc.returncode
     meta["tids"] = sorted(tids)
-    if victim_proc:
-        victim_proc.send_signal(signal.SIGKILL)
-        victim_proc.wait()
     Path("/sys/sync_pmu/status").write_text("0\n")
     try:
         reader.wait(timeout=5)
@@ -308,10 +253,10 @@ def main():
     preflight(runs)
     OUT.mkdir(parents=True, exist_ok=True)
     records = []
-    for name, argv, unit, victim, timeout in runs:
+    for name, argv, unit, timeout in runs:
         print(f"--- {name} ---", flush=True)
         try:
-            meta = collect_one(name, argv, victim, timeout)
+            meta = collect_one(name, argv, timeout)
         except Exception as exc:
             stop_module()
             meta = {"name": name, "error": str(exc)}
