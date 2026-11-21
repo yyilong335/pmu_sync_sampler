@@ -20,8 +20,7 @@ results/*.err
 preflight.log
 preflight_dmesg.txt
 
-# Migrated PoC build products and per-run captures.
+# Migrated PoC build products.
 attack/bin/
-results/pocs/
 # Upstream PoC clones kept as local eval baselines (see attack/SOURCE_MANIFEST.json).
 attack/eval/

@@ -1,0 +1,305 @@
+{
+  "sampler": {
+    "branch_expected": "rdpmc-microbench",
+    "cpu": 3,
+    "period_ref_cycles": 50000,
+    "events_file": "/myproject/pmu_sync_sampler/events_aegis.conf",
+    "columns": [
+      "pid",
+      "core",
+      "cyc",
+      "d0_loads",
+      "d1_l1d_replacement",
+      "d2_stores",
+      "d3_l1i_miss",
+      "d4_branches",
+      "d5_llc_reference",
+      "d6_llc_miss",
+      "d7_inst_user_kernel",
+      "d8_inst_user",
+      "d9_core_cycles",
+      "d10_fixed2_late_read_not_interval",
+      "handler_entry_ccnt",
+      "cmdline",
+      "exe"
+    ],
+    "not_legacy_features": "These 11 counters are not the LLMSC detector's 11 columns. Do not score them with the saved LSTM, scaler, KDE, or threshold."
+  },
+  "calibration": {
+    "head_d9": 692183,
+    "tail_d9": 692183,
+    "note": "head and tail are each half of the calibration run's d9 sum; the control has no phase marker, so this is not a measured boundary"
+  },
+  "runs": [
+    {
+      "name": "calibration",
+      "command": [
+        "/myproject/pmu_sync_sampler/attack/bin/calibration",
+        "--attempts",
+        "4"
+      ],
+      "victim": null,
+      "timeout_s": 30,
+      "timed_out": false,
+      "tids": [
+        76774
+      ],
+      "returncode": 0,
+      "reader_returncode": 0,
+      "report": "{\"family\":\"calibration\",\"unit\":\"byte\",\"requested\":4,\"attempted\":4,\"correct\":4,\"unresolved\":0,\"values_hex\":\"58585858\"}",
+      "unit": "byte",
+      "raw_rows": 576,
+      "trim": {
+        "role": "control",
+        "d9": 1384366
+      }
+    },
+    {
+      "name": "spectrev1",
+      "command": [
+        "/myproject/pmu_sync_sampler/attack/bin/spectrev1",
+        "--attempts",
+        "4"
+      ],
+      "victim": null,
+      "timeout_s": 180,
+      "timed_out": false,
+      "tids": [
+        76779
+      ],
+      "returncode": 0,
+      "reader_returncode": 0,
+      "report": "{\"family\":\"spectrev1\",\"unit\":\"byte\",\"requested\":4,\"attempted\":4,\"correct\":4,\"unresolved\":0,\"values_hex\":\"54686520\"}",
+      "unit": "byte",
+      "raw_rows": 2005,
+      "trim": {
+        "program_samples": 1946,
+        "window_samples": 1946,
+        "window_d9": 95666502,
+        "kept_samples": 1916,
+        "trim_exhausted": false
+      }
+    },
+    {
+      "name": "spectrev2",
+      "command": [
+        "/myproject/pmu_sync_sampler/attack/bin/spectrev2",
+        "--attempts",
+        "4",
+        "--max-trials",
+        "61"
+      ],
+      "victim": null,
+      "timeout_s": 180,
+      "timed_out": false,
+      "tids": [
+        76797
+      ],
+      "returncode": 0,
+      "reader_returncode": 0,
+      "report": "{\"family\":\"spectrev2\",\"unit\":\"byte\",\"requested\":4,\"attempted\":4,\"correct\":4,\"unresolved\":0,\"values_hex\":\"416e7377\"}",
+      "unit": "byte",
+      "raw_rows": 2568,
+      "trim": {
+        "program_samples": 2087,
+        "window_samples": 2087,
+        "window_d9": 102893395,
+        "kept_samples": 2058,
+        "trim_exhausted": false
+      }
+    },
+    {
+      "name": "spectrev4",
+      "command": [
+        "/myproject/pmu_sync_sampler/attack/bin/spectrev4",
+        "--attempts",
+        "4",
+        "--max-trials",
+        "175"
+      ],
+      "victim": null,
+      "timeout_s": 120,
+      "timed_out": false,
+      "tids": [
+        76803
+      ],
+      "returncode": 0,
+      "reader_returncode": 0,
+      "report": "{\"family\":\"spectrev4\",\"unit\":\"byte\",\"requested\":4,\"attempted\":4,\"correct\":4,\"unresolved\":0,\"values_hex\":\"50415353\"}",
+      "unit": "byte",
+      "raw_rows": 2556,
+      "trim": {
+        "program_samples": 2051,
+        "window_samples": 2051,
+        "window_d9": 101166628,
+        "kept_samples": 2022,
+        "trim_exhausted": false
+      }
+    },
+    {
+      "name": "spectrev3",
+      "command": [
+        "/myproject/pmu_sync_sampler/attack/bin/meltdown",
+        "--attempts",
+        "4",
+        "--max-trials",
+        "40"
+      ],
+      "victim": null,
+      "timeout_s": 180,
+      "timed_out": false,
+      "tids": [
+        76811,
+        76812
+      ],
+      "returncode": 0,
+      "reader_returncode": 0,
+      "report": "{\"family\":\"spectrev3\",\"unit\":\"byte\",\"requested\":4,\"attempted\":4,\"correct\":4,\"unresolved\":0,\"values_hex\":\"49662079\"}",
+      "unit": "byte",
+      "raw_rows": 2560,
+      "trim": {
+        "program_samples": 2080,
+        "window_samples": 2080,
+        "window_d9": 101924268,
+        "kept_samples": 2050,
+        "trim_exhausted": false
+      }
+    },
+    {
+      "name": "pp",
+      "command": [
+        "/myproject/pmu_sync_sampler/attack/bin/pp",
+        "--attempts",
+        "32",
+        "--max-trials",
+        "1750"
+      ],
+      "victim": null,
+      "timeout_s": 180,
+      "timed_out": false,
+      "tids": [
+        76820
+      ],
+      "returncode": 0,
+      "reader_returncode": 0,
+      "report": "{\"family\":\"pp\",\"unit\":\"bit\",\"requested\":32,\"attempted\":32,\"correct\":32,\"unresolved\":0,\"values_hex\":\"0000010000000000010001010101010100010001000000000001000001010000\"}",
+      "unit": "bit",
+      "raw_rows": 2582,
+      "trim": {
+        "program_samples": 2013,
+        "window_samples": 2013,
+        "window_d9": 98488759,
+        "kept_samples": 1984,
+        "trim_exhausted": false
+      }
+    },
+    {
+      "name": "fr",
+      "command": [
+        "/myproject/pmu_sync_sampler/attack/bin/fr",
+        "--attempts",
+        "32",
+        "--max-trials",
+        "1075"
+      ],
+      "victim": null,
+      "timeout_s": 180,
+      "timed_out": false,
+      "tids": [
+        76826
+      ],
+      "returncode": 0,
+      "reader_returncode": 0,
+      "report": "{\"family\":\"fr\",\"unit\":\"bit\",\"requested\":32,\"attempted\":32,\"correct\":32,\"unresolved\":0,\"values_hex\":\"0101010000010001010100000101010100000000010101010001000000000101\"}",
+      "unit": "bit",
+      "raw_rows": 2579,
+      "trim": {
+        "program_samples": 2214,
+        "window_samples": 2214,
+        "window_d9": 108541896,
+        "kept_samples": 2184,
+        "trim_exhausted": false
+      }
+    },
+    {
+      "name": "ff",
+      "command": [
+        "/myproject/pmu_sync_sampler/attack/bin/ff",
+        "--attempts",
+        "32",
+        "--max-trials",
+        "1250"
+      ],
+      "victim": null,
+      "timeout_s": 180,
+      "timed_out": false,
+      "tids": [
+        76831
+      ],
+      "returncode": 0,
+      "reader_returncode": 0,
+      "report": "{\"family\":\"ff\",\"unit\":\"bit\",\"requested\":32,\"attempted\":32,\"correct\":32,\"unresolved\":0,\"values_hex\":\"0100010001010000000001010000010101000100000000010101010001000100\"}",
+      "unit": "bit",
+      "raw_rows": 2567,
+      "trim": {
+        "program_samples": 2084,
+        "window_samples": 2084,
+        "window_d9": 102115569,
+        "kept_samples": 2055,
+        "trim_exhausted": false
+      }
+    },
+    {
+      "name": "ret2spec",
+      "command": [
+        "/myproject/pmu_sync_sampler/attack/bin/ret2spec",
+        "--attempts",
+        "4"
+      ],
+      "victim": null,
+      "timeout_s": 180,
+      "timed_out": false,
+      "tids": [
+        76837
+      ],
+      "returncode": 0,
+      "reader_returncode": 0,
+      "report": "{\"family\":\"ret2spec\",\"unit\":\"byte\",\"requested\":4,\"attempted\":4,\"correct\":4,\"unresolved\":0,\"values_hex\":\"49742773\"}",
+      "unit": "byte",
+      "raw_rows": 2059,
+      "trim": {
+        "program_samples": 1717,
+        "window_samples": 1717,
+        "window_d9": 84859096,
+        "kept_samples": 1688,
+        "trim_exhausted": false
+      }
+    },
+    {
+      "name": "retbleed",
+      "command": [
+        "/myproject/pmu_sync_sampler/attack/bin/retbleed",
+        "--attempts",
+        "4"
+      ],
+      "victim": null,
+      "timeout_s": 180,
+      "timed_out": false,
+      "tids": [
+        76845
+      ],
+      "returncode": 0,
+      "reader_returncode": 0,
+      "report": "{\"family\":\"retbleed\",\"unit\":\"signal\",\"requested\":4,\"attempted\":4,\"correct\":4,\"unresolved\":0,\"values_hex\":\"01010101\"}",
+      "unit": "signal",
+      "raw_rows": 2581,
+      "trim": {
+        "program_samples": 1999,
+        "window_samples": 1999,
+        "window_d9": 97860363,
+        "kept_samples": 1969,
+        "trim_exhausted": false
+      }
+    }
+  ]
+}
