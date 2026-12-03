@@ -1,4 +1,16 @@
 *.o
+# Kernel build products, including builds invoked from the repository root.
+*.ko
+*.mod
+*.mod.c
+.*.cmd
+Module.symvers
+modules.order
+.tmp_versions/
+
+# Local editor/debug output.
+.cursor/
+
 #<AutoIgnore>
 exercise1
 hello
@@ -14,9 +26,12 @@ benchmarks/microbench_alu
 benchmarks/microbench_ipc
 samples.bin
 results/*.csv
+results/*.csv.gz
 results/*.txt
 results/*.log
 results/*.err
+# Older full-run captures are local data; current SimPoint/PoC inputs are tracked.
+results/multibench/
 preflight.log
 preflight_dmesg.txt
 
