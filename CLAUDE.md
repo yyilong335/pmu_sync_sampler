@@ -75,6 +75,7 @@ A Linux kernel module for synchronous PMU sampling. Read [`README.md`](README.md
 - **Production target**: bastion bare metal — Linux 5.15 / Intel Xeon Gold 6142 (Skylake-SP, SMT off, 8 GP + 3 fixed PMU counters).
 - **CPU**: only CPU 3. The module fires PMIs only on CPU 3 (`PMU_TARGET_CPU` in [`module/pmu_api.h`](module/pmu_api.h)). The user's workload is `taskset -c 3 ./prog`. Don't make this multi-CPU without an explicit ask — the all-CPU code path was removed for a reason (deadlock under contention).
 - **Period**: always **50,000** core cycles (REF_TSC cycles on `rdpmc-microbench`, where FIXED_CTR2 drives the PMI). Don't sweep periods. Don't propose 1M as a "safety ramp." Test directly at 50,000.
+- **Never change the period per-workload.** This is a hard rule. Do not add a period override, per-run period column, `PERIOD_OVERRIDE`, or any equivalent — not in `attack/collect_pocs.py`, not in the sysfs path, not in a benchmark harness. If a PoC or benchmark does not work at 50,000, it does not work, and that is the finding to report. Raising the period to make something pass is falsifying the measurement: it makes that workload's trace incomparable with every other one and hides the fact that the sampler's PMI perturbs it. Report the interference instead of tuning it away.
 - **Test surface**: a KVM guest with `--cpu host-passthrough` for safety. Bare-metal validation is the next step the user is preparing for.
 
 ## Branches

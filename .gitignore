@@ -11,6 +11,10 @@ modules.order
 # Local editor/debug output.
 .cursor/
 
+# Python tooling caches.
+__pycache__/
+.pytest_cache/
+
 #<AutoIgnore>
 exercise1
 hello

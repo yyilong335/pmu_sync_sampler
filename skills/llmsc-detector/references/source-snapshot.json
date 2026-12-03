@@ -1,0 +1,461 @@
+{
+  "as_of": "2026-11-09",
+  "scope": "Read-only source hashes, NPY headers and static checkpoint scalar metadata; no experiments executed",
+  "roots": {
+    "llmsc": "/myproject/LLMSC",
+    "sampler": "/myproject/pmu_sync_sampler"
+  },
+  "sources": {
+    "llmsc": {
+      "README.md": {
+        "exists": true,
+        "bytes": 2148,
+        "sha256": "5e342cf660e0d38fac6ce128c96441fdd71f56762af388a6eaac9d0baae5e01b"
+      },
+      "perf/README": {
+        "exists": true,
+        "bytes": 1000,
+        "sha256": "3a0d736be4e6c155aa171f43914a3cef75ba5f2a1dae8cabbe30d8e0b65d82ed"
+      },
+      "perf/utils.py": {
+        "exists": true,
+        "bytes": 2014,
+        "sha256": "876284b9d95da47cbf994892e8627b65f90142df4fa4195e2765e54ac74f3db5"
+      },
+      "perf/event_open_user.c": {
+        "exists": true,
+        "bytes": 10847,
+        "sha256": "eb66ecf8a4cf1306fa18efe25bca4cad7199a685ab5e4faedec844d29c6a7f35"
+      },
+      "perf/Makefile": {
+        "exists": true,
+        "bytes": 383,
+        "sha256": "d3aa7db134143532b614f669ed8c697dcd246c52ec080c3c52f5c44df1d72c8d"
+      },
+      "perf/data_collection.py": {
+        "exists": true,
+        "bytes": 5877,
+        "sha256": "f53f6f9fa82f8bbd5e122e70c78e0396ccb3fb62fe95844f9ef47ac3522ac076"
+      },
+      "perf/data_collection_attacks_bastion.py": {
+        "exists": true,
+        "bytes": 7051,
+        "sha256": "77bed21c9db2c1903a358abfd74069ff58d350318a62943cf3ef1cc8b4b16e5e"
+      },
+      "perf/data_collection_attacks_bastion_functional.py": {
+        "exists": true,
+        "bytes": 12055,
+        "sha256": "9d23976881116d7c4f10cf3bf238cb1c1aa6029a567923b4598cba61574eefa5"
+      },
+      "perf/data_collection_benigns_bastion.py": {
+        "exists": true,
+        "bytes": 4491,
+        "sha256": "9502b81b663ee1d2866b1708dda8ac952a7933767eb862ccf3d12d5b5a90c0db"
+      },
+      "perf/data_collection_cloud_bastion.py": {
+        "exists": true,
+        "bytes": 3408,
+        "sha256": "198351c93a30ee21604a8c285298ee6b9311744177a03b65ec5eb58c91629269"
+      },
+      "perf/data_collection_generated.py": {
+        "exists": true,
+        "bytes": 8156,
+        "sha256": "f46f09dc61480fb1b2b97b95df98ea614cdee000c2dc1459ee9bf1f751e8823d"
+      },
+      "perf/data_split_and_preprocess_benigns.py": {
+        "exists": true,
+        "bytes": 5134,
+        "sha256": "5db39d726651fb67cd9287f141e9c6744232b3f8409d8b0151c99bc9712e9a61"
+      },
+      "detector/preprocess.py": {
+        "exists": true,
+        "bytes": 1950,
+        "sha256": "deb2a7b405204afb8d0104bb689e0d7935a83c6489b60cd9cf0c698c6c90cf4b"
+      },
+      "detector/utils.py": {
+        "exists": true,
+        "bytes": 15332,
+        "sha256": "8b27aad7215d5ff95bc65dbcf70e1bc6e3f850d35284d2904d1df0d7c145ecbe"
+      },
+      "detector/loaddata.py": {
+        "exists": true,
+        "bytes": 2254,
+        "sha256": "236ad6d8daac29fa6b1f982d1425827b3d2b8ddacbf52ca6ff1cded6b0e33be6"
+      },
+      "detector/SeqGenerator.py": {
+        "exists": true,
+        "bytes": 566,
+        "sha256": "a6c46dd4c19c031f194f1773f56c326dc8faf6cfa37c7f8a87e25aad5f724352"
+      },
+      "detector/detector.py": {
+        "exists": true,
+        "bytes": 7296,
+        "sha256": "eb5f7d5ba2e1b25be81b39af955addfaf7088e855f242bfbcd5a2436488531e7"
+      },
+      "detector/LSTMAD.py": {
+        "exists": true,
+        "bytes": 19236,
+        "sha256": "5ad6bfe22d6171182fefedf734cc6a677c8b7fc5b370c871d85f2f91868c47e3"
+      },
+      "detector/ADbenchmark.py": {
+        "exists": true,
+        "bytes": 8862,
+        "sha256": "67cc56505d1d445d30b9c3e2200630365c4ae58a2881411f1aa5ebfc7db01ef9"
+      },
+      "detector/pretrain_model.ipynb": {
+        "exists": true,
+        "bytes": 6544,
+        "sha256": "4d1e0e078ab7443c15cc46d9fd3eaf07722939d7c73cbce1256421ce4db98653"
+      },
+      "detector/pretrain_model_yilong.ipynb": {
+        "exists": true,
+        "bytes": 6890,
+        "sha256": "c36432fccfe4403ef00303ef6c676e52de7b91a5d747d46e57a82630e918aef1"
+      },
+      "detector/kernel_estimation_RED_none.ipynb": {
+        "exists": true,
+        "bytes": 97897,
+        "sha256": "e4653f4257cfed821753e781db70f977236a93ffc877ab22ba198eda8515e907"
+      },
+      "detector/known_attack_detection_none.ipynb": {
+        "exists": true,
+        "bytes": 145683,
+        "sha256": "fd8a2b20da2549d5fcef1a0f8cc63df3e76b461242eb29b7f52646456ad73700"
+      },
+      "detector/benign_program_detection.ipynb": {
+        "exists": true,
+        "bytes": 54031,
+        "sha256": "12e4c30a0160f50351f5303df7430e30a5e8041d332589e7f4002b8a6258953f"
+      },
+      "detector/cloudshield.ipynb": {
+        "exists": true,
+        "bytes": 91824,
+        "sha256": "eb1eacbe4ad735d109a54a3b933058e98682d00357b4b9aa6cb7ea2c68164ae7"
+      },
+      "detector/cloudshield-v2.ipynb": {
+        "exists": true,
+        "bytes": 1023090,
+        "sha256": "013e8d9adaee9f3266da758109e6280c86da01d70917e366709bab2a35d62c14"
+      },
+      "detector/cloudshield_usenix.ipynb": {
+        "exists": true,
+        "bytes": 66428,
+        "sha256": "cfbe60a0ff169bb7f45da9116975212de852fc2fd9f48836abaa39871ba1d817"
+      },
+      "detector/cloudshield_shap_analysis.ipynb": {
+        "exists": true,
+        "bytes": 18952,
+        "sha256": "0eca732f2d0784d772070a539122db19198eeb09d41fabfa5a74154c4c757b0b"
+      },
+      "detector/cloudshield_single.py": {
+        "exists": true,
+        "bytes": 22739,
+        "sha256": "5269b8c43b377fdc655973b7eaf0280b034b7dee2ac5b91569f8515ce5ac4d8d"
+      },
+      "detector/cloudshield_naive.py": {
+        "exists": true,
+        "bytes": 25381,
+        "sha256": "eccb23e17f451c257c9c05f934dc99a793e82e0235815b23e060f1e33f7a4d66"
+      },
+      "explanability/SHAP.py": {
+        "exists": true,
+        "bytes": 39069,
+        "sha256": "19fda91c6f94b19e6a560d163aad3b52be9758a7e7e551589bff861a194ecbe0"
+      },
+      "explanability/shap.ipynb": {
+        "exists": true,
+        "bytes": 166365,
+        "sha256": "631d5aab249e6d24478a6d3227819c2caebcf500901a19bf4241d349cbf01efb"
+      },
+      "explanability/streamlined_analyze.py": {
+        "exists": true,
+        "bytes": 49619,
+        "sha256": "ec930a39fe13c1752a1993eaed68b90aded7f8af06adbc2137ac7184a77bf6e6"
+      },
+      "explanability/further_analyze.py": {
+        "exists": true,
+        "bytes": 65872,
+        "sha256": "672a7cbf008358b0ffc083ccc0e5b373b2cb9da403290fe5773edd294f68351b"
+      },
+      "explanability-retrain/SHAP.py": {
+        "exists": true,
+        "bytes": 39428,
+        "sha256": "5553a3cb61b17072695725b937e4c2617e58e9ef00e6382f2cc09c4d1b975cad"
+      },
+      "auto/plugins/data_collection.py": {
+        "exists": true,
+        "bytes": 2816,
+        "sha256": "f74fa412bba189ece2eff4584f1e319e9bcaccec7a4096c0424a287ace0cd517"
+      },
+      "auto/plugins/detection_analysis.py": {
+        "exists": true,
+        "bytes": 6045,
+        "sha256": "0ea3c70dc34c4d56c615269df26be18723b511bb2e407eb907eb9cf26613a370"
+      },
+      "functional_finder.py": {
+        "exists": true,
+        "bytes": 999,
+        "sha256": "3b8b61c047a63675d0f2fb95ff646bbf3ff272b8dde8bc087914b1021b8ed824"
+      },
+      "analyze_attack_distribution.py": {
+        "exists": true,
+        "bytes": 6668,
+        "sha256": "5ca35352bce72c4d9e2b59a5a671bb06bed65c007171585dd0d9f6ab575179c6"
+      },
+      "openai/fine-tune/genjsonl.py": {
+        "exists": true,
+        "bytes": 19222,
+        "sha256": "0215403fc4d85eef68316ddd196b896ee99526d0d4b707fecb56994316fc35bf"
+      }
+    },
+    "sampler": {
+      "CLAUDE.md": {
+        "exists": true,
+        "bytes": 11851,
+        "sha256": "cc1a353690d5da5b4fd61b4a01b5c2aa36b44f58981912f93627f78079fd0e72"
+      },
+      "events_aegis.conf": {
+        "exists": true,
+        "bytes": 1032,
+        "sha256": "ed0d342cf31570d7792e4e3d558fdc42cdb4590473dee64191e5f74725925e34"
+      },
+      "module/pmu_api.h": {
+        "exists": true,
+        "bytes": 1043,
+        "sha256": "584c814bcbc7253cbbbb1505decf4784d81841c5110a7b565e890127214af65d"
+      },
+      "module/sample_buffer.h": {
+        "exists": true,
+        "bytes": 1225,
+        "sha256": "c47e1695f23bda4c93b7ad917209384952d258d885bbfbb7afb66c8420973660"
+      },
+      "module/intel.c": {
+        "exists": true,
+        "bytes": 6594,
+        "sha256": "7db074916578994b9809c06978691b228127ad1be71c62968ca12e2e2f781760"
+      },
+      "module/pmu_sync_sample_main.c": {
+        "exists": true,
+        "bytes": 13660,
+        "sha256": "ee2e0303468e41cfca019a9a437bff42291c1a96312e34dc44166a4d695eeff0"
+      },
+      "textreader.cpp": {
+        "exists": true,
+        "bytes": 3736,
+        "sha256": "f86791c1af4b115948efe119d6579895d3298b47787bbb629da8565e395de386"
+      },
+      "simpoint_filter.py": {
+        "exists": true,
+        "bytes": 8145,
+        "sha256": "16cc9a4638a9c9c656c6e4c23a1ff8dd9ed91cab0b329fb0be9e267d10c3194f"
+      },
+      "simpoint_run.sh": {
+        "exists": true,
+        "bytes": 9322,
+        "sha256": "fab742a2b7b4c64890f5b70a8f41b851542e384aeda9b33d0cbaea8424ea42dc"
+      }
+    }
+  },
+  "representative_artifacts": {
+    "perf/data_bastion/none/10000us/train_normal.npy": {
+      "exists": true,
+      "bytes": 33320128,
+      "sha256": "da60cdddbb18f4559bec8061b8ba8fda0635dc54ff95201315774ef2645f66dd",
+      "npy_header": {
+        "descr": "<f16",
+        "fortran_order": false,
+        "shape": [
+          59500,
+          35
+        ]
+      }
+    },
+    "perf/data_bastion/none/10000us/ref_and_val_normal.npy": {
+      "exists": true,
+      "bytes": 33320128,
+      "sha256": "da60cdddbb18f4559bec8061b8ba8fda0635dc54ff95201315774ef2645f66dd",
+      "npy_header": {
+        "descr": "<f16",
+        "fortran_order": false,
+        "shape": [
+          59500,
+          35
+        ]
+      }
+    },
+    "perf/data_bastion/none/10000us/test_normal.npy": {
+      "exists": true,
+      "bytes": 33320128,
+      "sha256": "da60cdddbb18f4559bec8061b8ba8fda0635dc54ff95201315774ef2645f66dd",
+      "npy_header": {
+        "descr": "<f16",
+        "fortran_order": false,
+        "shape": [
+          59500,
+          35
+        ]
+      }
+    },
+    "perf/data_bastion/none_same_core/10000us/test_abnormal_spectrev1.npy": {
+      "exists": true,
+      "bytes": 6664128,
+      "sha256": "e056a61ad4fd2b028ec922112624857343099a9b7a83faee4b1e60abe2a8ab8d",
+      "npy_header": {
+        "descr": "<f16",
+        "fortran_order": false,
+        "shape": [
+          11900,
+          35
+        ]
+      }
+    },
+    "perf/data_bastion/none_same_core/10000us/test_normal_with_600perlbench_s_part1.npy": {
+      "exists": true,
+      "bytes": 6664128,
+      "sha256": "56a13cd7e96048c42cd7b2bfa88f21aa6ef65727aad29ab1e2e6c7b8ad7c8d32",
+      "npy_header": {
+        "descr": "<f16",
+        "fortran_order": false,
+        "shape": [
+          11900,
+          35
+        ]
+      }
+    },
+    "perf/data_bastion/none_same_core/10000us/train_normal_with_mltrain.npy": {
+      "exists": true,
+      "bytes": 6664128,
+      "sha256": "858e233f060b116840a29598d050e18dab1d99283851f8d19e0fd9b88f3356a0",
+      "npy_header": {
+        "descr": "<f16",
+        "fortran_order": false,
+        "shape": [
+          11900,
+          35
+        ]
+      }
+    },
+    "detector/preprocessed_bastion/pred_errors/none/none/test_abnormal_spectrev1.npy": {
+      "exists": true,
+      "bytes": 523684,
+      "sha256": "a91209fa360d9bfdec1b776b830be2c8783ec79d1b952d0aca6acca185e89efd",
+      "npy_header": {
+        "descr": "<f4",
+        "fortran_order": false,
+        "shape": [
+          11899,
+          11
+        ]
+      }
+    },
+    "detector/preprocessed_bastion/pred_errors/none/none/test_normal_with_600perlbench_s_part1.npy": {
+      "exists": true,
+      "bytes": 523684,
+      "sha256": "dfac56f6bd9e659fbb8a03d4c52669f02c8f031df9a700949afc669a423805d1",
+      "npy_header": {
+        "descr": "<f4",
+        "fortran_order": false,
+        "shape": [
+          11899,
+          11
+        ]
+      }
+    },
+    "detector/preprocessed_bastion/pred_errors/none/none/train_normal_with_mltrain.npy": {
+      "exists": true,
+      "bytes": 572076,
+      "sha256": "01e43c279b8823390c562495b50d1c83425f6247b6d4a5686fe09ac9c2fc66c8",
+      "npy_header": {
+        "descr": "<f4",
+        "fortran_order": false,
+        "shape": [
+          10999,
+          13
+        ]
+      }
+    },
+    "detector/preprocessed_bastion/attack_kde/none/none/test_abnormal_spectrev1.npy": {
+      "exists": true,
+      "bytes": 95320,
+      "sha256": "8ea154ab57e1cdd1cccc773101c68014a5f8ceb32fa50999413f79be1b677133",
+      "npy_header": {
+        "descr": "<f8",
+        "fortran_order": false,
+        "shape": [
+          11899
+        ]
+      }
+    },
+    "train.npy": {
+      "exists": true,
+      "bytes": 440128,
+      "sha256": "224a01a3f86cf2b1478246f6efbf9e09d2a8dcabb1bd5f93d93a73224ba90e92",
+      "npy_header": {
+        "descr": "<f4",
+        "fortran_order": false,
+        "shape": [
+          10000,
+          11
+        ]
+      }
+    },
+    "detector/checkpoints/KnownAttackDetectorNone.ckpt": {
+      "exists": true,
+      "bytes": 1643425,
+      "sha256": "ea3406883918d99f747660493ebabe98d566577cb80033e4e0ba3d65cf6b9357",
+      "static_scalar_metadata": {
+        "input_size": 11,
+        "hidden_size": 256,
+        "num_layers": 1,
+        "Nfeatures": 11,
+        "RED_collection_len": 1,
+        "RED_points": 20,
+        "th": 0.05
+      }
+    }
+  },
+  "normal_train_ref_test_byte_identical": true,
+  "schema_inventory": {
+    "perf/data_bastion/none_same_core/10000us": {
+      "exists": true,
+      "schemas": [
+        {
+          "dtype": "<f16",
+          "shape_after_time_axis": [
+            35
+          ],
+          "file_count": 768
+        }
+      ]
+    },
+    "detector/preprocessed_bastion/pred_errors/none/none": {
+      "exists": true,
+      "schemas": [
+        {
+          "dtype": "<f4",
+          "shape_after_time_axis": [
+            11
+          ],
+          "file_count": 612
+        },
+        {
+          "dtype": "<f4",
+          "shape_after_time_axis": [
+            13
+          ],
+          "file_count": 130
+        }
+      ]
+    },
+    "detector/preprocessed_bastion/attack_kde/none/none": {
+      "exists": true,
+      "schemas": [
+        {
+          "dtype": "<f8",
+          "shape_after_time_axis": [],
+          "file_count": 525
+        }
+      ]
+    }
+  }
+}
