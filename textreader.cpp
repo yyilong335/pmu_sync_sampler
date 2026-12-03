@@ -126,9 +126,11 @@ int main(int argc, const char** argv) {
 		return -1;
 	}
 
-	while (!feof(f)) {
+	while (1) {
 		struct buffer b;
 		size_t rc = fread(&b, sizeof(struct buffer), 1, f);
+		if (rc != 1)
+			break;
 		outputBuffer(b);
 	}
 

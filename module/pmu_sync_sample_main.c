@@ -132,12 +132,16 @@ ssize_t my_read(struct file *filep,char *buff,size_t count,loff_t *offp )
         return -EINVAL;
     }
 
-    if (shutdown != 0)
-        return 0;
-
-    if (wait_event_interruptible(read_queue,
+    /* After stop, keep draining buffers already queued. While stopAll
+     * is still publishing the last buffer (shutdown == 1), wait rather
+     * than reporting EOF before that buffer reaches the reader. */
+    if (shutdown == 2) {
+        b = pop_blist(&full_buffers);
+        if (b == NULL)
+            return 0;
+    } else if (wait_event_interruptible(read_queue,
             (  ( (b = pop_blist(&full_buffers)) != NULL)
-            || ( shutdown == 2 ) ) ) != 0) 
+            || ( shutdown == 2 ) ) ) != 0)
         return 0;
 
     if (b == NULL)
@@ -328,12 +332,34 @@ static void dumpCtrs(void* d) {
 }
 
 
+/* Counters are stopped and the NMI handler is gone. Hand the reader any
+ * full buffer irq_work has not yet moved, and the in-progress buffer.
+ * Runs shorter than BUFFER_ENTRIES samples never take the full-buffer path. */
+static void publish_target_buffers(void) {
+    unsigned int proc = PMU_TARGET_CPU;
+    struct buffer *b;
+
+    irq_work_sync(per_cpu_ptr(&pmu_irqwk, proc));
+
+    b = per_cpu(pending_full, proc);
+    if (b) {
+        per_cpu(pending_full, proc) = NULL;
+        append_blist(&full_buffers, b);
+    }
+    b = per_cpu(lbuffer, proc);
+    if (b && b->num_samples) {
+        per_cpu(lbuffer, proc) = NULL;
+        append_blist(&full_buffers, b);
+    }
+}
+
 static void stopAll(void) {
     shutdown = 1;
     // De-configure the counters
     smp_call_function_single(PMU_TARGET_CPU, stopCtrsLocal, NULL, 1);
 
     deregister_interrupt();
+    publish_target_buffers();
 
     shutdown = 2;
 
